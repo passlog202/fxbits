@@ -1,0 +1,17 @@
+{
+  "slug": "mesh-gradient",
+  "nameZh": "网格渐变背景",
+  "nameEn": "Mesh Gradient",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "纯CSS",
+    "氛围"
+  ],
+  "deps": [],
+  "mobile": "降模糊降透明度",
+  "reducedMotion": true,
+  "descriptionZh": "多团彩色光晕模糊漂移融合，像高端发布会的主视觉背景。",
+  "descriptionEn": "Colorful blurred blobs drift and blend, keynote-style backdrop."
+}

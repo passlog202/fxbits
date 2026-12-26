@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片悬停放大 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-zoom{position:relative;width:min(440px,92vw);aspect-ratio:4/3;border-radius:22px;overflow:hidden;
+    cursor:pointer;border:1px solid #26304a}
+  .fx-zoom .img{position:absolute;inset:0;
+    background:
+      radial-gradient(420px 300px at 22% 18%,rgba(255,209,102,.85),transparent 60%),
+      radial-gradient(520px 380px at 82% 85%,rgba(180,92,255,.8),transparent 62%),
+      linear-gradient(150deg,#2745c9,#0e6e6e);
+    transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .fx-zoom:hover .img,.fx-zoom:focus-within .img{transform:scale(1.1)}
+  .fx-zoom .shade{position:absolute;inset:0;opacity:.55;transition:opacity .5s;
+    background:linear-gradient(180deg,transparent 42%,rgba(4,7,13,.88))}
+  .fx-zoom:hover .shade{opacity:1}
+  .fx-zoom figcaption{position:absolute;left:24px;right:24px;bottom:20px;
+    transform:translateY(8px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .fx-zoom:hover figcaption{transform:none}
+  .fx-zoom h3{margin:0 0 4px;font-size:22px}
+  .fx-zoom p{margin:0;color:#c6cede;font-size:14px;opacity:0;transition:opacity .5s .05s}
+  .fx-zoom:hover p{opacity:1}
+  @media (hover:none){.fx-zoom p{opacity:1}.fx-zoom figcaption{transform:none}.fx-zoom .shade{opacity:1}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><figure class="fx-zoom" tabindex="0">
+    <div class="img" role="img" aria-label="渐变山景占位图"></div>
+    <div class="shade"></div>
+    <figcaption><h3>悬停放大</h3><p>图片放大、标题上浮、说明淡入，换成真图片一样成立。</p></figcaption>
+  </figure></main>
+
+</body></html>

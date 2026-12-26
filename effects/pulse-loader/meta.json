@@ -1,0 +1,16 @@
+{
+  "slug": "pulse-loader",
+  "nameZh": "脉冲扩散",
+  "nameEn": "Pulse Loader",
+  "category": "loading",
+  "difficulty": 1,
+  "tags": [
+    "加载",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "同心圆一圈圈扩散淡出，像雷达也像心跳，等待状态专用。",
+  "descriptionEn": "Concentric rings expand and fade like a radar pulse."
+}

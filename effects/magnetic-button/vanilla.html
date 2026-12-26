@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁吸按钮 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center}
+  .fx-mag{border:1px solid #3a4a73;cursor:pointer;padding:18px 44px;border-radius:999px;
+    font-size:17px;font-weight:700;color:#e6e9f0;background:#161d2e;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.4);will-change:transform}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><button class="fx-mag" id="fx-mag">磁吸按钮</button></main>
+<script>
+  const el=document.getElementById('fx-mag'), PULL=.35; // 吸力：鼠标偏移的几成
+  if(matchMedia('(pointer:fine)').matches &&
+     !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+      el.style.transition='transform .12s ease-out';
+      el.style.transform=`translate(${dx*PULL}px,${dy*PULL}px)`;});
+    el.addEventListener('pointerleave',()=>{
+      el.style.transition='transform .45s cubic-bezier(.2,.9,.3,1.6)';
+      el.style.transform='';});}</script>
+</body></html>

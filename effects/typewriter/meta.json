@@ -1,0 +1,16 @@
+{
+  "slug": "typewriter",
+  "nameZh": "打字机",
+  "nameEn": "Typewriter",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "标题",
+    "轮播文案"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "几句话轮流打出来又删掉，适合首页主标语。十几行 JS，无依赖。",
+  "descriptionEn": "Rotating phrases typed and deleted in a loop. A dozen lines of JS, no deps."
+}

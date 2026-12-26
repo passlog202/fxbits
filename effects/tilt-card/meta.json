@@ -1,0 +1,17 @@
+{
+  "slug": "tilt-card",
+  "nameZh": "3D 倾斜卡",
+  "nameEn": "3D Tilt Card",
+  "category": "card",
+  "difficulty": 2,
+  "tags": [
+    "卡片",
+    "鼠标互动",
+    "3D"
+  ],
+  "deps": [],
+  "mobile": "触屏自动关闭",
+  "reducedMotion": true,
+  "descriptionZh": "卡片随鼠标位置微微倾斜，带高光扫过。作品集和产品卡的经典款。",
+  "descriptionEn": "Card tilts toward your cursor with a moving highlight. A portfolio classic."
+}

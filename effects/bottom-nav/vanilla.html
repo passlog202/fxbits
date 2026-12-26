@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>底部导航 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding-bottom:110px;box-sizing:border-box}
+  h1{font-size:clamp(28px,6vw,44px)}
+  .fx-bnav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;
+    padding:8px;border-radius:24px;background:rgba(20,26,40,.78);border:1px solid #2c3a58;
+    backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+  .fx-bnav .pill{position:absolute;top:8px;left:8px;height:calc(100% - 16px);border-radius:17px;
+    background:linear-gradient(120deg,#4f7cff,#7a4fff);transition:transform .38s cubic-bezier(.3,.9,.3,1.15),width .38s}
+  .fx-bnav button{position:relative;z-index:1;border:0;background:none;cursor:pointer;color:#93a2bd;
+    padding:9px 20px;border-radius:17px;font-size:13px;font-weight:700;display:grid;gap:2px;justify-items:center;
+    transition:color .25s}
+  .fx-bnav button b{font-size:19px;line-height:1;transition:transform .3s cubic-bezier(.2,.9,.3,1.6)}
+  .fx-bnav button.on{color:#fff}
+  .fx-bnav button.on b{transform:translateY(-2px) scale(1.12)}
+  @media (max-width:430px){.fx-bnav button{padding:9px 14px}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1 id="fx-title">首页</h1></main>
+  <nav class="fx-bnav" id="fx-bnav" aria-label="底部导航">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="on"><b>⌂</b>首页</button>
+    <button><b>◎</b>发现</button>
+    <button><b>✉</b>消息</button>
+    <button><b>◉</b>我的</button>
+  </nav>
+<script>
+  const nav=document.getElementById('fx-bnav'),pill=nav.querySelector('.pill');
+  const btns=[...nav.querySelectorAll('button')],title=document.getElementById('fx-title');
+  function move(btn){pill.style.width=btn.offsetWidth+'px';
+    pill.style.transform=`translateX(${btn.offsetLeft-8}px)`;}
+  btns.forEach(btn=>btn.addEventListener('click',()=>{
+    btns.forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+    move(btn);title.textContent=btn.textContent.trim().slice(1);}));
+  move(btns[0]);addEventListener('resize',()=>move(nav.querySelector('.on')));</script>
+</body></html>

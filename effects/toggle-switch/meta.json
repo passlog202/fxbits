@@ -1,0 +1,17 @@
+{
+  "slug": "toggle-switch",
+  "nameZh": "弹性开关",
+  "nameEn": "Toggle Switch",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "表单",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "滑块带回弹地滑过轨道，开启亮起渐变，设置页的质感担当。",
+  "descriptionEn": "A springy toggle switch driven by a checkbox. Pure CSS."
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "testimonial-card",
+  "nameZh": "评价卡",
+  "nameEn": "Testimonial Card",
+  "category": "card",
+  "difficulty": 1,
+  "tags": [
+    "卡片",
+    "评价"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "大引号+星级+渐变头像的用户评价卡，落地页信任区标配。",
+  "descriptionEn": "Testimonial card with quote mark, stars and gradient avatar."
+}

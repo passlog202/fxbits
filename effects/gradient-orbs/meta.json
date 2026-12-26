@@ -1,0 +1,16 @@
+{
+  "slug": "gradient-orbs",
+  "nameZh": "光球漂浮",
+  "nameEn": "Gradient Orbs",
+  "category": "background",
+  "difficulty": 1,
+  "tags": [
+    "背景",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅（移动端降模糊）",
+  "reducedMotion": true,
+  "descriptionZh": "几颗彩色光球在深色背景里缓慢漂浮，柔光氛围天花板。",
+  "descriptionEn": "Colorful glowing orbs drift slowly over a dark backdrop."
+}

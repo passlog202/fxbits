@@ -1,0 +1,17 @@
+{
+  "slug": "text-scramble",
+  "nameZh": "乱码解码字",
+  "nameEn": "Text Scramble",
+  "category": "text",
+  "difficulty": 2,
+  "tags": [
+    "标题",
+    "黑客风",
+    "JS"
+  ],
+  "deps": [],
+  "mobile": "流畅，点击重播",
+  "reducedMotion": true,
+  "descriptionZh": "随机字符逐个锁定成真字，黑客终端式的解码入场，悬停重播。",
+  "descriptionEn": "Random glyphs lock into the real headline one by one, terminal-style."
+}

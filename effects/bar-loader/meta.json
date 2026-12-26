@@ -1,0 +1,16 @@
+{
+  "slug": "bar-loader",
+  "nameZh": "条形加载",
+  "nameEn": "Bar Loader",
+  "category": "loading",
+  "difficulty": 1,
+  "tags": [
+    "加载",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "五根柱子像均衡器一样起伏，音乐和数据类产品的加载脸。",
+  "descriptionEn": "Five bars bounce like an equalizer while things load."
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片灯箱 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{max-width:860px;margin:0 auto;padding:48px 20px}
+  h1{font-size:30px;margin:0 0 8px}p.sub{color:#9aa4b5;margin:0 0 28px}
+  .fx-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fx-thumbs button{height:190px;border:0;border-radius:18px;cursor:zoom-in;padding:20px;box-sizing:border-box;
+    display:flex;align-items:flex-end;color:#fff;font-size:19px;font-weight:800;text-align:left;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1.2),box-shadow .3s}
+  .fx-thumbs button:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 24px 48px rgba(0,0,0,.5)}
+  .fx-light{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;box-sizing:border-box;
+    background:rgba(5,8,14,.86);backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .fx-light.open{opacity:1;pointer-events:auto}
+  .fx-light figure{margin:0;width:min(880px,94vw);height:min(560px,78vh);border-radius:24px;padding:36px;
+    box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;
+    transform:scale(.92) translateY(16px);transition:transform .38s cubic-bezier(.2,.9,.3,1.25);
+    box-shadow:0 40px 100px rgba(0,0,0,.65)}
+  .fx-light.open figure{transform:none}
+  .fx-light b{font-size:38px;display:block;margin-bottom:10px}
+  .fx-light span{color:rgba(235,240,255,.9);line-height:1.7}
+  .fx-light .close{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.35);background:rgba(10,14,24,.5);color:#fff;font-size:20px}
+  @media (max-width:640px){.fx-thumbs{grid-template-columns:1fr 1fr}.fx-thumbs button{height:150px}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>图片灯箱</h1><p class="sub">点任意一张放大看。</p>
+  <div class="fx-thumbs" id="fx-thumbs">
+    <button data-t="云端之城" data-s="在云海之上，灯火像星星落在人间。清晨的雾还没散，整座城市浮在半空。"
+      style="background:linear-gradient(150deg,#2745c9,#7a2ea0)">云端之城</button>
+    <button data-t="深海之光" data-s="潜到没有阳光的地方，自己发光。水母拖着长长的光带，像海里的灯笼。"
+      style="background:linear-gradient(150deg,#0e6e6e,#0a2e4d)">深海之光</button>
+    <button data-t="大漠孤烟" data-s="风沙里也有方向。驼队在沙丘脊线上走成一条细线。"
+      style="background:linear-gradient(150deg,#c2410c,#7c2d12)">大漠孤烟</button>
+  </div></main>
+  <div class="fx-light" id="fx-light" role="dialog" aria-modal="true" aria-label="图片预览">
+    <figure id="fx-light-fig"><b id="fx-light-t"></b><span id="fx-light-s"></span></figure>
+    <button class="close" id="fx-light-close" aria-label="关闭">✕</button>
+  </div>
+<script>
+  const light=document.getElementById('fx-light'),fig=document.getElementById('fx-light-fig');
+  const title=document.getElementById('fx-light-t'),text=document.getElementById('fx-light-s');
+  let lastFocus=null;
+  document.getElementById('fx-thumbs').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    lastFocus=b;fig.style.background=b.style.background;
+    title.textContent=b.dataset.t;text.textContent=b.dataset.s;
+    light.classList.add('open');document.body.style.overflow='hidden';
+    document.getElementById('fx-light-close').focus();});
+  function close(){light.classList.remove('open');document.body.style.overflow='';
+    lastFocus?.focus();}
+  document.getElementById('fx-light-close').addEventListener('click',close);
+  light.addEventListener('click',e=>{if(e.target===light)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&light.classList.contains('open'))close();});</script>
+</body></html>

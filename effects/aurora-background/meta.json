@@ -1,0 +1,17 @@
+{
+  "slug": "aurora-background",
+  "nameZh": "极光背景",
+  "nameEn": "Aurora Background",
+  "category": "background",
+  "difficulty": 1,
+  "tags": [
+    "背景",
+    "渐变",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "几团彩色光晕缓慢漂移的极光背景，纯 CSS 模糊+动画，零 JS。",
+  "descriptionEn": "Slow-drifting aurora glow background. Pure CSS blur and keyframes, zero JS."
+}

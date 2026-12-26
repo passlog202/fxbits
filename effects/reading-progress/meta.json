@@ -1,0 +1,16 @@
+{
+  "slug": "reading-progress",
+  "nameZh": "阅读进度条",
+  "nameEn": "Reading Progress",
+  "category": "scroll",
+  "difficulty": 1,
+  "tags": [
+    "滚动",
+    "导航"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "页面顶部细线随阅读推进，长文博客标配，三行核心代码。",
+  "descriptionEn": "A thin bar at the top tracks reading progress."
+}

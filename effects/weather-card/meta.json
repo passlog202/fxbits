@@ -1,0 +1,16 @@
+{
+  "slug": "weather-card",
+  "nameZh": "天气卡",
+  "nameEn": "Weather Card",
+  "category": "card",
+  "difficulty": 1,
+  "tags": [
+    "卡片",
+    "天气"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "晴空渐变天气卡，CSS 太阳光晕+云朵漂移，温度大字报。",
+  "descriptionEn": "Sunny weather card with CSS sun glow and drifting clouds."
+}

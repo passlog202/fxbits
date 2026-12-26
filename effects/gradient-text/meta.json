@@ -1,0 +1,17 @@
+{
+  "slug": "gradient-text",
+  "nameZh": "渐变流光字",
+  "nameEn": "Gradient Flow Text",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "标题",
+    "渐变",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "标题文字带流动的渐变光泽，纯 CSS，改两个颜色就是你的品牌色。",
+  "descriptionEn": "Headline text with a flowing gradient sheen. Pure CSS, two colors to rebrand."
+}

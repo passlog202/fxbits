@@ -1,0 +1,16 @@
+{
+  "slug": "glitch-text",
+  "nameZh": "故障字",
+  "nameEn": "Glitch Text",
+  "category": "text",
+  "difficulty": 2,
+  "tags": [
+    "标题",
+    "赛博"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "RGB 色彩分离的故障错位字，偶尔抽一下，克制才高级。",
+  "descriptionEn": "RGB-split glitch headline that twitches occasionally."
+}

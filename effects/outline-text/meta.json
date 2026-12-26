@@ -1,0 +1,17 @@
+{
+  "slug": "outline-text",
+  "nameZh": "描边填充字",
+  "nameEn": "Outline Fill Text",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "标题",
+    "纯CSS",
+    "悬停"
+  ],
+  "deps": [],
+  "mobile": "触屏常显描边，点击填充",
+  "reducedMotion": true,
+  "descriptionZh": "空心描边大字，悬停时渐变从左向右灌满，编辑设计感拉满。",
+  "descriptionEn": "Hollow outlined headline that floods with gradient on hover."
+}

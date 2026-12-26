@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乱码解码字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow-x:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  .fx-scramble{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;cursor:pointer;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .fx-scramble .dim{color:#4f7cff;opacity:.75}
+  p{color:#9aa4b5}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div><h1 class="fx-scramble" id="fx-scramble" aria-label="DECODE 成功">DECODE 成功</h1><p>悬停或点击重播</p></div></main>
+<script>
+  const el=document.getElementById('fx-scramble'), TEXT=el.textContent.trim();
+  const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>*+=';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer=0;
+  function play(){
+    if(reduced){el.textContent=TEXT;return;}
+    clearInterval(timer); let frame=0;
+    timer=setInterval(()=>{
+      const locked=Math.floor(frame/3);
+      el.innerHTML=[...TEXT].map((c,i)=>{
+        if(c===' '||i<locked)return c;
+        return `<span class="dim">${GLYPHS[Math.random()*GLYPHS.length|0]}</span>`;
+      }).join('');
+      if(locked>=TEXT.length){clearInterval(timer);el.textContent=TEXT;}
+      frame++;
+    },34);
+  }
+  play();
+  el.addEventListener('pointerenter',play);
+  el.addEventListener('click',play);</script>
+</body></html>

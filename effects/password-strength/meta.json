@@ -1,0 +1,17 @@
+{
+  "slug": "password-strength",
+  "nameZh": "密码强度条",
+  "nameEn": "Password Strength",
+  "category": "form",
+  "difficulty": 2,
+  "tags": [
+    "表单",
+    "密码",
+    "反馈"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "边打边评分，四段强度条逐段点亮变色，弱到强一目了然。",
+  "descriptionEn": "Live scoring as you type; four segments light up from weak to strong."
+}

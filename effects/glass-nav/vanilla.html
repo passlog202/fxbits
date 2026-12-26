@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毛玻璃导航 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;
+    justify-content:space-between;padding:16px clamp(18px,5vw,44px);
+    background:rgba(11,14,20,.45);backdrop-filter:blur(14px) saturate(1.5);
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);
+    border-bottom:1px solid rgba(150,175,235,.12);
+    transition:background .35s,box-shadow .35s,padding .35s}
+  .fx-nav.scrolled{background:rgba(11,14,20,.82);padding-top:11px;padding-bottom:11px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45)}
+  .fx-logo{font-weight:800;font-size:19px;letter-spacing:.02em}
+  .fx-links{display:flex;gap:26px}
+  .fx-links a{color:#c6cede;text-decoration:none;font-size:15px}
+  .fx-links a:hover{color:#fff}
+  @media (max-width:640px){.fx-links{gap:16px}.fx-links a:nth-child(3){display:none}
+    .fx-nav{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}}
+  .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:120px 24px 40px;
+    background:radial-gradient(640px 420px at 25% 20%,rgba(79,124,255,.4),transparent 65%),
+      radial-gradient(560px 380px at 80% 30%,rgba(180,92,255,.32),transparent 65%)}
+  .hero h1{font-size:clamp(34px,7vw,60px);margin:0 0 14px}
+  .hero p{color:#9aa4b5;margin:0}
+  section{max-width:700px;margin:0 auto;padding:40px 24px 26vh;color:#b9c2d6;line-height:1.85}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <header class="fx-nav" id="fx-nav"><span class="fx-logo">fxbits</span>
+    <nav class="fx-links"><a href="#">效果</a><a href="#">文档</a><a href="#">投稿</a><a href="#">GitHub</a></nav>
+  </header>
+  <div class="hero"><div><h1>毛玻璃导航</h1><p>往下滚动，导航会加深并收紧。</p></div></div>
+  <section>backdrop-filter 把导航背后的内容模糊，彩色光晕透过玻璃若隐若现。滚动超过 24px 后切换深色背景和阴影，保证任何内容上都读得清。</section>
+<script>
+  const nav=document.getElementById('fx-nav');
+  let ticking=false;
+  function update(){nav.classList.toggle('scrolled',scrollY>24);ticking=false;}
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;
+    requestAnimationFrame(update);}},{passive:true});
+  update();</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "slug": "marquee",
+  "nameZh": "无缝跑马灯",
+  "nameEn": "Marquee",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "滚动条",
+    "纯CSS",
+    "品牌墙"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "内容无缝循环横滚，悬停暂停，两侧边缘渐隐，品牌墙与公告条标配。",
+  "descriptionEn": "Seamless infinite marquee, pauses on hover, edges fade out."
+}

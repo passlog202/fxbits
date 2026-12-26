@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>横向滚动 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{padding:52px 0 60px}
+  h1{font-size:30px;margin:0 24px 6px}p.sub{color:#9aa4b5;margin:0 24px 28px}
+  .fx-hscroll{display:flex;gap:18px;overflow-x:auto;padding:8px 24px 26px;cursor:grab;
+    scroll-snap-type:x proximity;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .fx-hscroll::-webkit-scrollbar{display:none}
+  .fx-hscroll.dragging{cursor:grabbing;scroll-snap-type:none}
+  .fx-hscroll section{flex:0 0 272px;height:340px;border-radius:22px;padding:26px;box-sizing:border-box;
+    scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;
+    border:1px solid rgba(160,185,255,.18);user-select:none}
+  .fx-hscroll b{font-size:23px;display:block;margin-bottom:8px}
+  .fx-hscroll span{color:rgba(235,240,255,.85);line-height:1.65;font-size:14px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>精选合集</h1><p class="sub">滚轮、拖拽或横滑，看看右边还有什么。</p>
+  <div class="fx-hscroll" id="fx-hscroll">
+    <section style="background:linear-gradient(165deg,#2745c9,#101d4d)"><b>深海</b><span>向下潜，压力和安静一起变大。</span></section>
+    <section style="background:linear-gradient(165deg,#c2185b,#4a0e2e)"><b>晚霞</b><span>一天里最温柔的十分钟。</span></section>
+    <section style="background:linear-gradient(165deg,#0e6e6e,#062a2a)"><b>雨林</b><span>叶子比伞大，雨声比话密。</span></section>
+    <section style="background:linear-gradient(165deg,#b45309,#3f1d02)"><b>沙漠</b><span>风把时间吹成波浪的形状。</span></section>
+    <section style="background:linear-gradient(165deg,#6d28d9,#1e1040)"><b>极光</b><span>天空在夜里悄悄放烟花。</span></section>
+    <section style="background:linear-gradient(165deg,#155e75,#082f3a)"><b>冰川</b><span>蓝得不真实，却是真的。</span></section>
+  </div></main>
+<script>
+  const rail=document.getElementById('fx-hscroll');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rail.addEventListener('wheel',e=>{
+      if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();
+        rail.scrollLeft+=e.deltaY;}},{passive:false});}
+  let down=false,startX=0,startL=0;
+  rail.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;startL=rail.scrollLeft;
+    rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});
+  rail.addEventListener('pointermove',e=>{if(down)rail.scrollLeft=startL-(e.clientX-startX);});
+  ['pointerup','pointercancel'].forEach(ev=>rail.addEventListener(ev,()=>{
+    down=false;rail.classList.remove('dragging');}));</script>
+</body></html>

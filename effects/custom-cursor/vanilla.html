@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自定义光标 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  @media (pointer:fine){body,a,button{cursor:none}}
+  main{min-height:100vh;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;text-align:center}
+  h1{font-size:clamp(30px,6vw,50px);margin:0}
+  .fx-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .fx-links a,.fx-links button{padding:14px 28px;border-radius:999px;border:1px solid #33415f;
+    background:#151d2f;color:#e6e9f0;font-size:16px;font-weight:700;text-decoration:none}
+  .fx-cur-dot,.fx-cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;
+    transform:translate(-50%,-50%)}
+  .fx-cur-dot{width:7px;height:7px;background:#8fb0ff}
+  .fx-cur-ring{width:38px;height:38px;border:1.5px solid rgba(143,176,255,.75);
+    transition:width .25s,height .25s,background .25s,border-color .25s}
+  .fx-cur-ring.grow{width:64px;height:64px;background:rgba(79,124,255,.14);border-color:rgba(180,205,255,.95)}
+  @media (pointer:coarse){.fx-cur-dot,.fx-cur-ring{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>移动鼠标试试</h1>
+    <div class="fx-links">
+      <a href="#" data-cursor>一个链接</a>
+      <button data-cursor>一个按钮</button>
+      <a href="#" data-cursor>再来一个</a>
+    </div>
+  </main>
+  <div class="fx-cur-ring" id="fx-ring" aria-hidden="true"></div>
+  <div class="fx-cur-dot" id="fx-dot" aria-hidden="true"></div>
+<script>
+  const dot=document.getElementById('fx-dot'),ring=document.getElementById('fx-ring');
+  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
+      dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+    (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+      ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);})();
+    document.querySelectorAll('a,button,[data-cursor]').forEach(el=>{
+      el.addEventListener('pointerenter',()=>ring.classList.add('grow'));
+      el.addEventListener('pointerleave',()=>ring.classList.remove('grow'));});}
+  else{dot.style.display=ring.style.display='none';
+    document.body.style.cursor='auto';}</script>
+</body></html>

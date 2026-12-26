@@ -1,0 +1,17 @@
+{
+  "slug": "glass-card",
+  "nameZh": "玻璃拟态卡",
+  "nameEn": "Glass Card",
+  "category": "card",
+  "difficulty": 1,
+  "tags": [
+    "卡片",
+    "纯CSS",
+    "毛玻璃"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "半透明毛玻璃卡片，透出背景渐变。纯 CSS，适合资料卡和登录框。",
+  "descriptionEn": "Frosted-glass card over a gradient. Pure CSS, great for profile and login cards."
+}

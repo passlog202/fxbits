@@ -1,0 +1,16 @@
+{
+  "slug": "glass-nav",
+  "nameZh": "毛玻璃导航",
+  "nameEn": "Glass Nav",
+  "category": "nav",
+  "difficulty": 1,
+  "tags": [
+    "导航",
+    "毛玻璃"
+  ],
+  "deps": [],
+  "mobile": "流畅（模糊降级）",
+  "reducedMotion": true,
+  "descriptionZh": "导航栏半透明毛玻璃，滚动后自动加深加阴影。现代站点标配。",
+  "descriptionEn": "Frosted glass navbar that deepens on scroll."
+}

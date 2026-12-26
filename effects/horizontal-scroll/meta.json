@@ -1,0 +1,17 @@
+{
+  "slug": "horizontal-scroll",
+  "nameZh": "横向滚动",
+  "nameEn": "Horizontal Scroll",
+  "category": "scroll",
+  "difficulty": 2,
+  "tags": [
+    "滚动",
+    "卡片墙",
+    "拖动"
+  ],
+  "deps": [],
+  "mobile": "触摸原生横滑",
+  "reducedMotion": true,
+  "descriptionZh": "卡片墙横向滚动：滚轮转横移、鼠标可拖拽，两端渐隐提示还有内容。",
+  "descriptionEn": "Horizontal card rail: wheel converts to sideways, drag to scroll, faded edges."
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头像堆叠 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;align-content:center;gap:20px}
+  p{color:#9aa4b5;margin:0}
+  .fx-avatars{display:flex;padding:10px}
+  .fx-avatars span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:19px;color:#fff;border:3px solid #0b0e14;margin-left:-16px;cursor:pointer;
+    transition:transform .32s cubic-bezier(.2,.9,.3,1.35),margin .32s;position:relative}
+  .fx-avatars span:first-child{margin-left:0}
+  .fx-avatars:hover span{margin-left:5px}
+  .fx-avatars:hover span:first-child{margin-left:0}
+  .fx-avatars span:hover{transform:translateY(-9px) scale(1.1);z-index:2}
+  .fx-avatars .more{background:#232e47;color:#c9d3e6;font-size:15px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main>
+    <div class="fx-avatars" aria-label="参与成员">
+      <span style="background:linear-gradient(145deg,#4f7cff,#7a4fff)" title="小蓝">蓝</span>
+      <span style="background:linear-gradient(145deg,#f0447c,#ff8a5c)" title="小桃">桃</span>
+      <span style="background:linear-gradient(145deg,#2fd4c4,#159a7c)" title="小青">青</span>
+      <span style="background:linear-gradient(145deg,#ffd166,#f08c2e)" title="小金">金</span>
+      <span style="background:linear-gradient(145deg,#9b5cff,#4f7cff)" title="小紫">紫</span>
+      <span class="more" title="还有 9 人">+9</span>
+    </div>
+    <p>已有 14 人参与，把鼠标放上去看看。</p>
+  </main>
+
+</body></html>

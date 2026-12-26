@@ -1,0 +1,17 @@
+{
+  "slug": "checkbox-check",
+  "nameZh": "勾选动画",
+  "nameEn": "Checkbox Check",
+  "category": "form",
+  "difficulty": 1,
+  "tags": [
+    "表单",
+    "复选框",
+    "SVG"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点选时对勾一笔描出来，方框同步填色，同意协议也要有仪式感。",
+  "descriptionEn": "The check draws itself stroke by stroke as the box fills."
+}

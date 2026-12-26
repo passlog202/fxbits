@@ -1,0 +1,17 @@
+{
+  "slug": "masonry",
+  "nameZh": "瀑布流",
+  "nameEn": "Masonry",
+  "category": "layout",
+  "difficulty": 1,
+  "tags": [
+    "布局",
+    "画廊",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "纯 CSS columns 瀑布流，卡片高低错落，hover 轻抬，零 JS。",
+  "descriptionEn": "Pure CSS columns masonry with staggered gradient cards, zero JS."
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "reveal-letters",
+  "nameZh": "逐字浮现",
+  "nameEn": "Reveal Letters",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "标题",
+    "入场"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "标题一个字一个字浮现上移，入场仪式感拉满，纯 CSS 延迟阶梯。",
+  "descriptionEn": "Headline letters fade and rise one by one. Pure CSS staggered delays."
+}

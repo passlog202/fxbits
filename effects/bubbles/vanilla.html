@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气泡上升 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  body{background:linear-gradient(180deg,#07202e,#04141f);overflow:hidden}
+  .fx-bub{position:fixed;bottom:-90px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(160,220,255,.12) 45%,rgba(120,200,255,.05) 70%);
+    border:1px solid rgba(190,230,255,.35);
+    animation:fx-rise linear infinite}
+  @keyframes fx-rise{0%{transform:translate(0,0)}25%{transform:translate(14px,-28vh)}
+    50%{transform:translate(-12px,-55vh)}75%{transform:translate(10px,-82vh)}
+    100%{transform:translate(-6px,-112vh)}}
+  main{min-height:100vh;display:grid;place-items:center;position:relative}
+  h1{font-size:clamp(30px,6vw,52px);margin:0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>气泡上升</h1></main>
+<script>
+  // 生成 18 个大小/位置/节奏不同的气泡
+  for(let i=0;i<18;i++){const b=document.createElement('i');b.className='fx-bub';
+    const s=10+Math.random()*54;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;`+
+      `animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;`+
+      `opacity:${.35+Math.random()*.55}`;
+    document.body.appendChild(b);}</script>
+</body></html>

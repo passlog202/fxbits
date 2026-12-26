@@ -1,0 +1,16 @@
+{
+  "slug": "modal-pop",
+  "nameZh": "弹窗入场",
+  "nameEn": "Modal Pop",
+  "category": "nav",
+  "difficulty": 2,
+  "tags": [
+    "导航",
+    "弹窗"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "遮罩淡入、卡片回弹放大，Esc 和点遮罩关闭，焦点自动进出。",
+  "descriptionEn": "Backdrop fades, card pops with a spring. Esc and click-out close."
+}

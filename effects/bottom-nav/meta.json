@@ -1,0 +1,17 @@
+{
+  "slug": "bottom-nav",
+  "nameZh": "底部导航",
+  "nameEn": "Bottom Nav",
+  "category": "nav",
+  "difficulty": 1,
+  "tags": [
+    "导航",
+    "移动端",
+    "指示器"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "移动端底部导航，选中胶囊指示器滑动跟随，图标轻微弹跳。",
+  "descriptionEn": "Mobile bottom nav with a sliding pill indicator behind the active tab."
+}

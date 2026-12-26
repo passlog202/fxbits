@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据指标卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-stats-card{width:min(320px,90vw);background:#121722;border:1px solid #26304a;border-radius:20px;
+    padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .fx-stats-card .label{color:#9aa4b5;font-size:13px;margin:0 0 8px}
+  .fx-num-row{display:flex;align-items:center;gap:12px}
+  .fx-big{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums}
+  .fx-delta{font-size:12px;font-weight:700;color:#2fd4c4;background:rgba(47,212,196,.13);
+    padding:3px 9px;border-radius:999px}
+  .fx-spark{width:100%;height:64px;margin-top:16px;display:block}
+  .fx-spark .line{fill:none;stroke:#4f7cff;stroke-width:2.5;stroke-linecap:round;
+    stroke-dasharray:600;stroke-dashoffset:600;animation:fx-draw 1.6s .2s ease forwards}
+  .fx-spark .area{fill:url(#fx-grad);opacity:0;animation:fx-fade 1s 1s ease forwards}
+  @keyframes fx-draw{to{stroke-dashoffset:0}}
+  @keyframes fx-fade{to{opacity:1}}
+  .fx-sub{color:#9aa4b5;font-size:12px;margin:10px 0 0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><section class="fx-stats-card">
+    <p class="label">本月访问量</p>
+    <div class="fx-num-row"><span class="fx-big">128,430</span><span class="fx-delta">▲ 12.5%</span></div>
+    <svg class="fx-spark" viewBox="0 0 280 64" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fx-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4f7cff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#4f7cff" stop-opacity="0"/></linearGradient></defs>
+      <path class="area" d="M0,50 L40,44 L80,48 L120,34 L160,38 L200,24 L240,28 L280,12 L280,64 L0,64 Z"/>
+      <path class="line" d="M0,50 L40,44 L80,48 L120,34 L160,38 L200,24 L240,28 L280,12"/>
+    </svg>
+    <p class="fx-sub">较上月 +14,280 · 近 8 周趋势</p>
+  </section></main>
+
+</body></html>

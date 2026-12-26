@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下拉菜单 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:start center;padding:12vh 16px}
+  .fx-dd{position:relative}
+  .fx-dd>button{display:flex;gap:10px;align-items:center;padding:13px 22px;border-radius:14px;cursor:pointer;
+    border:1px solid #33415f;background:linear-gradient(160deg,#1a2236,#121826);color:#e6e9f0;font-size:16px;font-weight:700}
+  .fx-dd .chev{transition:transform .3s}
+  .fx-dd.open .chev{transform:rotate(180deg)}
+  .fx-dd ul{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;margin:0;padding:8px;list-style:none;
+    border-radius:16px;background:rgba(20,26,40,.92);border:1px solid #2c3a58;backdrop-filter:blur(14px);
+    box-shadow:0 24px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px) scale(.98);
+    transform-origin:20% 0;pointer-events:none;transition:opacity .22s,transform .22s cubic-bezier(.2,.9,.3,1.2)}
+  .fx-dd.open ul{opacity:1;transform:none;pointer-events:auto}
+  .fx-dd li button{display:flex;justify-content:space-between;width:100%;padding:11px 14px;border:0;border-radius:10px;
+    background:none;color:#c9d3e6;font-size:15px;cursor:pointer;text-align:left}
+  .fx-dd li button:hover,.fx-dd li button:focus-visible{background:rgba(79,124,255,.16);color:#fff}
+  .fx-dd kbd{color:#7d8aa5;font-size:12px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="fx-dd" id="fx-dd">
+    <button aria-haspopup="menu" aria-expanded="false" id="fx-dd-btn">文件 <span class="chev">▾</span></button>
+    <ul role="menu">
+      <li><button role="menuitem">新建项目 <kbd>Ctrl N</kbd></button></li>
+      <li><button role="menuitem">打开… <kbd>Ctrl O</kbd></button></li>
+      <li><button role="menuitem">导出为图片 <kbd>Ctrl E</kbd></button></li>
+      <li><button role="menuitem">分享链接</button></li>
+    </ul></div></main>
+<script>
+  const dd=document.getElementById('fx-dd'),btn=document.getElementById('fx-dd-btn');
+  function set(open){dd.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);}
+  btn.addEventListener('click',e=>{e.stopPropagation();set(!dd.classList.contains('open'));});
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);btn.focus();}});</script>
+</body></html>

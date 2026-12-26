@@ -1,0 +1,17 @@
+{
+  "slug": "beam-background",
+  "nameZh": "光束背景",
+  "nameEn": "Beam Background",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "纯CSS",
+    "氛围"
+  ],
+  "deps": [],
+  "mobile": "流畅，光束减弱",
+  "reducedMotion": true,
+  "descriptionZh": "几道斜光束从顶部缓慢扫过，像舞台追光洒进页面。",
+  "descriptionEn": "Slanted light beams sweep slowly from the top, stage-light style."
+}

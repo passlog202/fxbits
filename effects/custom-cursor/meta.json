@@ -1,0 +1,16 @@
+{
+  "slug": "custom-cursor",
+  "nameZh": "自定义光标",
+  "nameEn": "Custom Cursor",
+  "category": "cursor",
+  "difficulty": 2,
+  "tags": [
+    "鼠标",
+    "氛围"
+  ],
+  "deps": [],
+  "mobile": "触屏关闭",
+  "reducedMotion": true,
+  "descriptionZh": "圆点+圆环双层光标，圆环惯性跟随，悬停可点元素时放大。",
+  "descriptionEn": "Dot-and-ring custom cursor with inertial ring that grows over links."
+}

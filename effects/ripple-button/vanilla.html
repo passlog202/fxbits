@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涟漪按钮 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center}
+  .fx-ripple{position:relative;overflow:hidden;border:0;cursor:pointer;
+    padding:16px 44px;border-radius:14px;font-size:17px;font-weight:700;color:#fff;background:#4f7cff}
+  .fx-ripple i{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);
+    transform:translate(-50%,-50%) scale(0);animation:fx-rip .6s ease-out forwards;pointer-events:none}
+  @keyframes fx-rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><button class="fx-ripple" id="fx-ripple">点我试试</button></main>
+<script>
+  const el=document.getElementById('fx-ripple');
+  el.addEventListener('click',e=>{const r=el.getBoundingClientRect();
+    const d=Math.max(r.width,r.height)*2.2, i=document.createElement('i');
+    i.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;
+    el.appendChild(i); setTimeout(()=>i.remove(),650);});</script>
+</body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通知弹窗 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center}
+  .fx-fire{border:0;cursor:pointer;padding:15px 36px;border-radius:999px;font-size:16px;font-weight:700;
+    color:#fff;background:linear-gradient(100deg,#4f7cff,#7a4fff);transition:transform .15s}
+  .fx-fire:active{transform:scale(.96)}
+  .fx-toasts{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;
+    gap:12px;width:min(340px,calc(100vw - 40px))}
+  .fx-toast{position:relative;overflow:hidden;background:rgba(20,27,44,.92);
+    border:1px solid #33415f;border-radius:16px;padding:16px 18px 19px;
+    box-shadow:0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(10px);
+    transform:translateX(120%);opacity:0;
+    transition:transform .5s cubic-bezier(.2,.9,.25,1.15),opacity .35s}
+  .fx-toast.in{transform:none;opacity:1}
+  .fx-toast.out{transform:translateX(120%);opacity:0}
+  .fx-toast b{display:block;margin-bottom:3px;font-size:15px}
+  .fx-toast span{color:#9aa4b5;font-size:14px;line-height:1.55}
+  .fx-toast .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;
+    background:linear-gradient(90deg,#4f7cff,#2fd4c4)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><button class="fx-fire" id="fx-fire">发送通知</button></main>
+  <div class="fx-toasts" id="fx-toasts" aria-live="polite"></div>
+<script>
+  const DURATION=3400;
+  const box=document.getElementById('fx-toasts');
+  let n=0;
+  function toast(title,msg){
+    const el=document.createElement('div');el.className='fx-toast';
+    el.innerHTML=`<b></b><span></span><i class="bar"></i>`;
+    el.querySelector('b').textContent=title;
+    el.querySelector('span').textContent=msg;
+    box.appendChild(el);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+    const bar=el.querySelector('.bar');
+    if(!reduced)bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],
+      {duration:DURATION,easing:'linear',fill:'forwards'});
+    else bar.style.transform='scaleX(0)';
+    setTimeout(()=>{el.classList.add('out');
+      setTimeout(()=>el.remove(),reduced?0:520);},DURATION);}
+  document.getElementById('fx-fire').addEventListener('click',()=>{
+    n++;toast('操作成功 ✓','这是第 '+n+' 条通知，进度条走完自动消失。');});</script>
+</body></html>

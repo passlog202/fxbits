@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吸附滚动 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-snap{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  .fx-snap section{height:100%;scroll-snap-align:start;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+  .fx-snap h2{font-size:clamp(36px,8vw,72px);margin:0 0 14px;letter-spacing:.02em}
+  .fx-snap p{color:rgba(235,240,255,.85);font-size:17px;margin:0}
+  .fx-snap .hint{margin-top:38px;font-size:13px;letter-spacing:.3em;opacity:.75;
+    animation:fx-bob 1.8s ease-in-out infinite}
+  @keyframes fx-bob{50%{transform:translateY(8px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-snap">
+    <section style="background:radial-gradient(800px 500px at 50% 20%,#2a3f7d,#0b0e14)"><div>
+      <h2>第一屏</h2><p>往下滚一格，稳稳停在下一屏。</p><div class="hint">向下滚动 ↓</div></div></section>
+    <section style="background:radial-gradient(800px 500px at 50% 20%,#5b2a7d,#0e0a1a)"><div>
+      <h2>第二屏</h2><p>scroll-snap 自动吸附，不会停在半中间。</p></div></section>
+    <section style="background:radial-gradient(800px 500px at 50% 20%,#0e5c5c,#071414)"><div>
+      <h2>第三屏</h2><p>产品发布页、故事页都爱用这一招。</p></div></section>
+    <section style="background:radial-gradient(800px 500px at 50% 20%,#7d3a1a,#170c05)"><div>
+      <h2>最后一屏</h2><p>纯 CSS，零 JS。</p></div></section>
+  </div>
+
+</body></html>

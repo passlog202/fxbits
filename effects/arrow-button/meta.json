@@ -1,0 +1,17 @@
+{
+  "slug": "arrow-button",
+  "nameZh": "箭头滑动按钮",
+  "nameEn": "Arrow Button",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "纯CSS",
+    "悬停"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "悬停时箭头滑入、文字让位，克制又有设计感的链接按钮。",
+  "descriptionEn": "On hover an arrow slides in and the label makes room. Quietly designed."
+}

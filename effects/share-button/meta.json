@@ -1,0 +1,17 @@
+{
+  "slug": "share-button",
+  "nameZh": "分享展开按钮",
+  "nameEn": "Share Button",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "分享",
+    "展开"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点分享，一排渠道图标依次弹开，再点收起。",
+  "descriptionEn": "Tap share and channel icons spring out one by one."
+}

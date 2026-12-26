@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回到顶部 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{max-width:680px;margin:0 auto;padding:14vh 24px 24vh;line-height:1.9;color:#b9c2d6}
+  h1{color:#e6e9f0}
+  .fx-top{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;
+    border:1px solid #2a3550;background:rgba(18,23,34,.9);color:#dbe4f5;font-size:19px;cursor:pointer;
+    opacity:0;transform:translateY(16px);pointer-events:none;
+    transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1)}
+  .fx-top.show{opacity:1;transform:none;pointer-events:auto}
+  .fx-top svg{position:absolute;inset:-1px;transform:rotate(-90deg)}
+  .fx-top circle{fill:none;stroke-width:3}
+  .fx-top .track{stroke:#26304a}
+  .fx-top .bar{stroke:#4f7cff;stroke-linecap:round}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>回到顶部</h1><p>往下滚动超过一屏，右下角会出现按钮，圆环是阅读进度。</p>
+  <p>长文、文档、商品详情页都适合。按钮只在需要时出现，不抢画面。</p>
+  <p>继续往下……</p><p>再往下……</p><p>快到底了，点右下角试试。</p></main>
+  <button class="fx-top" id="fx-top" aria-label="回到顶部">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="track" cx="27" cy="27" r="24"/>
+      <circle class="bar" id="fx-top-bar" cx="27" cy="27" r="24"/>
+    </svg>↑</button>
+<script>
+  const btn=document.getElementById('fx-top'), bar=document.getElementById('fx-top-bar');
+  const C=2*Math.PI*24;
+  bar.style.strokeDasharray=C; bar.style.strokeDashoffset=C;
+  let ticking=false;
+  function update(){const max=document.documentElement.scrollHeight-innerHeight;
+    const p=max>0?scrollY/max:0;
+    bar.style.strokeDashoffset=C*(1-p);
+    btn.classList.toggle('show',scrollY>innerHeight*.8); ticking=false;}
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;
+    requestAnimationFrame(update);}},{passive:true});
+  update();
+  btn.addEventListener('click',()=>{
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({top:0,behavior:reduced?'auto':'smooth'});});</script>
+</body></html>

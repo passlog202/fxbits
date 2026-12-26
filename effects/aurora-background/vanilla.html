@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极光背景 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#070a12;color:#eef1f8;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  /* 改这里：三团光的颜色和漂移速度 */
+  .fx-aurora{position:fixed;inset:0;z-index:-1;filter:blur(70px);opacity:.75}
+  .fx-aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%}
+  .fx-aurora i:nth-child(1){background:#2745c9;left:-15%;top:-25%;animation:fx-drift 16s ease-in-out infinite alternate}
+  .fx-aurora i:nth-child(2){background:#7a2ea0;right:-18%;top:-10%;animation:fx-drift 20s ease-in-out infinite alternate-reverse}
+  .fx-aurora i:nth-child(3){background:#0e6e6e;left:25%;bottom:-35%;animation:fx-drift 24s ease-in-out infinite alternate}
+  @keyframes fx-drift{to{transform:translate(6vmax,4vmax) scale(1.15)}}
+  main{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+  h1{font-size:clamp(32px,7vw,60px);margin:0 0 12px}
+  p{color:#b9c2d6;margin:0}
+  @media (max-width:640px){.fx-aurora{filter:blur(45px);opacity:.6}}
+  @media (prefers-reduced-motion: reduce){.fx-aurora i{animation:none}}
+</style></head><body>
+  <div class="fx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main><div><h1>极光背景</h1><p>纯 CSS，三团光晕慢慢漂</p></div></main>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "slug": "ripple-button",
+  "nameZh": "涟漪按钮",
+  "nameEn": "Ripple Button",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "点击反馈"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点击处扩散一圈涟漪，Material 经典反馈，二十行搞定。",
+  "descriptionEn": "A ripple spreads from the exact click point. Classic tap feedback."
+}

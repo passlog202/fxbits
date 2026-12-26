@@ -1,0 +1,16 @@
+{
+  "slug": "confetti",
+  "nameZh": "庆祝纸屑",
+  "nameEn": "Confetti",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "庆祝",
+    "Canvas"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点击任意处爆发彩色纸屑，带旋转翻面，庆祝时刻专用。",
+  "descriptionEn": "Colorful confetti bursts with spin and flutter on click."
+}

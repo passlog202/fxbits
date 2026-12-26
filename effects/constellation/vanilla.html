@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星座连线 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  canvas{position:fixed;inset:0;z-index:-1}
+  main{min-height:100vh;display:grid;place-items:center}
+  h1{font-size:clamp(30px,6vw,52px);margin:0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-con" aria-hidden="true"></canvas>
+  <main><h1>星座连线</h1></main>
+<script>
+  const LINK=130; // 连线距离阈值
+  const cv=document.getElementById('fx-con'),ctx=cv.getContext('2d');
+  let pts=[],raf=0,visible=true;
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;
+    const n=Math.min(90,Math.floor(cv.width*cv.height/16000));
+    pts=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.6}));}
+  function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<LINK*LINK){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(110,150,255,${(1-Math.sqrt(d)/LINK)*.45})`;
+        ctx.lineWidth=1;ctx.stroke();}}
+    for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle='rgba(190,215,255,.9)';ctx.fill();}
+    if(visible)raf=requestAnimationFrame(draw);}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    resize();raf=requestAnimationFrame(draw);addEventListener('resize',resize);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);if(visible)raf=requestAnimationFrame(draw);}).observe(cv);}</script>
+</body></html>

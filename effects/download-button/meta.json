@@ -1,0 +1,17 @@
+{
+  "slug": "download-button",
+  "nameZh": "下载进度按钮",
+  "nameEn": "Download Button",
+  "category": "button",
+  "difficulty": 2,
+  "tags": [
+    "按钮",
+    "进度",
+    "反馈"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点下变进度条填充，百分比走完变对勾，下载状态一目了然。",
+  "descriptionEn": "Click and the button fills with progress, ending in a check mark."
+}

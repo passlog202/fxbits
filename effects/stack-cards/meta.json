@@ -1,0 +1,17 @@
+{
+  "slug": "stack-cards",
+  "nameZh": "堆叠卡片",
+  "nameEn": "Stack Cards",
+  "category": "card",
+  "difficulty": 1,
+  "tags": [
+    "卡片",
+    "纯CSS",
+    "悬停"
+  ],
+  "deps": [],
+  "mobile": "点击/聚焦展开",
+  "reducedMotion": true,
+  "descriptionZh": "三张卡错落堆叠，悬停时扇形展开，像摊开一手牌。",
+  "descriptionEn": "Three stacked cards fan out on hover, like spreading a hand of cards."
+}

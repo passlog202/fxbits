@@ -1,0 +1,16 @@
+{
+  "slug": "otp-input",
+  "nameZh": "验证码输入框",
+  "nameEn": "OTP Input",
+  "category": "form",
+  "difficulty": 2,
+  "tags": [
+    "表单",
+    "验证码"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "六格验证码，自动跳格、退格回退、整段粘贴自动分发。",
+  "descriptionEn": "Six boxes that auto-advance, backspace back, and split pasted codes."
+}

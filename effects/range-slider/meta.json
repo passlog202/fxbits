@@ -1,0 +1,16 @@
+{
+  "slug": "range-slider",
+  "nameZh": "美化滑杆",
+  "nameEn": "Range Slider",
+  "category": "form",
+  "difficulty": 1,
+  "tags": [
+    "表单",
+    "滑杆"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "原生滑杆换皮：已选段渐变填充，拖动时数值气泡跟随。",
+  "descriptionEn": "Native range restyled: gradient fill and a value bubble that follows."
+}

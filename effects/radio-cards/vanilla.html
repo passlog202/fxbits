@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单选卡片 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-plans{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .fx-plan{position:relative;width:180px;padding:24px 20px;border-radius:18px;cursor:pointer;
+    border:1.5px solid #26304a;background:#121722;transition:border-color .25s,transform .25s,box-shadow .25s}
+  .fx-plan:hover{transform:translateY(-4px)}
+  .fx-plan input{position:absolute;opacity:0;width:0;height:0}
+  .fx-plan h3{margin:0 0 6px;font-size:17px}
+  .fx-plan .price{font-size:28px;font-weight:800;margin:8px 0}
+  .fx-plan p{margin:0;color:#8b96ab;font-size:13px;line-height:1.6}
+  .fx-plan .badge{position:absolute;top:-11px;right:14px;padding:3px 10px;border-radius:999px;
+    background:linear-gradient(100deg,#4f7cff,#7a4fff);color:#fff;font-size:12px;font-weight:700;
+    opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+  .fx-plan:has(input:checked){border-color:#4f7cff;box-shadow:0 14px 36px rgba(79,124,255,.28)}
+  .fx-plan:has(input:checked) .badge{opacity:1;transform:scale(1)}
+  .fx-plan:has(input:focus-visible){box-shadow:0 0 0 3px rgba(79,124,255,.45)}
+  @media (max-width:560px){.fx-plan{width:min(300px,86vw)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="fx-plans" role="radiogroup" aria-label="选择套餐">
+    <label class="fx-plan"><input type="radio" name="plan" value="free">
+      <span class="badge">已选</span><h3>免费版</h3><div class="price">¥0</div>
+      <p>基础效果全开，适合尝鲜</p></label>
+    <label class="fx-plan"><input type="radio" name="plan" value="pro" checked>
+      <span class="badge">已选</span><h3>专业版</h3><div class="price">¥19</div>
+      <p>全部效果加新款抢先体验</p></label>
+    <label class="fx-plan"><input type="radio" name="plan" value="team">
+      <span class="badge">已选</span><h3>团队版</h3><div class="price">¥59</div>
+      <p>多人协作与私有组件库</p></label>
+  </div></main>
+
+</body></html>

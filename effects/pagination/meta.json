@@ -1,0 +1,16 @@
+{
+  "slug": "pagination",
+  "nameZh": "分页器",
+  "nameEn": "Pagination",
+  "category": "nav",
+  "difficulty": 1,
+  "tags": [
+    "导航",
+    "列表"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "带省略号的智能分页器，当前页渐变高亮，上一页/下一页边界禁用。",
+  "descriptionEn": "Smart pagination with ellipsis, gradient current page, disabled edges."
+}

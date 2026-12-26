@@ -1,0 +1,16 @@
+{
+  "slug": "music-card",
+  "nameZh": "音乐播放卡",
+  "nameEn": "Music Card",
+  "category": "card",
+  "difficulty": 2,
+  "tags": [
+    "卡片",
+    "音乐"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "黑胶唱片旋转、均衡器柱跳动、进度条推进的播放卡。",
+  "descriptionEn": "Spinning vinyl, dancing equalizer bars and progress."
+}

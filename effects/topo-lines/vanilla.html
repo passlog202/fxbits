@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等高线 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-topo{position:fixed;inset:0;z-index:-1;display:grid;place-items:center;overflow:hidden}
+  .fx-topo svg{width:160vmax;height:160vmax;animation:fx-breathe 14s ease-in-out infinite alternate}
+  .fx-topo circle{fill:none;stroke:rgba(110,150,255,.16);stroke-width:1}
+  @keyframes fx-breathe{from{transform:scale(1) rotate(0deg)}to{transform:scale(1.06) rotate(2deg)}}
+  main{min-height:100vh;display:grid;place-items:center}
+  h1{font-size:clamp(30px,6vw,52px);margin:0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-topo" aria-hidden="true"><svg id="fx-topo" viewBox="0 0 1000 1000"></svg></div>
+  <main><h1>等高线</h1></main>
+<script>
+  // 生成 26 圈带波浪变形的同心等高线
+  const svg=document.getElementById('fx-topo'),NS=svg.namespaceURI;
+  for(let ring=0;ring<26;ring++){const r0=40+ring*36;let d='';
+    for(let a=0;a<=360;a+=6){const rad=a*Math.PI/180;
+      const r=r0+Math.sin(rad*3+ring*.7)*14+Math.sin(rad*5-ring*.4)*7;
+      const x=500+Math.cos(rad)*r,y=500+Math.sin(rad)*r*.82;
+      d+=(a===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1);}
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d+'Z');p.setAttribute('fill','none');
+    p.setAttribute('stroke',`rgba(110,150,255,${.05+ (ring%5)*.035})`);
+    svg.appendChild(p);}</script>
+</body></html>

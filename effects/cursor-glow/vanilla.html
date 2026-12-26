@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光标光晕 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  body{overflow:hidden}
+  .fx-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;
+    left:0;top:0;transform:translate(-50%,-50%);mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(79,124,255,.32),transparent 65%)}
+  main{min-height:100vh;display:grid;place-items:center}
+  h1{font-size:clamp(30px,6vw,52px)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-glow" id="fx-glow" aria-hidden="true"></div>
+  <main><h1>移动鼠标，光晕跟着你</h1></main>
+<script>
+  const el=document.getElementById('fx-glow');
+  let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty;
+  if(matchMedia('(pointer:fine)').matches &&
+     !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;});
+    (function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12; // 惯性跟随
+      el.style.transform=`translate(${x-260}px,${y-260}px)`;
+      requestAnimationFrame(loop);})();}
+  else el.style.display='none';</script>
+</body></html>

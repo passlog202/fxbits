@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载进度按钮 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center}
+  .fx-dl{position:relative;overflow:hidden;cursor:pointer;min-width:220px;
+    padding:16px 34px;border-radius:14px;border:1px solid #2c4a8a;background:#14213d;
+    color:#dbe7ff;font-size:16px;font-weight:700}
+  .fx-dl .fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,#2f6bff,#7a4fff)}
+  .fx-dl .label{position:relative;display:inline-flex;gap:8px;align-items:center}
+  .fx-dl.done{border-color:#1f6b4a;background:#0f2a1e;color:#a7f3c9}
+  .fx-dl.done .fill{background:linear-gradient(90deg,#14532d,#1f7a4d)}
+  .fx-dl:disabled{cursor:default}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><button class="fx-dl" id="fx-dl"><span class="fill" id="fx-dl-fill"></span><span class="label" id="fx-dl-label">↓ 下载安装包</span></button></main>
+<script>
+  const btn=document.getElementById('fx-dl'), fill=document.getElementById('fx-dl-fill'),
+        label=document.getElementById('fx-dl-label');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.addEventListener('click',()=>{
+    if(btn.disabled)return; btn.disabled=true;
+    if(reduced){fill.style.transform='scaleX(1)';label.textContent='✓ 下载完成';
+      btn.classList.add('done');return;}
+    const t0=performance.now(), DUR=2200;
+    (function frame(t){const p=Math.min(1,(t-t0)/DUR);
+      const e=p<.8?p*1.05:.84+(p-.8)*.8; // 前快后慢，像真下载
+      fill.style.transform=`scaleX(${Math.min(1,e)})`;
+      label.textContent='下载中 '+Math.round(Math.min(1,e)*100)+'%';
+      if(p<1)requestAnimationFrame(frame);
+      else{label.textContent='✓ 下载完成';btn.classList.add('done');}})(t0);});</script>
+</body></html>

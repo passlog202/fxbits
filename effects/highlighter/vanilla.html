@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荧光笔划线 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  p{font-size:clamp(24px,5.5vw,42px);font-weight:700;line-height:1.5;text-align:center;margin:0}
+  .fx-mark{position:relative;white-space:nowrap;padding:0 .12em;color:#fff}
+  .fx-mark::before{content:"";position:absolute;inset:12% -2% 6% -2%;z-index:-1;border-radius:3px;
+    background:linear-gradient(100deg,rgba(255,196,0,.0),rgba(255,196,0,.85) 6%,rgba(255,170,0,.8) 94%,rgba(255,170,0,0));
+    transform:scaleX(0) rotate(-1.2deg);transform-origin:0 50%;
+    animation:fx-swipe .8s .4s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes fx-swipe{to{transform:scaleX(1) rotate(-1.2deg)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><p>把重点<br><span class="fx-mark">划出来</span>，一眼看到</p></main>
+
+</body></html>

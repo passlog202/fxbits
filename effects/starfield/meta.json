@@ -1,0 +1,16 @@
+{
+  "slug": "starfield",
+  "nameZh": "星空粒子",
+  "nameEn": "Starfield",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "Canvas"
+  ],
+  "deps": [],
+  "mobile": "流畅（星数自适应）",
+  "reducedMotion": true,
+  "descriptionZh": "星星缓慢闪烁漂移的深空背景，Canvas 绘制，离屏暂停。",
+  "descriptionEn": "Twinkling drifting stars on canvas. Pauses off-screen."
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "bento-grid",
+  "nameZh": "Bento网格",
+  "nameEn": "Bento Grid",
+  "category": "layout",
+  "difficulty": 1,
+  "tags": [
+    "布局",
+    "落地页",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "苹果式 Bento 便当格：大小格拼贴讲功能，hover 微光描边。",
+  "descriptionEn": "Apple-style bento grid: mixed-size tiles, hover glow outline."
+}

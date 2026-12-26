@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评价卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-test{position:relative;width:min(380px,92vw);background:#121722;border:1px solid #26304a;
+    border-radius:22px;padding:34px 30px 28px;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.42)}
+  .fx-test::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+    background:linear-gradient(90deg,#4f7cff,#b45cff,#ff6b9d)}
+  .fx-quote{font-size:64px;line-height:.6;color:#4f7cff;opacity:.5;font-family:Georgia,serif}
+  .fx-stars{color:#ffd166;letter-spacing:3px;font-size:16px;margin:14px 0}
+  .fx-test blockquote{margin:0;font-size:17px;line-height:1.75;color:#e6e9f0}
+  .fx-who{display:flex;gap:14px;align-items:center;margin-top:24px}
+  .fx-ava{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-weight:800;color:#fff;background:linear-gradient(140deg,#ff6b9d,#b45cff)}
+  .fx-who b{display:block;font-size:15px}.fx-who span{color:#9aa4b5;font-size:13px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><figure class="fx-test">
+    <div class="fx-quote" aria-hidden="true">“</div>
+    <div class="fx-stars" aria-label="五星好评">★★★★★</div>
+    <blockquote>以前做落地页要查半天代码，现在复制一个效果就能用，原理还讲得明明白白，新手福音。</blockquote>
+    <figcaption class="fx-who"><span class="fx-ava" aria-hidden="true">李</span>
+      <span><b>李同学</b><span>独立开发者 · 使用 3 个月</span></span></figcaption>
+  </figure></main>
+
+</body></html>

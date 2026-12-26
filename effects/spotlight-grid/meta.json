@@ -1,0 +1,17 @@
+{
+  "slug": "spotlight-grid",
+  "nameZh": "网格聚光灯",
+  "nameEn": "Spotlight Grid",
+  "category": "background",
+  "difficulty": 1,
+  "tags": [
+    "背景",
+    "鼠标互动",
+    "纯CSS变量"
+  ],
+  "deps": [],
+  "mobile": "触屏静态网格",
+  "reducedMotion": true,
+  "descriptionZh": "科技感网格背景，鼠标处亮起一圈聚光。CSS 画网格，JS 只传坐标。",
+  "descriptionEn": "Techy grid background with a spotlight following your cursor."
+}

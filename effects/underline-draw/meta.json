@@ -1,0 +1,16 @@
+{
+  "slug": "underline-draw",
+  "nameZh": "下划线描绘",
+  "nameEn": "Underline Draw",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "链接",
+    "悬停"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "链接下划线从左描绘、离开向右收走，方向感十足的经典微交互。",
+  "descriptionEn": "Link underline draws in from left, exits to the right."
+}

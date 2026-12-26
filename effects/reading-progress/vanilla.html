@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读进度条 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;
+    transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,#4f7cff,#b45cff)}
+  main{max-width:680px;margin:0 auto;padding:14vh 24px 24vh;line-height:1.9;color:#c6cede}
+  h1{color:#e6e9f0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-progress" id="fx-progress" aria-hidden="true"></div>
+  <main><h1>阅读进度条</h1><p>往下滚动，顶部细线会随阅读进度变长。</p><p>核心只有一行：已滚动距离除以可滚动总距离，就是进度比例。</p><p>用 transform: scaleX 而不是改 width，因为 transform 不触发重排，滚动时不卡。</p><p>继续往下……</p><p>快到底了。</p><p>到底，进度条满格。</p></main>
+<script>
+  const bar=document.getElementById('fx-progress');
+  let ticking=false;
+  function update(){const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;ticking=false;}
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;
+    requestAnimationFrame(update);}},{passive:true});
+  update();</script>
+</body></html>

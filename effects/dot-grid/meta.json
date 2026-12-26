@@ -1,0 +1,17 @@
+{
+  "slug": "dot-grid",
+  "nameZh": "点阵波纹",
+  "nameEn": "Dot Grid Wave",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "Canvas",
+    "鼠标互动"
+  ],
+  "deps": [],
+  "mobile": "流畅（点数自适应）",
+  "reducedMotion": true,
+  "descriptionZh": "鼠标经过时点阵像水波一样起伏。Canvas 绘制，离屏自动暂停。",
+  "descriptionEn": "A dot grid that ripples around your cursor. Canvas, pauses off-screen."
+}

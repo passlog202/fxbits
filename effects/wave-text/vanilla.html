@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>波浪字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow-x:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  .fx-wave{font-size:clamp(38px,9vw,80px);font-weight:800;letter-spacing:.03em}
+  .fx-wave span{display:inline-block;animation:fx-bob 1.8s ease-in-out infinite;
+    animation-delay:calc(var(--i)*110ms)}
+  .fx-wave span:nth-child(3n){color:#6ea8ff}
+  .fx-wave span:nth-child(3n+1){color:#c39bff}
+  @keyframes fx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.22em)}}
+  p{color:#9aa4b5}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div><h1 class="fx-wave" id="fx-wave" aria-label="波浪一样起伏">波浪一样起伏</h1><p>阶梯延迟形成波形</p></div></main>
+<script>
+  const el=document.getElementById('fx-wave');
+  el.innerHTML=[...el.textContent.trim()].map((c,i)=>
+    `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');</script>
+</body></html>

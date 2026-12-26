@@ -1,0 +1,16 @@
+{
+  "slug": "before-after",
+  "nameZh": "前后对比滑杆",
+  "nameEn": "Before After Slider",
+  "category": "image",
+  "difficulty": 2,
+  "tags": [
+    "图片",
+    "拖拽"
+  ],
+  "deps": [],
+  "mobile": "触摸可拖",
+  "reducedMotion": true,
+  "descriptionZh": "拖动分隔线对比处理前后，clip-path 裁剪上层。修图与设计对比神器。",
+  "descriptionEn": "Drag the divider to compare before and after via clip-path."
+}

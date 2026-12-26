@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瀑布流 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{max-width:980px;margin:0 auto;padding:44px 20px 60px}
+  h1{font-size:30px;margin:0 0 6px}p.sub{color:#9aa4b5;margin:0 0 28px}
+  .fx-masonry{columns:3 240px;column-gap:18px}
+  .fx-masonry figure{margin:0 0 18px;break-inside:avoid;border-radius:18px;padding:22px;box-sizing:border-box;
+    border:1px solid rgba(160,185,255,.16);transition:transform .3s cubic-bezier(.2,.8,.3,1.2),box-shadow .3s}
+  .fx-masonry figure:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .fx-masonry b{font-size:19px;display:block;margin-bottom:8px}
+  .fx-masonry span{color:rgba(235,240,255,.82);line-height:1.65;font-size:14px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>瀑布流画廊</h1><p class="sub">纯 CSS columns，卡片自动填缝。</p>
+  <div class="fx-masonry">
+    <figure style="height:210px;background:linear-gradient(160deg,#2745c9,#7a2ea0)"><b>山间清晨</b><span>雾气还没散，湖面像一块没睡醒的镜子。</span></figure>
+    <figure style="height:150px;background:linear-gradient(160deg,#0e6e6e,#123a5c)"><b>海边小镇</b><span>渔船靠岸，灯一盏盏亮起来。</span></figure>
+    <figure style="height:270px;background:linear-gradient(160deg,#8a3b12,#c2185b)"><b>秋日枫林</b><span>整座山烧成红色，风一吹，叶子像下雨一样落。走在林子里，脚下是厚厚的、软软的毯子，每一步都有沙沙声。</span></figure>
+    <figure style="height:180px;background:linear-gradient(160deg,#1d5c3f,#0e3a2e)"><b>竹林听雨</b><span>雨点敲在竹叶上，声音清脆。</span></figure>
+    <figure style="height:240px;background:linear-gradient(160deg,#3a2a7a,#101d4d)"><b>星空营地</b><span>银河横贯头顶，帐篷里透出暖黄的光。有人在弹吉他，有人在数流星。</span></figure>
+    <figure style="height:160px;background:linear-gradient(160deg,#7a5a12,#4d2f0e)"><b>老街茶馆</b><span>一壶茶，一下午。</span></figure>
+    <figure style="height:220px;background:linear-gradient(160deg,#155e75,#1e1b4b)"><b>雪原列车</b><span>窗外是无边无际的白，车厢里热气腾腾。</span></figure>
+    <figure style="height:190px;background:linear-gradient(160deg,#6d28d9,#312e81)"><b>城市夜跑</b><span>霓虹在脚下流淌，呼吸和步频对齐。</span></figure>
+  </div></main>
+
+</body></html>

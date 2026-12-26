@@ -1,0 +1,16 @@
+{
+  "slug": "parallax-banner",
+  "nameZh": "视差横幅",
+  "nameEn": "Parallax Banner",
+  "category": "scroll",
+  "difficulty": 2,
+  "tags": [
+    "滚动",
+    "背景"
+  ],
+  "deps": [],
+  "mobile": "移动端降级静态",
+  "reducedMotion": true,
+  "descriptionZh": "背景比前景滚得慢，页面立刻有纵深。rAF 节流不卡滚动。",
+  "descriptionEn": "Background scrolls slower than foreground for instant depth."
+}

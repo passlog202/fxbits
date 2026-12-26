@@ -1,0 +1,17 @@
+{
+  "slug": "dock",
+  "nameZh": "程序坞",
+  "nameEn": "Dock",
+  "category": "nav",
+  "difficulty": 2,
+  "tags": [
+    "导航",
+    "macOS",
+    "鼠标互动"
+  ],
+  "deps": [],
+  "mobile": "触屏静态排列",
+  "reducedMotion": true,
+  "descriptionZh": "macOS 式程序坞：鼠标靠近的图标放大，邻居按距离联动隆起。",
+  "descriptionEn": "macOS-style dock: icons magnify by cursor distance, neighbors swell along."
+}

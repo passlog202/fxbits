@@ -1,0 +1,17 @@
+{
+  "slug": "avatar-stack",
+  "nameZh": "头像堆叠",
+  "nameEn": "Avatar Stack",
+  "category": "image",
+  "difficulty": 1,
+  "tags": [
+    "图片",
+    "社交",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "重叠的头像组，悬停时扇形展开，末尾溢出计数徽章。",
+  "descriptionEn": "Overlapping avatar stack that spreads on hover, with overflow count."
+}

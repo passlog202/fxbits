@@ -1,0 +1,17 @@
+{
+  "slug": "neon-text",
+  "nameZh": "霓虹灯字",
+  "nameEn": "Neon Text",
+  "category": "text",
+  "difficulty": 1,
+  "tags": [
+    "标题",
+    "纯CSS",
+    "氛围"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "多层光晕呼吸闪烁的霓虹招牌字，克制配色不刺眼。",
+  "descriptionEn": "Layered-glow neon sign text with a gentle breathing flicker."
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无缝跑马灯 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow-x:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;gap:28px;padding:24px 0}
+  .fx-marquee{overflow:hidden;width:100%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .fx-track{display:flex;gap:0;width:max-content;animation:fx-scroll 22s linear infinite}
+  .fx-marquee:hover .fx-track{animation-play-state:paused}
+  .fx-track span{padding:0 28px;font-size:clamp(22px,4.5vw,38px);font-weight:800;white-space:nowrap;color:#c9d4ea}
+  .fx-track i{color:#4f7cff;font-style:normal;align-self:center}
+  @keyframes fx-scroll{to{transform:translateX(-50%)}}
+  p{color:#9aa4b5;text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div style="width:100%">
+    <div class="fx-marquee"><div class="fx-track" id="fx-track">
+      <span>零构建</span><i>✦</i><span>复制即用</span><i>✦</i><span>中文原理</span><i>✦</i><span>性能标注</span><i>✦</i><span>AI 提示词</span><i>✦</i>
+    </div></div><p>悬停暂停</p></div></main>
+<script>
+  // 复制一份内容，translateX -50% 时正好无缝衔接
+  const track=document.getElementById('fx-track');
+  track.innerHTML+=track.innerHTML.replaceAll('<span>','<span aria-hidden="true">');</script>
+</body></html>

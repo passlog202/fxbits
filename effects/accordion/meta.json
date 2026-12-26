@@ -1,0 +1,16 @@
+{
+  "slug": "accordion",
+  "nameZh": "手风琴",
+  "nameEn": "Accordion",
+  "category": "nav",
+  "difficulty": 2,
+  "tags": [
+    "导航",
+    "折叠"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "展开收起丝滑过渡不用量高度，箭头旋转。FAQ 列表的标准件。",
+  "descriptionEn": "Smooth expand/collapse without measuring heights."
+}

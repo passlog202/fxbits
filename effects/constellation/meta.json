@@ -1,0 +1,16 @@
+{
+  "slug": "constellation",
+  "nameZh": "星座连线",
+  "nameEn": "Constellation",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "Canvas"
+  ],
+  "deps": [],
+  "mobile": "流畅（点数封顶）",
+  "reducedMotion": true,
+  "descriptionZh": "星点漂移、近点自动连线，科技感背景天花板，离屏暂停。",
+  "descriptionEn": "Drifting points connect when close. Pauses off-screen."
+}

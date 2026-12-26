@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D翻转卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow-x:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-flip{width:min(340px,86vw);height:440px;perspective:1200px;cursor:pointer;background:none;border:0;padding:0}
+  .fx-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.3,.7,.25,1)}
+  .fx-flip:hover .fx-flip-inner,.fx-flip.flipped .fx-flip-inner{transform:rotateY(180deg)}
+  .fx-face{position:absolute;inset:0;border-radius:24px;padding:30px;text-align:left;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden}
+  .fx-front{background:linear-gradient(160deg,#3b5bff,#7c3aed 60%,#db2777)}
+  .fx-front::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+    background:rgba(255,255,255,.22);filter:blur(46px);right:-90px;top:-90px}
+  .fx-back{background:#141b2e;border:1px solid #2b3a5f;transform:rotateY(180deg);justify-content:center}
+  .fx-face h2{margin:0 0 8px;font-size:32px;position:relative}
+  .fx-face p{margin:0;line-height:1.7;color:rgba(255,255,255,.88);position:relative}
+  .fx-tag{align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.2);
+    font-size:13px;margin-bottom:auto;position:relative}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><button class="fx-flip" id="fx-flip" aria-label="翻转卡片查看背面">
+    <span class="fx-flip-inner" style="display:block">
+      <span class="fx-face fx-front"><span class="fx-tag">PRO</span><h2>3D 翻转卡</h2><p>悬停或点击，看看背面有什么。</p></span>
+      <span class="fx-face fx-back"><h2>背面细节</h2><p>适合放参数、价格说明或联系方式。点击任意处翻回正面。</p></span>
+    </span></button></main>
+<script>
+  const el=document.getElementById('fx-flip');
+  el.addEventListener('click',()=>el.classList.toggle('flipped'));</script>
+</body></html>

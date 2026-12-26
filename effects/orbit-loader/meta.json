@@ -1,0 +1,16 @@
+{
+  "slug": "orbit-loader",
+  "nameZh": "轨道加载",
+  "nameEn": "Orbit Loader",
+  "category": "loading",
+  "difficulty": 1,
+  "tags": [
+    "加载",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "小球绕中心公转拖出光晕，中心呼吸脉冲。科技感加载指示。",
+  "descriptionEn": "A glowing satellite orbits a pulsing core. Pure CSS."
+}

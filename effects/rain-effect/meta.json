@@ -1,0 +1,16 @@
+{
+  "slug": "rain-effect",
+  "nameZh": "雨幕",
+  "nameEn": "Rain Effect",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "Canvas"
+  ],
+  "deps": [],
+  "mobile": "流畅（雨量封顶）",
+  "reducedMotion": true,
+  "descriptionZh": "细雨斜落的氛围背景，雨丝带拖尾渐隐，数量封顶不卡。",
+  "descriptionEn": "Fine slanted rain with fading streaks, count capped."
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模糊浮现字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  .fx-blur{font-size:clamp(34px,8vw,68px);font-weight:800;margin:0;letter-spacing:.01em}
+  .fx-blur span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em);
+    animation:fx-focus .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms)}
+  @keyframes fx-focus{to{opacity:1;filter:blur(0);transform:none}}
+  p{color:#9aa4b5}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div><h1 class="fx-blur" id="fx-blur">从模糊到清晰</h1><p>每个字依次对焦浮现</p></div></main>
+<script>
+  const el=document.getElementById('fx-blur');
+  el.setAttribute('aria-label',el.textContent);
+  el.innerHTML=[...el.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');</script>
+</body></html>

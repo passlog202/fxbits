@@ -1,0 +1,16 @@
+{
+  "slug": "profile-card",
+  "nameZh": "个人名片卡",
+  "nameEn": "Profile Card",
+  "category": "card",
+  "difficulty": 1,
+  "tags": [
+    "卡片",
+    "名片"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "渐变横幅+头像+数据行的个人名片，社交主页标配。",
+  "descriptionEn": "Profile card with gradient banner, avatar and stats row."
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定价卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:40px 20px}
+  .fx-toggle{display:flex;gap:6px;background:#141a29;border:1px solid #26304a;border-radius:999px;
+    padding:5px;margin:0 auto 30px;width:max-content}
+  .fx-toggle button{border:0;background:transparent;color:#9aa4b5;padding:8px 22px;border-radius:999px;
+    font-size:15px;cursor:pointer;transition:.25s}
+  .fx-toggle button.on{background:#4f7cff;color:#fff;font-weight:700}
+  .fx-plans{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+  .fx-plan{width:250px;background:#121722;border:1px solid #26304a;border-radius:20px;padding:28px}
+  .fx-plan.hot{border-color:#4f7cff;background:linear-gradient(180deg,#16203a,#121722);
+    transform:scale(1.05);box-shadow:0 24px 60px rgba(79,124,255,.25);position:relative}
+  .fx-plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(90deg,#4f7cff,#b45cff);color:#fff;font-size:12px;font-weight:700;
+    padding:4px 14px;border-radius:999px;white-space:nowrap}
+  .fx-plan h3{margin:0 0 6px;font-size:17px}.fx-plan .desc{color:#9aa4b5;font-size:13px;margin:0 0 18px}
+  .fx-price{font-size:40px;font-weight:800}.fx-price small{font-size:14px;color:#9aa4b5;font-weight:400}
+  .fx-plan ul{list-style:none;padding:0;margin:20px 0;color:#c6cede;font-size:14px;line-height:2.1}
+  .fx-plan ul li::before{content:"✓ ";color:#2fd4c4;font-weight:700}
+  .fx-plan .cta{display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;
+    border:1px solid #3a4a73;color:#e6e9f0;font-weight:700}
+  .fx-plan.hot .cta{background:linear-gradient(90deg,#4f7cff,#7a4fff);border:0;color:#fff}
+  @media (max-width:820px){.fx-plan.hot{transform:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div>
+    <div class="fx-toggle" role="group" aria-label="付费周期">
+      <button class="on" data-mode="m">月付</button><button data-mode="y">年付 · 省 20%</button></div>
+    <div class="fx-plans">
+      <section class="fx-plan"><h3>入门版</h3><p class="desc">个人尝鲜</p>
+        <div class="fx-price">¥<span data-m="0" data-y="0">0</span><small>/月</small></div>
+        <ul><li>基础效果库</li><li>社区支持</li><li>每月 100 次生成</li></ul>
+        <a class="cta" href="#">免费开始</a></section>
+      <section class="fx-plan hot"><span class="tag">最受欢迎</span><h3>专业版</h3><p class="desc">独立开发者</p>
+        <div class="fx-price">¥<span data-m="49" data-y="39">49</span><small>/月</small></div>
+        <ul><li>全部效果+源码</li><li>优先支持</li><li>无限生成</li><li>商用授权</li></ul>
+        <a class="cta" href="#">立即升级</a></section>
+      <section class="fx-plan"><h3>团队版</h3><p class="desc">小团队协作</p>
+        <div class="fx-price">¥<span data-m="129" data-y="103">129</span><small>/月</small></div>
+        <ul><li>专业版全部</li><li>5 个席位</li><li>专属客服</li></ul>
+        <a class="cta" href="#">联系我们</a></section>
+    </div></div></main>
+<script>
+  const btns=document.querySelectorAll('.fx-toggle button');
+  btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-m]').forEach(el=>el.textContent=el.dataset[b.dataset.mode]);});</script>
+</body></html>

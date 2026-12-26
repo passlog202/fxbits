@@ -1,0 +1,17 @@
+{
+  "slug": "click-burst",
+  "nameZh": "点击粒子迸发",
+  "nameEn": "Click Burst",
+  "category": "cursor",
+  "difficulty": 2,
+  "tags": [
+    "鼠标",
+    "Canvas",
+    "庆祝"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点击处迸发一圈小粒子，点赞/完成/庆祝时刻的反馈。",
+  "descriptionEn": "Particles burst from every click. Celebration feedback."
+}

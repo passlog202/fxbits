@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天气卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-weather{position:relative;width:min(340px,90vw);border-radius:26px;padding:28px;overflow:hidden;
+    background:linear-gradient(165deg,#2b6cb0,#4299e1 45%,#90cdf4);color:#fff;
+    box-shadow:0 24px 60px rgba(43,108,176,.45)}
+  .fx-sun{position:absolute;right:26px;top:26px;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle,#fff7cc,#ffd166 60%,#ffb703);
+    box-shadow:0 0 44px 14px rgba(255,209,102,.55);animation:fx-pulse 4s ease-in-out infinite alternate}
+  @keyframes fx-pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+  .fx-cloud{position:absolute;background:rgba(255,255,255,.92);border-radius:999px;filter:blur(1px);
+    animation:fx-drift-c 11s ease-in-out infinite alternate}
+  .fx-cloud::before,.fx-cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .fx-cloud.a{width:96px;height:30px;right:70px;top:78px}
+  .fx-cloud.a::before{width:44px;height:44px;left:14px;top:-22px}
+  .fx-cloud.a::after{width:32px;height:32px;right:12px;top:-15px}
+  .fx-cloud.b{width:70px;height:22px;left:24px;top:130px;opacity:.75;animation-duration:14s}
+  .fx-cloud.b::before{width:32px;height:32px;left:10px;top:-16px}
+  .fx-cloud.b::after{width:24px;height:24px;right:9px;top:-11px}
+  @keyframes fx-drift-c{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
+  .fx-weather .city{font-size:16px;opacity:.92;margin:0}
+  .fx-weather .temp{font-size:76px;font-weight:800;line-height:1.05;margin:6px 0 2px}
+  .fx-weather .cond{margin:0 0 22px;opacity:.95}
+  .fx-days{display:flex;justify-content:space-between;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px)}
+  .fx-days div{text-align:center;font-size:13px}.fx-days b{display:block;font-size:15px;margin-top:3px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><section class="fx-weather">
+    <i class="fx-sun" aria-hidden="true"></i><i class="fx-cloud a" aria-hidden="true"></i>
+    <i class="fx-cloud b" aria-hidden="true"></i>
+    <p class="city">广州 · 今天</p><p class="temp">28°</p><p class="cond">晴，微风，适合出门</p>
+    <div class="fx-days"><div>周五<b>29°</b></div><div>周六<b>27°</b></div>
+      <div>周日<b>25°</b></div><div>周一<b>26°</b></div><div>周二<b>30°</b></div></div>
+  </section></main>
+
+</body></html>

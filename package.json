@@ -1,0 +1,24 @@
+{
+  "name": "fxbits",
+  "version": "0.1.0",
+  "description": "Beautiful, lightweight frontend effects for web coding beginners. Zero build, copy-paste, understand.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "build:registry": "node scripts/build-registry.mjs"
+  },
+  "keywords": [
+    "frontend",
+    "effects",
+    "css",
+    "animation",
+    "beginner",
+    "copy-paste",
+    "zero-build"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

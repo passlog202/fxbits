@@ -1,0 +1,17 @@
+{
+  "slug": "timeline",
+  "nameZh": "时间轴",
+  "nameEn": "Timeline",
+  "category": "layout",
+  "difficulty": 1,
+  "tags": [
+    "布局",
+    "入场",
+    "滚动"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "竖线贯穿的时间轴，节点发光，条目滚入视口依次浮现。",
+  "descriptionEn": "Vertical timeline with glowing nodes; entries rise in as you scroll."
+}

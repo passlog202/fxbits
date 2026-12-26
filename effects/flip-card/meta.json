@@ -1,0 +1,17 @@
+{
+  "slug": "flip-card",
+  "nameZh": "3D翻转卡",
+  "nameEn": "Flip Card",
+  "category": "card",
+  "difficulty": 2,
+  "tags": [
+    "卡片",
+    "3D",
+    "点击"
+  ],
+  "deps": [],
+  "mobile": "点击翻面",
+  "reducedMotion": true,
+  "descriptionZh": "卡片 3D 翻面，正面看卖点、背面看细节，悬停或点击翻转。",
+  "descriptionEn": "A 3D card that flips between front pitch and back details."
+}

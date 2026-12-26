@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手风琴 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-acc{width:min(560px,92vw);display:grid;gap:12px}
+  .fx-item{background:#121722;border:1px solid #26304a;border-radius:16px;overflow:hidden;
+    transition:border-color .3s}
+  .fx-item.open{border-color:#3a4f86}
+  .fx-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    border:0;background:none;cursor:pointer;padding:19px 22px;text-align:left;
+    font-size:16px;font-weight:700;color:#e6e9f0}
+  .fx-arrow{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:#1c2539;color:#8fb0ff;font-size:13px;
+    transition:transform .4s cubic-bezier(.65,0,.25,1),background .3s}
+  .fx-item.open .fx-arrow{transform:rotate(180deg);background:#2a3c6e}
+  .fx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.65,0,.25,1)}
+  .fx-item.open .fx-body{grid-template-rows:1fr}
+  .fx-body>div{overflow:hidden}
+  .fx-body p{margin:0;padding:0 22px 20px;color:#9aa4b5;line-height:1.75}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="fx-acc" id="fx-acc">
+    <div class="fx-item open"><button class="fx-head" aria-expanded="true">fxbits 是什么？<span class="fx-arrow">▾</span></button>
+      <div class="fx-body"><div><p>给 Web coding 新手的前端效果库：零构建、单文件复制即用，中文讲清原理。</p></div></div></div>
+    <div class="fx-item"><button class="fx-head" aria-expanded="false">需要安装什么吗？<span class="fx-arrow">▾</span></button>
+      <div class="fx-body"><div><p>什么都不用装。把 vanilla.html 保存下来双击打开就能跑，React 版直接粘进项目。</p></div></div></div>
+    <div class="fx-item"><button class="fx-head" aria-expanded="false">可以商用吗？<span class="fx-arrow">▾</span></button>
+      <div class="fx-body"><div><p>MIT 协议，个人和商用都可以，保留版权声明即可。</p></div></div></div>
+  </div></main>
+<script>
+  const SINGLE=true; // true=同时只开一个
+  document.querySelectorAll('.fx-item').forEach(item=>{
+    const head=item.querySelector('.fx-head');
+    head.addEventListener('click',()=>{
+      const willOpen=!item.classList.contains('open');
+      if(SINGLE)document.querySelectorAll('.fx-item.open').forEach(o=>{
+        o.classList.remove('open');
+        o.querySelector('.fx-head').setAttribute('aria-expanded','false');});
+      item.classList.toggle('open',willOpen);
+      head.setAttribute('aria-expanded',String(willOpen));});});</script>
+</body></html>

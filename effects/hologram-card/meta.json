@@ -1,0 +1,17 @@
+{
+  "slug": "hologram-card",
+  "nameZh": "全息卡",
+  "nameEn": "Hologram Card",
+  "category": "card",
+  "difficulty": 3,
+  "tags": [
+    "卡片",
+    "鼠标互动",
+    "彩虹"
+  ],
+  "deps": [],
+  "mobile": "触屏静态彩虹",
+  "reducedMotion": true,
+  "descriptionZh": "彩虹全息膜随鼠标角度流动，像稀有卡牌在光下转动。",
+  "descriptionEn": "Rainbow holographic foil shifts with cursor angle, like a rare trading card."
+}

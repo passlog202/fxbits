@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点阵波纹 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;z-index:-1}
+  main{min-height:100vh;display:grid;place-items:center;text-align:center;pointer-events:none}
+  h1{font-size:clamp(30px,6vw,52px);margin:0}
+  @media (prefers-reduced-motion: reduce){canvas{display:none}}
+</style></head><body>
+  <canvas id="fx-dots" aria-hidden="true"></canvas>
+  <main><h1>移动鼠标试试</h1></main>
+<script>
+  // 改这里：点间距、影响半径、点的颜色
+  const GAP = 26, RADIUS = 130, COLOR = '120,160,255';
+  const cv = document.getElementById('fx-dots'), ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dots = [], mx = -9999, my = -9999, raf = 0, visible = true;
+  function resize() {
+    cv.width = innerWidth; cv.height = innerHeight; dots = [];
+    for (let y = GAP; y < cv.height; y += GAP)
+      for (let x = GAP; x < cv.width; x += GAP) dots.push({ x, y });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const d of dots) {
+      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy);
+      const t = Math.max(0, 1 - dist / RADIUS);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 1.2 + t * 2.6, 0, 7);
+      ctx.fillStyle = `rgba(${COLOR},${0.25 + t * 0.75})`;
+      ctx.fill();
+    }
+    if (visible) raf = requestAnimationFrame(draw);
+  }
+  if (!reduced) {
+    resize(); draw();
+    addEventListener('resize', resize);
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf); if (visible) draw();
+    }).observe(cv);
+  }
+</script></body></html>

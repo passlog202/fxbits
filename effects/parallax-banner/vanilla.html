@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视差横幅 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-para{position:relative;height:72vh;overflow:hidden;display:grid;place-items:center}
+  .fx-para-bg{position:absolute;inset:-18% 0;z-index:-1;will-change:transform;
+    background:linear-gradient(160deg,#2745c9,#7a2ea0 55%,#0e6e6e)}
+  .fx-para h1{font-size:clamp(34px,7vw,64px);margin:0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  section{max-width:680px;margin:0 auto;padding:48px 24px 30vh;color:#b9c2d6;line-height:1.8}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-para"><div class="fx-para-bg" id="fx-para-bg"></div><h1>视差横幅</h1></div>
+  <section>往下滚动，注意横幅背景移动得比文字慢，这就是视差。背景上下各多留 18% 空间，移动时不会露边。</section>
+<script>
+  const bg=document.getElementById('fx-para-bg'), SPEED=.35; // 背景速度比
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let ticking=false;
+    addEventListener('scroll',()=>{if(ticking)return;ticking=true;
+      requestAnimationFrame(()=>{bg.style.transform=`translateY(${scrollY*SPEED}px)`;
+        ticking=false;});},{passive:true});}</script>
+</body></html>

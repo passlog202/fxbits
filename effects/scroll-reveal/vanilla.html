@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动渐入 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{max-width:680px;margin:0 auto;padding:12vh 24px 20vh}
+  .fx-reveal-item{opacity:0;transform:translateY(28px);
+    transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+    background:#121722;border:1px solid #26304a;border-radius:16px;padding:28px;margin:0 0 24px}
+  .fx-reveal-item.in{opacity:1;transform:none}
+  h2{margin:0 0 8px}p{margin:0;color:#9aa4b5;line-height:1.65}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main>
+    <section class="fx-reveal-item"><h2>第一段</h2><p>往下滚动，每段进入视口时渐入。</p></section>
+    <section class="fx-reveal-item"><h2>第二段</h2><p>只触发一次，不会反复闪。</p></section>
+    <section class="fx-reveal-item"><h2>第三段</h2><p>减动效用户直接看到全部内容。</p></section>
+    <section class="fx-reveal-item"><h2>第四段</h2><p>这是最后一张卡。</p></section>
+  </main>
+<script>
+  const items=document.querySelectorAll('.fx-reveal-item');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(el=>el.classList.add('in'));}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),
+      {threshold:.18});
+    items.forEach(el=>io.observe(el));}</script>
+</body></html>

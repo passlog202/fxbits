@@ -1,0 +1,17 @@
+{
+  "slug": "grain-gradient",
+  "nameZh": "噪点渐变背景",
+  "nameEn": "Grain Gradient",
+  "category": "background",
+  "difficulty": 1,
+  "tags": [
+    "背景",
+    "SVG",
+    "质感"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "渐变上覆一层细腻噪点，胶片质感，治好数码渐变的塑料感。",
+  "descriptionEn": "Fine film grain over a gradient kills the plastic digital look."
+}

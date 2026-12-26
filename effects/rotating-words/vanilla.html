@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮换词 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  h1{font-size:clamp(32px,7vw,60px);font-weight:800;margin:0;line-height:1.25}
+  .fx-rot{display:inline-block;height:1.25em;overflow:hidden;vertical-align:bottom;
+    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
+            mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  .fx-rot span{display:block;height:1.25em;color:#7aa2ff;
+    animation:fx-rot 8s cubic-bezier(.65,0,.25,1) infinite}
+  @keyframes fx-rot{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-1.25em)}
+    50%,68%{transform:translateY(-2.5em)}75%,93%{transform:translateY(-3.75em)}
+    100%{transform:translateY(-5em)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><h1>用 AI 做<br><span class="fx-rot" aria-label="网站、应用、游戏、工具"><span aria-hidden="true">网站</span><span aria-hidden="true">应用</span><span aria-hidden="true">游戏</span><span aria-hidden="true">工具</span><span aria-hidden="true">网站</span></span></h1></main>
+
+</body></html>

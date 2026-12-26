@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渐变流光字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0e14;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  /* 改这里：--c1 --c2 是渐变两端颜色，--speed 是流动一圈的时间 */
+  .fx-gradient-text{
+    --c1:#4f7cff; --c2:#b45cff; --speed:4s;
+    font-size:clamp(36px,8vw,72px); font-weight:800; letter-spacing:-.02em;
+    background:linear-gradient(100deg,var(--c1),var(--c2),var(--c1));
+    background-size:200% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:fx-flow var(--speed) linear infinite;
+  }
+  @keyframes fx-flow{to{background-position:200% 0}}
+  @media (prefers-reduced-motion: reduce){.fx-gradient-text{animation:none}}
+</style></head><body>
+  <h1 class="fx-gradient-text">把想法做成网页</h1>
+</body></html>

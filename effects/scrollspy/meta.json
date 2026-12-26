@@ -1,0 +1,17 @@
+{
+  "slug": "scrollspy",
+  "nameZh": "滚动目录",
+  "nameEn": "Scrollspy",
+  "category": "scroll",
+  "difficulty": 2,
+  "tags": [
+    "滚动",
+    "文档",
+    "导航"
+  ],
+  "deps": [],
+  "mobile": "目录收起为顶栏",
+  "reducedMotion": true,
+  "descriptionZh": "文档页滚动目录：滚到哪章，左侧目录自动高亮哪章。",
+  "descriptionEn": "Docs scrollspy: the side table of contents highlights the current section."
+}

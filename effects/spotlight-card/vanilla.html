@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聚光卡片 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-spot{position:relative;width:min(340px,86vw);padding:28px;border-radius:20px;overflow:hidden;
+    background:#121722;border:1px solid #26304a}
+  .fx-spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(79,124,255,.25),transparent 65%)}
+  .fx-spot:hover::before{opacity:1}
+  h2{margin:0 0 8px;position:relative}p{margin:0;color:#9aa4b5;line-height:1.6;position:relative}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><section class="fx-spot" id="fx-spot"><h2>聚光卡片</h2><p>把鼠标放上来，光会跟着你走。</p></section></main>
+<script>
+  const el=document.getElementById('fx-spot');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');});</script>
+</body></html>

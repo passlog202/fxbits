@@ -1,0 +1,17 @@
+{
+  "slug": "skeleton-avatar",
+  "nameZh": "头像占位",
+  "nameEn": "Skeleton Avatar",
+  "category": "loading",
+  "difficulty": 1,
+  "tags": [
+    "加载",
+    "骨架",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "头像组加载占位：渐变圆脉冲呼吸，名字条同步扫光。",
+  "descriptionEn": "Avatar stack placeholder: gradient circles breathing with shimmer bars."
+}

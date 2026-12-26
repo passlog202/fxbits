@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分页器 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;align-content:center;gap:26px;padding:24px}
+  .fx-page-num{font-size:20px;color:#9aa4b5}.fx-page-num b{color:#fff;font-size:30px}
+  .fx-pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .fx-pager button{min-width:44px;height:44px;padding:0 14px;border-radius:13px;cursor:pointer;
+    border:1px solid #2c3a58;background:#141b2c;color:#c9d3e6;font-size:15px;font-weight:700;
+    transition:transform .18s,background .2s,color .2s}
+  .fx-pager button:hover:not(:disabled){transform:translateY(-2px);background:#1c2740;color:#fff}
+  .fx-pager button.on{background:linear-gradient(120deg,#4f7cff,#7a4fff);border-color:transparent;color:#fff;
+    box-shadow:0 10px 24px rgba(79,124,255,.4)}
+  .fx-pager button:disabled{opacity:.35;cursor:not-allowed}
+  .fx-pager span{align-self:center;color:#5f6d88;padding:0 2px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main>
+    <div class="fx-page-num">第 <b id="fx-cur">1</b> 页 / 共 24 页</div>
+    <nav class="fx-pager" id="fx-pager" aria-label="分页"></nav>
+  </main>
+<script>
+  const TOTAL=24;let cur=1;
+  const pager=document.getElementById('fx-pager'),curEl=document.getElementById('fx-cur');
+  function pages(){const s=new Set([1,2,TOTAL-1,TOTAL,cur-1,cur,cur+1]);
+    return [...s].filter(p=>p>=1&&p<=TOTAL).sort((a,b)=>a-b);}
+  function render(){curEl.textContent=cur;let html=
+    `<button data-p="${cur-1}" ${cur===1?'disabled':''} aria-label="上一页">‹</button>`;
+    let prev=0;
+    for(const p of pages()){if(p-prev>1)html+='<span>…</span>';
+      html+=`<button data-p="${p}" class="${p===cur?'on':''}" ${p===cur?'aria-current="page"':''}>${p}</button>`;
+      prev=p;}
+    html+=`<button data-p="${cur+1}" ${cur===TOTAL?'disabled':''} aria-label="下一页">›</button>`;
+    pager.innerHTML=html;}
+  pager.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    cur=Math.min(TOTAL,Math.max(1,+b.dataset.p));render();});
+  render();</script>
+</body></html>

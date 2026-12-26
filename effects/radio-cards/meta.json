@@ -1,0 +1,17 @@
+{
+  "slug": "radio-cards",
+  "nameZh": "单选卡片",
+  "nameEn": "Radio Cards",
+  "category": "form",
+  "difficulty": 1,
+  "tags": [
+    "表单",
+    "单选",
+    "卡片"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "套餐选择做成卡片，选中高亮描边加角标，单选也能很体面。",
+  "descriptionEn": "Plan choices as cards; the selected one glows with a corner badge."
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨架屏 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .fx-skel{width:min(380px,90vw);background:#121722;border:1px solid #26304a;border-radius:20px;padding:22px}
+  .fx-skel .row{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .fx-block{position:relative;overflow:hidden;border-radius:10px;background:#1c2539}
+  .fx-block::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(100deg,transparent,rgba(160,190,255,.16),transparent);
+    animation:fx-shimmer 1.6s ease-in-out infinite}
+  .avatar{width:52px;height:52px;border-radius:50%;flex:none}
+  .line{height:14px;margin-bottom:10px}
+  .w60{width:60%}.w85{width:85%}.w40{width:40%}
+  .cover{height:150px;border-radius:14px;margin-bottom:16px}
+  @keyframes fx-shimmer{60%,100%{transform:translateX(100%)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="fx-skel" role="status" aria-label="内容加载中">
+    <div class="row"><div class="fx-block avatar"></div><div style="flex:1"><div class="fx-block line w60"></div><div class="fx-block line w40"></div></div></div>
+    <div class="fx-block cover"></div>
+    <div class="fx-block line w85"></div><div class="fx-block line w60"></div>
+  </div></main>
+
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮播图 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  .fx-car{position:relative;width:min(760px,94vw);border-radius:24px;overflow:hidden;
+    border:1px solid #2c3a58;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .fx-car .track{display:flex;transition:transform .65s cubic-bezier(.3,.8,.25,1)}
+  .fx-car figure{flex:0 0 100%;height:400px;margin:0;display:flex;flex-direction:column;
+    justify-content:flex-end;padding:34px;box-sizing:border-box}
+  .fx-car b{font-size:32px;display:block;margin-bottom:8px}
+  .fx-car span{color:rgba(235,240,255,.88);line-height:1.65}
+  .fx-car .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.3);background:rgba(10,14,24,.45);color:#fff;font-size:20px;cursor:pointer;
+    backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+  .fx-car .arrow:hover{background:rgba(79,124,255,.75);transform:translateY(-50%) scale(1.08)}
+  .fx-car .prev{left:16px}.fx-car .next{right:16px}
+  .fx-car .dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px}
+  .fx-car .dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;cursor:pointer;
+    background:rgba(255,255,255,.4);transition:width .35s,background .35s}
+  .fx-car .dots button.on{width:28px;background:#fff}
+  @media (max-width:560px){.fx-car figure{height:320px}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="fx-car" id="fx-car" role="region" aria-roledescription="轮播" aria-label="精选图片">
+    <div class="track" id="fx-track">
+      <figure style="background:linear-gradient(150deg,#2745c9,#7a2ea0)"><b>云端之城</b><span>在云海之上，灯火像星星落在人间。</span></figure>
+      <figure style="background:linear-gradient(150deg,#0e6e6e,#0a2e4d)"><b>深海之光</b><span>潜到没有阳光的地方，自己发光。</span></figure>
+      <figure style="background:linear-gradient(150deg,#c2410c,#7c2d12)"><b>大漠孤烟</b><span>风沙里也有方向。</span></figure>
+      <figure style="background:linear-gradient(150deg,#15803d,#052e16)"><b>林间晨雾</b><span>第一缕光穿过树冠的时候。</span></figure>
+    </div>
+    <button class="arrow prev" id="fx-prev" aria-label="上一张">‹</button>
+    <button class="arrow next" id="fx-next" aria-label="下一张">›</button>
+    <div class="dots" id="fx-dots"></div>
+  </div></main>
+<script>
+  const track=document.getElementById('fx-track'),car=document.getElementById('fx-car');
+  const dotsBox=document.getElementById('fx-dots'),N=track.children.length;
+  let i=0,timer=0;
+  const dots=[...Array(N)].map((_,k)=>{const d=document.createElement('button');
+    d.setAttribute('aria-label','第 '+(k+1)+' 张');
+    d.addEventListener('click',()=>go(k));dotsBox.appendChild(d);return d;});
+  function go(k){i=(k+N)%N;track.style.transform=`translateX(-${i*100}%)`;
+    dots.forEach((d,j)=>d.classList.toggle('on',j===i));}
+  function play(){stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    timer=setInterval(()=>go(i+1),3800);}
+  function stop(){clearInterval(timer);}
+  document.getElementById('fx-prev').addEventListener('click',()=>{go(i-1);play();});
+  document.getElementById('fx-next').addEventListener('click',()=>{go(i+1);play();});
+  car.addEventListener('pointerenter',stop);car.addEventListener('pointerleave',play);
+  car.addEventListener('focusin',stop);car.addEventListener('focusout',play);
+  let sx=0;
+  car.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  car.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>42)go(i+(dx<0?1:-1));},{passive:true});
+  go(0);play();</script>
+</body></html>

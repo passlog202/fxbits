@@ -1,0 +1,17 @@
+{
+  "slug": "wave-lines",
+  "nameZh": "波浪线条背景",
+  "nameEn": "Wave Lines",
+  "category": "background",
+  "difficulty": 2,
+  "tags": [
+    "背景",
+    "SVG",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "多层半透明波浪横向漂移，底部像水面一样呼吸。",
+  "descriptionEn": "Layered translucent SVG waves drift sideways like water."
+}

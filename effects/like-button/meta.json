@@ -1,0 +1,17 @@
+{
+  "slug": "like-button",
+  "nameZh": "点赞爱心",
+  "nameEn": "Like Button",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "点赞",
+    "微交互"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点一下爱心弹跳变红、小粒子迸发，计数 +1，再点取消。",
+  "descriptionEn": "Tap the heart: it pops red with a particle burst and the count ticks up."
+}

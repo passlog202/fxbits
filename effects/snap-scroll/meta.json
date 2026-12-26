@@ -1,0 +1,17 @@
+{
+  "slug": "snap-scroll",
+  "nameZh": "吸附滚动",
+  "nameEn": "Snap Scroll",
+  "category": "scroll",
+  "difficulty": 1,
+  "tags": [
+    "滚动",
+    "整屏",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "整屏吸附滚动，每屏一个主题，滚一下稳稳停在一屏，纯 CSS。",
+  "descriptionEn": "Full-screen scroll snapping, one theme per screen. Pure CSS."
+}

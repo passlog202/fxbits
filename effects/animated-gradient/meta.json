@@ -1,0 +1,16 @@
+{
+  "slug": "animated-gradient",
+  "nameZh": "流光渐变背景",
+  "nameEn": "Animated Gradient",
+  "category": "background",
+  "difficulty": 1,
+  "tags": [
+    "背景",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "大尺寸渐变缓慢流动变色，最省事的高级感背景，一段 CSS 搞定。",
+  "descriptionEn": "An oversized gradient slowly flows through hues. One CSS block."
+}

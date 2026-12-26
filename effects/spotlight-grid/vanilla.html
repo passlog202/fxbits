@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网格聚光灯 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  body{overflow:hidden}
+  .fx-grid{position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgba(79,124,255,.28),transparent 65%),
+      linear-gradient(rgba(140,165,220,.13) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,165,220,.13) 1px,transparent 1px);
+    background-size:auto,44px 44px,44px 44px}
+  main{min-height:100vh;display:grid;place-items:center}
+  h1{font-size:clamp(30px,6vw,52px)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-grid" id="fx-grid" aria-hidden="true"></div>
+  <main><h1>网格聚光灯</h1></main>
+<script>
+  const el=document.getElementById('fx-grid');
+  if(matchMedia('(pointer:fine)').matches &&
+     !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    addEventListener('pointermove',e=>{
+      el.style.setProperty('--mx',e.clientX+'px');
+      el.style.setProperty('--my',e.clientY+'px');});}</script>
+</body></html>

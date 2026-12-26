@@ -1,0 +1,17 @@
+{
+  "slug": "floating-label",
+  "nameZh": "浮动标签输入框",
+  "nameEn": "Floating Label Input",
+  "category": "form",
+  "difficulty": 1,
+  "tags": [
+    "表单",
+    "输入框",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "标签平时在框里当占位，聚焦或有内容时缩小浮到边框上。",
+  "descriptionEn": "Label rests inside, then floats up small when focused or filled."
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "cursor-glow",
+  "nameZh": "光标光晕",
+  "nameEn": "Cursor Glow",
+  "category": "cursor",
+  "difficulty": 1,
+  "tags": [
+    "鼠标",
+    "氛围"
+  ],
+  "deps": [],
+  "mobile": "触屏关闭",
+  "reducedMotion": true,
+  "descriptionZh": "一团柔光跟随鼠标，整站氛围感。混合模式让光只提亮不遮字。",
+  "descriptionEn": "A soft glow follows the cursor across the page."
+}

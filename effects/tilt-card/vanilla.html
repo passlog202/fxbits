@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 倾斜卡 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .fx-tilt-wrap{perspective:900px}
+  /* 改这里：卡片尺寸和配色在 .fx-tilt 里，倾斜角度在 JS 的 MAX_TILT */
+  .fx-tilt{
+    position:relative;width:min(320px,84vw);aspect-ratio:4/5;border-radius:20px;
+    padding:26px;overflow:hidden;will-change:transform;
+    background:linear-gradient(150deg,#1c2a52,#3b1d5e 60%,#0d3f3f);
+    border:1px solid rgba(255,255,255,.18);
+    transition:transform .25s ease;
+  }
+  .fx-tilt::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),
+               rgba(255,255,255,.22),transparent 60%)}
+  .fx-tilt h2{margin:0 0 8px;font-size:26px}
+  .fx-tilt p{margin:0;color:#b9c2d6;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){.fx-tilt{transition:none}}
+</style></head><body>
+  <div class="fx-tilt-wrap">
+    <section class="fx-tilt" id="fx-tilt">
+      <h2>3D 倾斜卡</h2><p>把鼠标放在卡片上移动，卡片会朝你的方向微微倾斜。</p>
+    </section>
+  </div>
+<script>
+  const MAX_TILT = 10; // 最大倾斜角度（度），新手别超过 12
+  const card = document.getElementById('fx-tilt');
+  const fine = matchMedia('(pointer:fine)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !reduced) {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.transform =
+        `rotateY(${(px - .5) * MAX_TILT * 2}deg) rotateX(${(.5 - py) * MAX_TILT * 2}deg)`;
+      card.style.setProperty('--mx', px * 100 + '%');
+      card.style.setProperty('--my', py * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  }
+</script></body></html>

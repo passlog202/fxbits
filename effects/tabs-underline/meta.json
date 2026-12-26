@@ -1,0 +1,16 @@
+{
+  "slug": "tabs-underline",
+  "nameZh": "滑动下划线标签",
+  "nameEn": "Tabs Underline",
+  "category": "nav",
+  "difficulty": 2,
+  "tags": [
+    "导航",
+    "标签"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "下划线平滑滑到选中标签并自适应宽度。内容区同步切换淡入。",
+  "descriptionEn": "An underline slides and stretches to the active tab."
+}

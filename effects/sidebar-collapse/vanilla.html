@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>侧边栏折叠 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  .fx-shell{display:flex;min-height:100vh}
+  .fx-side{width:228px;flex:none;padding:20px 14px;box-sizing:border-box;overflow:hidden;
+    background:linear-gradient(180deg,#141b2c,#0e1320);border-right:1px solid #24304c;
+    transition:width .38s cubic-bezier(.3,.8,.3,1)}
+  .fx-side .logo{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;font-weight:800;font-size:18px;white-space:nowrap}
+  .fx-side .logo i{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-style:normal;
+    background:linear-gradient(145deg,#4f7cff,#b45cff)}
+  .fx-side a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;color:#aeb9cf;
+    text-decoration:none;white-space:nowrap;margin-bottom:4px}
+  .fx-side a b{width:22px;flex:none;text-align:center;font-size:17px}
+  .fx-side a:hover{background:rgba(79,124,255,.12);color:#fff}
+  .fx-side a.on{background:linear-gradient(90deg,rgba(79,124,255,.28),rgba(180,92,255,.14));color:#fff}
+  .fx-side .lbl{transition:opacity .18s}
+  .fx-shell.mini .fx-side{width:76px}
+  .fx-shell.mini .lbl{opacity:0}
+  main{flex:1;padding:34px;min-width:0}
+  .fx-toggle{padding:11px 20px;border-radius:12px;border:1px solid #33415f;cursor:pointer;
+    background:#161e30;color:#e6e9f0;font-weight:700}
+  h1{font-size:28px}p{color:#9aa4b5;line-height:1.7;max-width:560px}
+  @media (max-width:640px){.fx-side{width:76px}.fx-side .lbl{opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <div class="fx-shell" id="fx-shell">
+    <aside class="fx-side">
+      <div class="logo"><i>◆</i><span class="lbl">工作台</span></div>
+      <a class="on" href="#"><b>⌂</b><span class="lbl">概览</span></a>
+      <a href="#"><b>▦</b><span class="lbl">项目</span></a>
+      <a href="#"><b>♪</b><span class="lbl">媒体库</span></a>
+      <a href="#"><b>✉</b><span class="lbl">消息</span></a>
+      <a href="#"><b>⚙</b><span class="lbl">设置</span></a>
+    </aside>
+    <main><button class="fx-toggle" id="fx-toggle" aria-expanded="true">折叠侧边栏</button>
+      <h1>内容区</h1><p>点按钮，侧边栏收成图标条，内容区自动变宽。再点一次展开。窄屏下自动收起。</p></main>
+  </div>
+<script>
+  const shell=document.getElementById('fx-shell'),tg=document.getElementById('fx-toggle');
+  tg.addEventListener('click',()=>{const mini=shell.classList.toggle('mini');
+    tg.setAttribute('aria-expanded',!mini);
+    tg.textContent=mini?'展开侧边栏':'折叠侧边栏';});</script>
+</body></html>

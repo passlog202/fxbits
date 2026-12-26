@@ -1,0 +1,17 @@
+{
+  "slug": "typing-indicator",
+  "nameZh": "输入中气泡",
+  "nameEn": "Typing Indicator",
+  "category": "loading",
+  "difficulty": 1,
+  "tags": [
+    "加载",
+    "聊天",
+    "纯CSS"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "聊天里对方正在输入的三点气泡，带小尾巴，阶梯跳动。",
+  "descriptionEn": "The chat bubble with three bouncing dots and a little tail."
+}

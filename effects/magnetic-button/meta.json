@@ -1,0 +1,16 @@
+{
+  "slug": "magnetic-button",
+  "nameZh": "磁吸按钮",
+  "nameEn": "Magnetic Button",
+  "category": "button",
+  "difficulty": 2,
+  "tags": [
+    "按钮",
+    "鼠标互动"
+  ],
+  "deps": [],
+  "mobile": "触屏关闭",
+  "reducedMotion": true,
+  "descriptionZh": "按钮被鼠标轻轻吸过去，离开弹回。高级感拉满的微交互。",
+  "descriptionEn": "The button is gently pulled toward your cursor and springs back."
+}

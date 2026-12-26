@@ -1,0 +1,17 @@
+{
+  "slug": "dropdown-menu",
+  "nameZh": "下拉菜单",
+  "nameEn": "Dropdown Menu",
+  "category": "nav",
+  "difficulty": 1,
+  "tags": [
+    "导航",
+    "菜单",
+    "键盘"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点击展开的下拉菜单，淡入下移入场，Esc 与点外部关闭，箭头旋转。",
+  "descriptionEn": "Click dropdown that fades and slides in; Esc and outside-click close it."
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>描边填充字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow-x:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  .fx-outline{position:relative;display:inline-block;cursor:pointer;
+    font-size:clamp(52px,13vw,120px);font-weight:900;letter-spacing:.05em;line-height:1.05;
+    color:transparent;-webkit-text-stroke:2px #7d8db3}
+  .fx-outline::after{content:attr(data-text);position:absolute;inset:0;
+    background:linear-gradient(95deg,#4f7cff,#b45cff 55%,#2fd4c4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    clip-path:inset(0 100% 0 0);transition:clip-path .65s cubic-bezier(.65,0,.2,1)}
+  .fx-outline:hover::after,.fx-outline:focus-visible::after{clip-path:inset(0 0 0 0)}
+  p{color:#9aa4b5}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div><h1 class="fx-outline" data-text="描边填充" tabindex="0">描边填充</h1><p>悬停或聚焦，看渐变灌满</p></div></main>
+
+</body></html>

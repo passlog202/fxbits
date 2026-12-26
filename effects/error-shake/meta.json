@@ -1,0 +1,17 @@
+{
+  "slug": "error-shake",
+  "nameZh": "错误抖动",
+  "nameEn": "Error Shake",
+  "category": "feedback",
+  "difficulty": 1,
+  "tags": [
+    "反馈",
+    "错误",
+    "表单"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "填错提交时输入框左右抖、边框变红，错误提示同步出现。",
+  "descriptionEn": "Wrong input shakes the field red with a synced error message."
+}

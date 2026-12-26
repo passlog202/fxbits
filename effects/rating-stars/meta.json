@@ -1,0 +1,16 @@
+{
+  "slug": "rating-stars",
+  "nameZh": "星级评分",
+  "nameEn": "Rating Stars",
+  "category": "feedback",
+  "difficulty": 2,
+  "tags": [
+    "反馈",
+    "评分"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "悬停预览几颗星亮几颗，点击锁定，键盘方向键也能评。",
+  "descriptionEn": "Hover previews the stars, click locks it in, arrows work too."
+}
