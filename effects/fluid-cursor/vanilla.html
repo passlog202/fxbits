@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流体拖尾 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;z-index:0}
+  main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;
+       text-align:center;pointer-events:none}
+  h1{font-size:clamp(34px,7vw,64px);margin:0;letter-spacing:.14em;
+     text-shadow:0 0 34px rgba(90,160,255,.5)}
+  p{color:#aeb8cc;margin:.7em 0 0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-fluid" aria-hidden="true"></canvas>
+  <main><div><h1>流体拖尾</h1><p>挥动鼠标或手指，搅动彩色墨迹 · 点击爆发</p></div></main>
+<script>
+  const cv=document.getElementById('fx-fluid'),ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,raf=0,visible=true,pts=[],hue=190;
+  let lx=null,ly=null,lastMove=-9999;
+  function resize(){const dpr=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);
+    W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+    cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle='#0b0e14';ctx.fillRect(0,0,W,H);
+    if(reduced)still();}
+  function spawn(x,y,vx,vy,big){const cap=W<768?220:420;
+    if(pts.length>=cap)pts.splice(0,pts.length-cap+1);
+    pts.push({x,y,vx:vx+(Math.random()-.5)*.7,vy:vy+(Math.random()-.5)*.7,
+      r:(big?16:9)+Math.random()*14,life:1,h:hue+Math.random()*46-23,
+      sw:Math.random()*7});}
+  function inject(x,y,px,py,big){const dx=x-px,dy=y-py;
+    const dist=Math.hypot(dx,dy),steps=Math.max(1,Math.min(14,dist/9|0));
+    hue=(hue+steps*1.6)%360;
+    for(let i=0;i<steps;i++){const f=i/steps;
+      spawn(px+dx*f,py+dy*f,dx*.045,dy*.045,big);}}
+  function still(){ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<7;i++){const x=W*(.18+i*.11),y=H*(.5+Math.sin(i*1.4)*.16);
+      const g=ctx.createRadialGradient(x,y,0,x,y,110);
+      g.addColorStop(0,`hsla(${190+i*26},100%,66%,.5)`);
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,110,0,7);ctx.fill();}}
+  function frame(now){const t=now*.001;
+    if(now-lastMove>2200){const x=W/2+Math.cos(t*.7)*W*.30;
+      const y=H/2+Math.sin(t*1.13)*H*.26;
+      if(lx!==null)inject(x,y,lx,ly,false);
+      lx=x;ly=y;}
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(11,14,20,.085)';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(let i=pts.length-1;i>=0;i--){const p=pts[i];
+      p.sw+=.045;
+      p.vx+=Math.cos(p.sw)*.022;p.vy+=Math.sin(p.sw)*.022-.006;
+      p.vx*=.965;p.vy*=.965;p.x+=p.vx;p.y+=p.vy;
+      p.r+=.55;p.life-=.011;
+      if(p.life<=0){pts.splice(i,1);continue;}
+      const a=p.life*.16;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=`hsla(${p.h},100%,62%,${a})`;ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*.42,0,7);
+      ctx.fillStyle=`hsla(${p.h},100%,80%,${a*1.5})`;ctx.fill();}
+    if(visible)raf=requestAnimationFrame(frame);}
+  resize();addEventListener('resize',resize);
+  if(!reduced){
+    addEventListener('pointermove',e=>{lastMove=performance.now();
+      if(lx!==null)inject(e.clientX,e.clientY,lx,ly,false);
+      lx=e.clientX;ly=e.clientY;});
+    addEventListener('pointerdown',e=>{lastMove=performance.now();
+      for(let i=0;i<26;i++){const a=i/26*6.283;
+        spawn(e.clientX,e.clientY,Math.cos(a)*2.6,Math.sin(a)*2.6,true);}
+      lx=e.clientX;ly=e.clientY;});
+    raf=requestAnimationFrame(frame);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if(visible)raf=requestAnimationFrame(frame);}).observe(cv);}
+</script>
+</body></html>

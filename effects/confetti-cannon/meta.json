@@ -1,0 +1,19 @@
+{
+  "category": "feedback",
+  "deps": [],
+  "descriptionEn": "Twin confetti cannons with gravity, drag, flutter and flip physics on click.",
+  "descriptionZh": "点击双炮齐发五彩纸屑，重力+空气阻力+翻转飘摆的物理粒子庆祝效果。",
+  "difficulty": 2,
+  "mobile": "流畅（纸屑减半）",
+  "nameEn": "Confetti Cannon",
+  "nameZh": "五彩纸屑炮",
+  "reducedMotion": true,
+  "slug": "confetti-cannon",
+  "tags": [
+    "Pro",
+    "Canvas",
+    "粒子",
+    "物理",
+    "庆祝"
+  ]
+}

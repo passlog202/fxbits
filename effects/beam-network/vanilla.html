@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光束网络 · fxbits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;display:grid;
+       place-items:center;padding:28px 16px;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{width:min(920px,100%);text-align:center}
+  h1{font-size:clamp(28px,5vw,46px);margin:0;text-shadow:0 0 30px rgba(80,180,255,.6)}
+  p{color:#9db4d8;margin:8px 0 4px}
+  svg{width:100%;height:auto;display:block}
+  .wire{fill:none;stroke:rgba(110,160,255,.18);stroke-width:1.4}
+  .flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 16;
+        animation:dash 1.1s linear infinite;opacity:.85}
+  @keyframes dash{to{stroke-dashoffset:-18}}
+  .node{cursor:pointer}
+  .node circle{fill:#121a2c;stroke:rgba(140,190,255,.55);stroke-width:1.4;
+               transition:stroke .25s}
+  .node text{fill:#cfe2ff;font-size:15px;text-anchor:middle;pointer-events:none}
+  .node:hover circle,.node.on circle{stroke:#7dd3fc;stroke-width:2.4}
+  .hub{fill:#16233f;stroke:#7dd3fc;stroke-width:2}
+  .hubT{fill:#fff;font-size:19px;font-weight:700;text-anchor:middle}
+  .pulse{fill:#bfe6ff;filter:drop-shadow(0 0 6px #38bdf8)}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}.pulse{display:none}}
+</style></head><body>
+<div class="wrap"><h1>光束网络</h1><p>悬停节点点亮通路 · 光点沿贝塞尔曲线流动</p>
+<svg id="fx-beam" viewBox="0 0 920 540" role="img" aria-label="中心枢纽连接八个节点的光束网络">
+<defs>
+  <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <radialGradient id="hubG"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="460" cy="270" r="150" fill="url(#hubG)"/>
+<g id="wires"></g><g id="pulses"></g><g id="nodes"></g>
+<circle class="hub" cx="460" cy="270" r="52"/>
+<text class="hubT" x="460" y="264">核心</text>
+<text class="hubT" x="460" y="290" font-size="15">枢纽</text>
+</svg></div>
+<script>
+  const svg=document.getElementById('fx-beam'),NS=svg.namespaceURI;
+  const wires=document.getElementById('wires'),nodes=document.getElementById('nodes'),
+        pulses=document.getElementById('pulses');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const labels=['数据','模型','接口','缓存','队列','存储','监控','网关'];
+  const CX=460,CY=270,paths=[],dots=[];
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);
+    for(const k in a)e.setAttribute(k,a[k]);return e;};
+  labels.forEach((label,i)=>{
+    const a=i/labels.length*Math.PI*2-Math.PI/2;
+    const x=CX+Math.cos(a)*370,y=CY+Math.sin(a)*205;
+    // 控制点沿切线偏移，曲线带弧度而非直连
+    const mx=(CX+x)/2-Math.sin(a)*70,my=(CY+y)/2+Math.cos(a)*70;
+    const d=`M${CX} ${CY} Q${mx} ${my} ${x} ${y}`;
+    wires.append(mk('path',{d,class:'wire'}));
+    const flow=mk('path',{d,class:'flow',stroke:'url(#bg1)'});
+    flow.style.animationDelay=(i*.14)+'s';wires.append(flow);paths.push(flow);
+    const g=mk('g',{class:'node',tabindex:'0','aria-label':label});
+    g.append(mk('circle',{cx:x,cy:y,r:34}));
+    const t=mk('text',{x,y:y+5});t.textContent=label;g.append(t);nodes.append(g);
+    const on=()=>{g.classList.add('on');flow.style.opacity=1;
+      flow.style.strokeWidth=3.4;};
+    const off=()=>{g.classList.remove('on');flow.style.opacity=.85;
+      flow.style.strokeWidth=2;};
+    g.addEventListener('pointerenter',on);g.addEventListener('pointerleave',off);
+    g.addEventListener('focus',on);g.addEventListener('blur',off);
+    if(!reduced){const c=mk('circle',{r:4,class:'pulse'});pulses.append(c);
+      dots.push({c,path:flow,len:flow.getTotalLength(),off:i/labels.length});}
+  });
+  let raf=0,visible=true,t0=performance.now();
+  function tick(now){const t=(now-t0)/2600; // 一趟约 2.6 秒
+    for(const d of dots){const u=(t+d.off)%1;
+      const p=d.path.getPointAtLength(u*d.len);
+      d.c.setAttribute('cx',p.x);d.c.setAttribute('cy',p.y);
+      d.c.setAttribute('opacity',Math.sin(u*Math.PI));} // 两端淡入淡出
+    if(visible)raf=requestAnimationFrame(tick);}
+  if(!reduced){raf=requestAnimationFrame(tick);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);if(visible)raf=requestAnimationFrame(tick);}).observe(svg);}
+</script>
+</body></html>

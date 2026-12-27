@@ -1,0 +1,18 @@
+{
+  "slug": "dot-globe",
+  "nameZh": "点阵地球",
+  "nameEn": "Dot Globe",
+  "category": "background",
+  "difficulty": 3,
+  "tags": [
+    "Pro",
+    "背景",
+    "Canvas",
+    "3D"
+  ],
+  "deps": [],
+  "mobile": "流畅（移动端点阵降密）",
+  "reducedMotion": true,
+  "descriptionZh": "经纬点阵球面 3D 投影旋转，背面点淡出，可拖拽带惯性，离屏暂停。",
+  "descriptionEn": "Lat/long dot sphere with 3D projection, back-face fade and drag inertia."
+}

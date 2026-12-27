@@ -1,0 +1,18 @@
+{
+  "slug": "command-palette",
+  "nameZh": "命令面板",
+  "nameEn": "Command Palette",
+  "category": "nav",
+  "difficulty": 3,
+  "tags": [
+    "Pro",
+    "导航",
+    "搜索",
+    "键盘"
+  ],
+  "deps": [],
+  "mobile": "流畅（面板自适应宽度）",
+  "reducedMotion": true,
+  "descriptionZh": "⌘K 唤起毛玻璃命令面板，模糊搜索、方向键选择、回车执行有 toast 反馈。",
+  "descriptionEn": "Cmd+K glass command palette with fuzzy search and keyboard navigation."
+}

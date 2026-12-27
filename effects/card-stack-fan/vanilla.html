@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拖拽卡片堆 · fxbits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow:hidden;background:#0b0e14;color:#e6e9f0;
+       display:grid;place-items:center;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{text-align:center;padding:24px 16px}
+  h1{font-size:clamp(28px,5vw,44px);margin:0;text-shadow:0 0 30px rgba(80,180,255,.6)}
+  p{color:#9db4d8;margin:8px 0 26px}
+  .stack{position:relative;width:min(320px,80vw);height:420px;margin:0 auto}
+  .card{position:absolute;inset:0;border-radius:24px;padding:26px;cursor:grab;
+        display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+        text-align:left;border:1px solid rgba(255,255,255,.25);touch-action:none;
+        user-select:none;-webkit-user-select:none;will-change:transform;
+        box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4);
+        transition:transform .55s cubic-bezier(.2,1.6,.36,1)} /* 弹性回位 */
+  .card:active{cursor:grabbing}
+  .card.drag{transition:none}
+  .card i{width:52px;height:52px;border-radius:16px;margin-bottom:auto;
+          background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+          box-shadow:inset 0 0 24px rgba(255,255,255,.4)}
+  .card b{font-size:30px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .card span{color:rgba(255,255,255,.85);line-height:1.6}
+  .card em{font-style:normal;font-size:13px;letter-spacing:.2em;
+           color:rgba(255,255,255,.7)}
+  button{margin-top:30px;padding:11px 26px;border-radius:999px;cursor:pointer;
+         background:rgba(56,140,255,.16);color:#cfe2ff;font-size:15px;
+         border:1px solid rgba(125,211,252,.55)}
+  button:hover{background:rgba(56,140,255,.3)}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap"><h1>拖拽卡片堆</h1>
+<p>抓住顶卡左右甩出 · 轻拖松手弹性回位</p>
+<div class="stack" id="fx-stack" aria-label="可拖拽的卡片堆"></div>
+<button id="fx-next" type="button">甩出顶卡 →</button></div>
+<script>
+  const data=[
+    ['极光','光晕在深空里缓慢呼吸','#2745c9','#7a2ea0'],
+    ['星座','星点彼此找到同伴','#0e4d6e','#38bdf8'],
+    ['地球','一万个点拼出星球','#14532d','#22c55e'],
+    ['光束','数据沿曲线奔涌','#7c2d12','#f59e0b'],
+    ['霓虹','粉紫夜色不打烊','#831843','#f472b6'],
+    ['深海','青蓝之下藏着光','#155e75','#2dd4bf']];
+  const stack=document.getElementById('fx-stack');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let order=data.map((d,i)=>{
+    const el=document.createElement('div');el.className='card';
+    el.style.background=
+      `radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.38),transparent 55%),`+
+      `linear-gradient(155deg,${d[2]},${d[3]})`;
+    el.innerHTML=`<i></i><em>FXBITS 0${i+1}</em><b>${d[0]}</b><span>${d[1]}</span>`;
+    stack.append(el);return el;});
+  function render(){order.forEach((el,i)=>{ // 扇形展开：越靠后转角越大
+    el.style.zIndex=order.length-i;
+    el.style.transform=
+      `translate(${i*7}px,${i*10}px) rotate(${i*3.2}deg) scale(${1-i*.035})`;});}
+  let drag=null,busy=false;
+  function fling(dir){if(busy)return;busy=true;const top=order[0];
+    top.classList.remove('drag');
+    top.style.transition=reduced?'none':
+      'transform .45s cubic-bezier(.3,.7,.4,1)';
+    top.style.transform=
+      `translate(${dir*innerWidth*.75}px,-40px) rotate(${dir*24}deg)`;
+    setTimeout(()=>{order.push(order.shift()); // 循环：甩出的去队尾
+      top.style.transition='none';render();
+      requestAnimationFrame(()=>{top.style.transition='';busy=false;});
+    },reduced?30:450);}
+  stack.addEventListener('pointerdown',e=>{
+    if(busy||e.target!==order[0]&&!order[0].contains(e.target))return;
+    drag={x:e.clientX,y:e.clientY,t:performance.now(),dx:0};
+    order[0].classList.add('drag');
+    order[0].setPointerCapture(e.pointerId);});
+  stack.addEventListener('pointermove',e=>{if(!drag)return;
+    drag.dx=e.clientX-drag.x;const dy=(e.clientY-drag.y)*.35;
+    order[0].style.transform=
+      `translate(${drag.dx}px,${dy}px) rotate(${drag.dx*.06}deg)`;});
+  const release=()=>{if(!drag)return;const dt=performance.now()-drag.t;
+    const vel=drag.dx/Math.max(dt,1),dx=drag.dx;drag=null;
+    order[0].classList.remove('drag');
+    if(Math.abs(dx)>110||Math.abs(vel)>.55)fling(dx<0?-1:1);
+    else render();}; // 没甩够：弹性曲线回位
+  stack.addEventListener('pointerup',release);
+  stack.addEventListener('pointercancel',release);
+  document.getElementById('fx-next').addEventListener('click',
+    ()=>fling(Math.random()<.5?-1:1));
+  render();
+</script>
+</body></html>

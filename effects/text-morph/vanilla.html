@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字变形 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .glow{position:fixed;inset:0;background:
+    radial-gradient(45vmax 45vmax at 30% 35%,rgba(39,69,201,.4),transparent 65%),
+    radial-gradient(45vmax 45vmax at 72% 68%,rgba(122,46,160,.38),transparent 65%)}
+  main{min-height:100vh;display:grid;place-items:center;position:relative;text-align:center;padding:20px}
+  .pre{font-size:clamp(16px,2.6vw,22px);color:#9aa3b8;letter-spacing:.35em;margin:0}
+  /* gooey 容器:SVG 阈值滤镜把两层模糊文字的交界粘成液态 */
+  .stage{position:relative;height:1.35em;font-size:clamp(64px,15vw,150px);font-weight:800;
+    line-height:1.35;filter:url(#goo);margin:.05em 0}
+  .word{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;
+    color:#cfe0ff;text-shadow:0 0 26px rgba(110,150,255,.85),0 0 70px rgba(122,46,160,.6)}
+  p.sub{color:#9aa3b8;margin:0}
+  @media (prefers-reduced-motion: reduce){.stage{filter:none}}
+</style></head><body>
+  <div class="glow"></div>
+  <svg width="0" height="0" aria-hidden="true"><defs>
+    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+      <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+    </filter></defs></svg>
+  <main><div>
+    <p class="pre">用 代 码</p>
+    <div class="stage" id="stage">
+      <span class="word" id="w0">创造</span><span class="word" id="w1"></span>
+    </div>
+    <p class="sub">文字像液体一样融化、重组 —— 点击任意处立刻变形</p>
+  </div></main>
+<script>
+  const WORDS=['创造','设计','代码','未来','梦想','星辰'];
+  const HOLD=1600,MORPH=1100; // 停留 / 变形时长(毫秒)
+  const els=[document.getElementById('w0'),document.getElementById('w1')];
+  let idx=0,raf=0,visible=true,phase='hold',t0=performance.now();
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  function setWord(el,f){ // f:0→1 显形进度,模糊与缩放反向联动
+    el.style.opacity=Math.min(1,f*1.6);
+    el.style.filter=`blur(${Math.max(0,(1-f)*14)}px)`;
+    el.style.transform=`scale(${.82+.18*f})`;}
+  function frame(now){
+    const dt=now-t0;
+    if(phase==='hold'){setWord(els[0],1);setWord(els[1],0);
+      if(dt>=HOLD){phase='morph';t0=now;
+        els[1].textContent=WORDS[(idx+1)%WORDS.length];}}
+    else{const f=ease(Math.min(1,dt/MORPH));
+      setWord(els[0],1-f);setWord(els[1],f);
+      if(dt>=MORPH){idx=(idx+1)%WORDS.length;
+        els[0].textContent=WORDS[idx];phase='hold';t0=now;}}
+    if(visible)raf=requestAnimationFrame(frame);}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    raf=requestAnimationFrame(frame);
+    addEventListener('pointerdown',()=>{if(phase==='hold'){t0=performance.now()-HOLD;}});
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if(visible){t0=performance.now();raf=requestAnimationFrame(frame);}})
+      .observe(document.getElementById('stage'));}
+</script>
+</body></html>

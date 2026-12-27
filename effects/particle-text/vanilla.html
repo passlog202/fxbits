@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粒子文字 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;z-index:0}
+  header{position:relative;z-index:1;text-align:center;padding-top:6vh;pointer-events:none}
+  h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.3em;
+     text-shadow:0 0 26px rgba(90,200,255,.55)}
+  p{color:#aeb8cc;margin:.6em 0 0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-ptext" aria-hidden="true"></canvas>
+  <header><h1>粒子文字</h1><p>把鼠标划过文字，粒子散开又归位</p></header>
+<script>
+  const cv=document.getElementById('fx-ptext'),ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TEXT='粒子文字';
+  let W=0,H=0,raf=0,visible=true,pts=[];
+  let mx=-9999,my=-9999;
+  function build(){const off=document.createElement('canvas');
+    const size=Math.min(W/(TEXT.length+.7),H*.34,190);
+    off.width=W;off.height=H;
+    const o=off.getContext('2d');
+    o.font=`800 ${size}px system-ui,"PingFang SC","Microsoft YaHei",sans-serif`;
+    o.textAlign='center';o.textBaseline='middle';
+    o.fillStyle='#fff';o.fillText(TEXT,W/2,H*.55);
+    const data=o.getImageData(0,0,W,H).data;
+    const step=W<768?6:4;
+    pts=[];
+    for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+      if(data[(y*W+x)*4+3]>128)pts.push({
+        hx:x,hy:y,
+        x:reduced?x:Math.random()*W,y:reduced?y:Math.random()*H,
+        vx:0,vy:0,h:185+((x/W)*135|0),z:.9+Math.random()*1.1});}}
+  function resize(){const dpr=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);
+    W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
+    cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    build();
+    if(reduced)frame();}
+  function frame(){ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(11,14,20,.34)';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    const rad=W<768?80:115;
+    for(const p of pts){
+      if(!reduced){
+        const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+        if(d2<rad*rad&&d2>0.01){const d=Math.sqrt(d2),f=(1-d/rad)*2.6;
+          p.vx+=dx/d*f;p.vy+=dy/d*f;}
+        p.vx+=(p.hx-p.x)*.016;p.vy+=(p.hy-p.y)*.016;
+        p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.z*2.3,0,7);
+      ctx.fillStyle=`hsla(${p.h},100%,68%,.13)`;ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,p.z,0,7);
+      ctx.fillStyle=`hsla(${p.h},100%,82%,.95)`;ctx.fill();}
+    if(visible&&!reduced)raf=requestAnimationFrame(frame);}
+  resize();addEventListener('resize',resize);
+  if(!reduced){
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
+    addEventListener('pointerleave',()=>{mx=my=-9999;});
+    raf=requestAnimationFrame(frame);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if(visible)raf=requestAnimationFrame(frame);}).observe(cv);}
+</script>
+</body></html>

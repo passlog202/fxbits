@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点阵地球 · fxbits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow:hidden;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;cursor:grab;touch-action:none}
+  canvas:active{cursor:grabbing}
+  main{position:fixed;inset:auto 0 8vh;text-align:center;pointer-events:none;padding:0 20px}
+  h1{font-size:clamp(30px,6vw,54px);margin:0;letter-spacing:.06em;
+     text-shadow:0 0 34px rgba(80,180,255,.65)}
+  p{color:#9db4d8;margin:10px 0 0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-globe" aria-label="可拖拽旋转的点阵地球"></canvas>
+  <main><h1>点阵地球</h1><p>拖拽旋转 · 松手带惯性滑行</p></main>
+<script>
+  const cv=document.getElementById('fx-globe'),ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,R=0,raf=0,visible=true,ry=.6,rx=-.32,vy=.0035,vx=0,drag=null,pts=[];
+  function build(){pts=[];const step=W<640?7:5; // 移动端降级：点更稀
+    for(let lat=-80;lat<=80;lat+=step){const la=lat*Math.PI/180;
+      const n=Math.max(6,Math.round(360/step*Math.cos(la)));
+      for(let i=0;i<n;i++){const lo=i/n*Math.PI*2;
+        pts.push({x:Math.cos(la)*Math.sin(lo),y:Math.sin(la),
+                  z:Math.cos(la)*Math.cos(lo),t:(lat+80)/160});}}}
+  function resize(){const d=Math.min(devicePixelRatio||1,1.6);
+    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;
+    cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);
+    R=Math.min(W,H)*.36;build();if(reduced)draw();}
+  function draw(){ctx.clearRect(0,0,W,H);const cx=W/2,cy=H*.46;
+    const g=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*1.55);
+    g.addColorStop(0,'rgba(56,140,255,.20)');g.addColorStop(.62,'rgba(90,80,255,.08)');
+    g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;
+    ctx.beginPath();ctx.arc(cx,cy,R*1.55,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);
+    ctx.strokeStyle='rgba(120,190,255,.35)';ctx.lineWidth=1;ctx.stroke();
+    const sy=Math.sin(ry),cy2=Math.cos(ry),sx=Math.sin(rx),cx2=Math.cos(rx);
+    const out=pts.map(p=>{const x=p.x*cy2+p.z*sy,z=-p.x*sy+p.z*cy2;
+      const y=p.y*cx2-z*sx,z2=p.y*sx+z*cx2;return{x:cx+x*R,y:cy-y*R,z:z2,t:p.t};});
+    out.sort((a,b)=>a.z-b.z); // 背面先画
+    for(const p of out){const f=(p.z+1)/2; // 背面点淡出变小
+      ctx.beginPath();ctx.arc(p.x,p.y,.7+f*1.9,0,7);
+      ctx.fillStyle=`rgba(${90+p.t*120|0},${200-p.t*60|0},255,${.06+f*.9})`;ctx.fill();}
+    if(!drag&&!reduced){ry+=vy;rx+=vx;vx*=.94;vy+=(.0035-vy)*.02;
+      rx=Math.max(-1.1,Math.min(1.1,rx));}
+    if(visible&&!reduced)raf=requestAnimationFrame(draw);}
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};
+    cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;
+    vy=(e.clientX-drag.x)*.00045;vx=(e.clientY-drag.y)*.0003;
+    ry+=vy*8;rx=Math.max(-1.1,Math.min(1.1,rx+vx*8));
+    drag={x:e.clientX,y:e.clientY};if(reduced)draw();});
+  const end=()=>drag=null;
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  resize();addEventListener('resize',resize);
+  if(!reduced){raf=requestAnimationFrame(draw);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);if(visible)raf=requestAnimationFrame(draw);}).observe(cv);}
+</script>
+</body></html>

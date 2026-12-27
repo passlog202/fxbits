@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动缩放 Hero · fxbits</title>
+<style>
+  body{margin:0;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  /* 300vh 滚动轨道 + sticky 舞台:滚动进度驱动缩放,不真正移动内容 */
+  .track{height:300vh}
+  .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+  .glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);
+    background:radial-gradient(circle,rgba(90,120,255,.55),rgba(122,46,160,.25) 55%,transparent 70%);
+    will-change:transform,opacity}
+  .hero{position:absolute;text-align:center;padding:20px;will-change:transform,opacity,filter}
+  .hero .pre{letter-spacing:.4em;color:#9aa3b8;margin:0 0 8px}
+  .hero h1{font-size:clamp(52px,13vw,140px);margin:0;line-height:1.05;font-weight:800;
+    background:linear-gradient(100deg,#8ab4ff,#e6c8ff 55%,#ff9ecb);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 34px rgba(120,140,255,.45))}
+  .hero p{color:#9aa3b8;margin:14px 0 0}
+  .next{position:absolute;text-align:center;padding:20px;max-width:880px;
+    will-change:transform,opacity}
+  .next h2{font-size:clamp(30px,5.5vw,50px);margin:0 0 12px;
+    text-shadow:0 0 26px rgba(110,150,255,.55)}
+  .next>p{color:#9aa3b8;margin:0 0 28px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:640px){.cards{grid-template-columns:1fr}}
+  .card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;padding:22px;text-align:left;
+    box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .card .ic{font-size:30px}.card b{display:block;margin:10px 0 6px;font-size:17px}
+  .card span{color:#9aa3b8;font-size:14px;line-height:1.6}
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:9;
+    background:linear-gradient(90deg,#8ab4ff,#ff9ecb);box-shadow:0 0 12px rgba(138,180,255,.8)}
+  .hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:#9aa3b8;
+    font-size:13px;letter-spacing:.3em;animation:bob 1.6s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translate(-50%,0)}to{transform:translate(-50%,8px)}}
+  @media (prefers-reduced-motion: reduce){
+    .track{height:auto}.stage{position:static;height:auto;padding:60px 0;gap:60px}
+    .hero,.next{position:static;opacity:1!important;transform:none!important;filter:none!important}
+    .hint{display:none}}
+</style></head><body>
+  <div id="bar"></div>
+  <div class="track"><div class="stage">
+    <div class="glow" id="glow"></div>
+    <section class="hero" id="hero">
+      <p class="pre">F X B I T S</p>
+      <h1>向下滚动<br>穿越光晕</h1>
+      <p>大字随滚动放大淡出,下一段内容浮现</p>
+    </section>
+    <section class="next" id="next">
+      <h2>欢迎来到下一段</h2>
+      <p>Hero 缩放退场后,卡片组从下方升起接管画面。</p>
+      <div class="cards">
+        <div class="card"><div class="ic">🚀</div><b>极速上手</b>
+          <span>复制单个文件即可运行,零依赖、零构建。</span></div>
+        <div class="card"><div class="ic">✨</div><b>视觉拉满</b>
+          <span>发光、弹性、液态变形,每一个效果都值得截图。</span></div>
+        <div class="card"><div class="ic">♿</div><b>无障碍友好</b>
+          <span>全部尊重 prefers-reduced-motion,动效可关。</span></div>
+      </div>
+    </section>
+  </div></div>
+  <div class="hint" id="hint">向 下 滚 动 ↓</div>
+<script>
+  const hero=document.getElementById('hero'),next=document.getElementById('next'),
+        glow=document.getElementById('glow'),bar=document.getElementById('bar'),
+        hint=document.getElementById('hint');
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  let ticking=false;
+  function render(){ticking=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const p=max>0?clamp(scrollY/max,0,1):0;      // 全局滚动进度 0→1
+    const hp=clamp(p/.55,0,1);                    // Hero 退场进度
+    hero.style.transform=`scale(${1+hp*2.6}) translateY(${-hp*40}px)`;
+    hero.style.opacity=1-hp;
+    hero.style.filter=`blur(${hp*10}px)`;
+    glow.style.transform=`scale(${1+p*1.8})`;
+    glow.style.opacity=1-p*.55;
+    const np=clamp((p-.45)/.45,0,1);              // 下一段入场进度
+    next.style.opacity=np;
+    next.style.transform=`translateY(${(1-np)*90}px) scale(${.92+.08*np})`;
+    next.style.pointerEvents=np>.6?'auto':'none';
+    bar.style.width=(p*100)+'%';
+    hint.style.opacity=p>.05?0:1;}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    addEventListener('scroll',()=>{               // rAF 节流:一帧最多算一次
+      if(!ticking){ticking=true;requestAnimationFrame(render);}},{passive:true});
+    addEventListener('resize',render);
+    render();}
+  else{next.style.opacity=1;}
+</script>
+</body></html>

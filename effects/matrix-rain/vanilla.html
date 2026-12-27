@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码雨 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#05080a;color:#d8ffe2;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0}
+  main{min-height:100vh;display:grid;place-items:center;text-align:center;
+       position:relative;pointer-events:none;padding:24px}
+  h1{font-size:clamp(38px,8vw,72px);margin:0;letter-spacing:.18em;color:#eaffef;
+     text-shadow:0 0 18px rgba(46,230,120,.9),0 0 60px rgba(46,230,120,.5)}
+  p{color:#8fe6ae;margin:14px 0 0;text-shadow:0 0 12px rgba(46,230,120,.7)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-mr" aria-hidden="true"></canvas>
+  <main><div><h1>代码雨</h1><p>移动鼠标划过雨幕，字符会被点亮并加速坠落</p></div></main>
+<script>
+  const GLYPHS='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾇﾍﾔﾖﾙﾚﾛﾝ';
+  const cv=document.getElementById('fx-mr'),ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cols=[],raf=0,visible=true,last=0,mx=-999,my=-999,cell=18;
+  const rnd=()=>GLYPHS[Math.random()*GLYPHS.length|0];
+  function make(x){return{x,y:Math.random()*-cv.height,sp:2.2+Math.random()*4.6,
+    len:(innerWidth<640?9:13)+Math.random()*14|0,
+    ch:Array.from({length:30},rnd)};}
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;
+    cell=innerWidth<640?22:18;
+    cols=Array.from({length:Math.ceil(cv.width/cell)},(_,i)=>make(i*cell));}
+  function frame(t){raf=0;if(t-last<33){if(visible)raf=requestAnimationFrame(frame);return;}
+    last=t;ctx.fillStyle='#05080a';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.font=cell+'px ui-monospace,Menlo,Consolas,monospace';ctx.textBaseline='top';
+    for(const c of cols){
+      const near=Math.abs(c.x+cell/2-mx)<150;               // 鼠标列加速
+      c.y+=c.sp*(near?2.1:1);
+      if(c.y-c.len*cell>cv.height)Object.assign(c,make(c.x),{y:-cell});
+      if(Math.random()<.5)c.ch[Math.random()*c.ch.length|0]=rnd(); // 字符闪烁变幻
+      for(let i=0;i<c.len;i++){const y=c.y-i*cell;if(y<-cell||y>cv.height)continue;
+        const hot=near&&Math.abs(y-my)<170;                 // 鼠标附近点亮
+        if(i===0){ctx.fillStyle='#f2fff5';ctx.shadowColor='#2ee678';ctx.shadowBlur=14;}
+        else{const a=1-i/c.len;ctx.shadowBlur=hot?12:0;ctx.shadowColor='#2ee678';
+          ctx.fillStyle=hot?`rgba(190,255,215,${.35+a*.65})`
+                           :`rgba(46,${170+a*60|0},110,${a*.9})`;}
+        ctx.fillText(c.ch[i%c.ch.length],c.x,y);}
+      ctx.shadowBlur=0;}
+    if(visible)raf=requestAnimationFrame(frame);}
+  resize();
+  if(reduced){for(const c of cols)c.y=Math.random()*cv.height;frame(performance.now()+40);}
+  else{raf=requestAnimationFrame(frame);addEventListener('resize',resize);
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
+    addEventListener('pointerleave',()=>{mx=my=-999;});
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);raf=0;
+      if(visible)raf=requestAnimationFrame(frame);}).observe(cv);}
+</script>
+</body></html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命令面板 · fxbits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       display:grid;place-items:center;padding:24px 16px;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(50% 40% at 50% 30%,rgba(56,140,255,.22),transparent),
+               radial-gradient(40% 35% at 80% 85%,rgba(167,139,250,.16),transparent)}
+  .wrap{text-align:center;position:relative}
+  h1{font-size:clamp(28px,5vw,46px);margin:0;text-shadow:0 0 30px rgba(80,180,255,.6)}
+  p{color:#9db4d8;margin:10px 0 26px}
+  kbd{background:#1b2438;border:1px solid #33415e;border-bottom-width:3px;
+      border-radius:7px;padding:2px 9px;font-family:inherit}
+  .trigger{display:flex;align-items:center;gap:12px;width:min(440px,88vw);
+    margin:0 auto;padding:14px 18px;border-radius:14px;cursor:pointer;
+    background:rgba(20,28,46,.75);color:#8fa5c8;font-size:15px;text-align:left;
+    border:1px solid rgba(125,170,255,.35);
+    box-shadow:0 16px 44px rgba(0,0,0,.45)}
+  .trigger:hover{border-color:rgba(125,211,252,.8);color:#cfe2ff}
+  .trigger kbd{margin-left:auto}
+  .overlay{position:fixed;inset:0;z-index:10;display:none;place-items:start center;
+    padding:12vh 16px 16px;background:rgba(4,7,14,.55);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .overlay.open{display:grid}
+  .panel{width:min(560px,100%);border-radius:18px;overflow:hidden;
+    background:rgba(18,25,42,.82);border:1px solid rgba(140,190,255,.4);
+    box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset;
+    backdrop-filter:blur(22px) saturate(1.5);
+    -webkit-backdrop-filter:blur(22px) saturate(1.5);
+    animation:pop .22s cubic-bezier(.2,1.4,.36,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+  .search{display:flex;align-items:center;gap:12px;padding:16px 18px;
+    border-bottom:1px solid rgba(140,190,255,.18)}
+  .search span{color:#7dd3fc;font-size:19px}
+  input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:17px;
+        font-family:inherit}
+  input::placeholder{color:#7186a8}
+  ul{list-style:none;margin:0;padding:8px;max-height:46vh;overflow:auto}
+  li{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:12px;
+     cursor:pointer;color:#c9d8f2}
+  li .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;
+    border-radius:10px;font-size:17px;color:#bfe6ff;
+    background:linear-gradient(145deg,rgba(56,189,248,.3),rgba(167,139,250,.3));
+    border:1px solid rgba(140,190,255,.35)}
+  li small{margin-left:auto;color:#7186a8}
+  li.sel{background:linear-gradient(90deg,rgba(56,140,255,.34),rgba(167,139,250,.22));
+         color:#fff;box-shadow:inset 0 0 0 1px rgba(125,211,252,.45)}
+  .empty{padding:26px;text-align:center;color:#7186a8;cursor:default}
+  .foot{display:flex;gap:16px;padding:10px 16px;font-size:12.5px;color:#7186a8;
+    border-top:1px solid rgba(140,190,255,.18)}
+  .toast{position:fixed;left:50%;bottom:8vh;transform:translate(-50%,20px);
+    padding:13px 24px;border-radius:999px;opacity:0;pointer-events:none;z-index:20;
+    background:rgba(18,32,54,.92);border:1px solid rgba(74,222,128,.6);
+    color:#bbf7d0;box-shadow:0 18px 50px rgba(0,0,0,.55);
+    transition:opacity .3s,transform .3s cubic-bezier(.2,1.4,.36,1)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap"><h1>命令面板</h1>
+<p>按 <kbd>⌘K</kbd> 或 <kbd>Ctrl K</kbd> 唤起，模糊搜索、方向键选择、回车执行</p>
+<button class="trigger" id="fx-open" type="button">
+  <span>⌕</span>搜索命令、页面、操作…<kbd>⌘K</kbd></button></div>
+<div class="overlay" id="fx-overlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="search"><span>⌕</span>
+      <input id="fx-input" type="text" placeholder="输入关键词，如「新建」或 new"
+        autocomplete="off" aria-label="搜索命令"></div>
+    <ul id="fx-list" role="listbox"></ul>
+    <div class="foot"><span>↑↓ 选择</span><span>↵ 执行</span><span>Esc 关闭</span></div>
+  </div>
+</div>
+<div class="toast" id="fx-toast" role="status"></div>
+<script>
+  const cmds=[
+    ['＋','新建项目','new project','操作'],['⌂','回到首页','home','导航'],
+    ['⚙','打开设置','settings','导航'],['☾','切换深色模式','dark theme','外观'],
+    ['⇪','导出为图片','export image','操作'],['⧉','复制链接','copy link','操作'],
+    ['✎','重命名','rename','编辑'],['⌫','删除当前项','delete','编辑'],
+    ['♡','加入收藏','favorite star','操作'],['？','查看帮助','help','导航']];
+  const overlay=document.getElementById('fx-overlay'),
+        input=document.getElementById('fx-input'),
+        list=document.getElementById('fx-list'),
+        toast=document.getElementById('fx-toast');
+  let view=cmds,sel=0,timer=0;
+  // 模糊匹配：查询字符按序出现在目标中，连贯命中加分
+  function score(q,s){let i=0,sc=0,run=0;
+    for(const ch of s){if(ch===q[i]){run++;sc+=2+run;i++;
+      if(i===q.length)return sc;}else run=0;}
+    return -1;}
+  function filter(){const q=input.value.trim().toLowerCase();
+    view=!q?cmds:cmds.map(c=>[Math.max(
+      score(q,c[1].toLowerCase()),score(q,c[2])),c])
+      .filter(([s])=>s>=0).sort((a,b)=>b[0]-a[0]).map(([,c])=>c);
+    sel=0;render();}
+  function render(){list.innerHTML=view.length?'':'<li class="empty">没有匹配的命令</li>';
+    view.forEach((c,i)=>{const li=document.createElement('li');
+      li.className=i===sel?'sel':'';li.setAttribute('role','option');
+      li.innerHTML=`<span class="ic">${c[0]}</span>${c[1]}<small>${c[3]}</small>`;
+      li.addEventListener('pointerenter',()=>{sel=i;render();});
+      li.addEventListener('click',()=>run(c));
+      list.append(li);});
+    const cur=list.children[sel];
+    if(cur)cur.scrollIntoView({block:'nearest'});}
+  function open(){overlay.classList.add('open');input.value='';filter();
+    setTimeout(()=>input.focus(),30);}
+  function close(){overlay.classList.remove('open');}
+  function run(c){close();toast.textContent=`✓ 已执行「${c[1]}」`;
+    toast.classList.add('show');clearTimeout(timer);
+    timer=setTimeout(()=>toast.classList.remove('show'),2200);}
+  document.getElementById('fx-open').addEventListener('click',open);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  input.addEventListener('input',filter);
+  addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault();overlay.classList.contains('open')?close():open();return;}
+    if(!overlay.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+      if(view.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+view.length)%view.length;
+        render();}}
+    else if(e.key==='Enter'&&view[sel])run(view[sel]);});
+</script>
+</body></html>

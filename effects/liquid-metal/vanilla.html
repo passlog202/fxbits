@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>液态金属 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#eef1f6;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+  main{min-height:100vh;display:grid;place-items:center;text-align:center;pointer-events:none}
+  h1{font-size:clamp(34px,7vw,64px);margin:0;letter-spacing:.14em;
+     text-shadow:0 2px 28px rgba(0,0,0,.75),0 0 40px rgba(190,205,230,.35)}
+  p{color:#c3cad8;margin:.7em 0 0;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-metal" aria-hidden="true"></canvas>
+  <main><div><h1>液态金属</h1><p>移动鼠标，搅动铬色流光</p></div></main>
+<script>
+  const cv=document.getElementById('fx-metal'),gl=cv.getContext('webgl');
+  const FS=`precision highp float;uniform vec2 r,m;uniform float t;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.07+9.2;a*=.5;}return v;}
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
+    vec2 mp=(m-.5)*vec2(r.x/r.y,1.);
+    float md=length(uv-mp);
+    vec2 p=uv*1.7;
+    vec2 warp=vec2(fbm(p+t*.06),fbm(p+5.2-t*.05));
+    p+=(warp-.5)*1.9+(uv-mp)*.55*exp(-md*2.6)*sin(md*14.-t*2.6);
+    float v=fbm(p*1.35+warp*1.4);
+    float shade=.5+.5*sin(v*12.56-t*.35);
+    vec3 col=mix(vec3(.035,.045,.065),vec3(.42,.47,.55),smoothstep(.08,.62,shade));
+    col=mix(col,vec3(.93,.96,1.),pow(smoothstep(.62,1.,shade),2.2));
+    float line=1.-smoothstep(0.,.055,abs(fract(v*7.+warp.x*.6)-.5));
+    col+=vec3(.75,.83,.95)*line*.5;
+    col+=vec3(.25,.4,.75)*pow(1.-shade,3.)*.35;
+    col+=vec3(.55,.3,.5)*pow(shade,5.)*.22;
+    col+=vec3(.9,.95,1.)*exp(-md*3.2)*.20;
+    col*=1.-.30*dot(uv,uv);
+    gl_FragColor=vec4(col,1.);}`;
+  let raf=0,visible=true,mx=.5,my=.5,tx=.5,ty=.5,loc={};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);
+    gl.compileShader(s);return s;}
+  function init(){if(!gl)return false;
+    const pr=gl.createProgram();
+    gl.attachShader(pr,shader(gl.VERTEX_SHADER,
+      'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    for(const k of['r','m','t'])loc[k]=gl.getUniformLocation(pr,k);
+    return true;}
+  function resize(){const dpr=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);
+    cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+    gl.viewport(0,0,cv.width,cv.height);
+    if(reduced)frame(0);}
+  function frame(now){mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+    gl.uniform2f(loc.r,cv.width,cv.height);
+    gl.uniform2f(loc.m,mx,my);
+    gl.uniform1f(loc.t,reduced?6:now*.001);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(visible&&!reduced)raf=requestAnimationFrame(frame);}
+  if(init()){resize();addEventListener('resize',resize);
+    addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;
+      ty=1-e.clientY/innerHeight;});
+    if(reduced)frame(0);
+    else{raf=requestAnimationFrame(frame);
+      new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+        cancelAnimationFrame(raf);
+        if(visible)raf=requestAnimationFrame(frame);}).observe(cv);}}
+</script>
+</body></html>

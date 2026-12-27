@@ -1,0 +1,19 @@
+{
+  "category": "card",
+  "deps": [],
+  "descriptionEn": "Collectible-style holo card with smoothed 3D tilt, conic rainbow foil, glitter parallax and pointer glare.",
+  "descriptionZh": "稀有卡式全息卡：3D 倾斜平滑跟随，conic 彩虹膜、闪粉噪点与眩光随角度流动。",
+  "difficulty": 3,
+  "mobile": "触摸滑动倾斜",
+  "nameEn": "Hologram Tilt Pro",
+  "nameZh": "全息倾斜卡 Pro",
+  "reducedMotion": true,
+  "slug": "hologram-tilt-pro",
+  "tags": [
+    "Pro",
+    "3D",
+    "全息",
+    "卡片",
+    "鼠标交互"
+  ]
+}

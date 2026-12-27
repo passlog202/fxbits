@@ -1,0 +1,19 @@
+{
+  "category": "background",
+  "deps": [],
+  "descriptionEn": "Falling katakana and digit columns with glowing heads; the cursor brightens and speeds up nearby rain.",
+  "descriptionZh": "假名与数字字符列下落的代码雨，亮白头部渐隐绿尾，鼠标划过点亮加速。",
+  "difficulty": 2,
+  "mobile": "流畅（列数降级）",
+  "nameEn": "Matrix Rain",
+  "nameZh": "代码雨",
+  "reducedMotion": true,
+  "slug": "matrix-rain",
+  "tags": [
+    "Pro",
+    "Canvas",
+    "背景",
+    "字符",
+    "鼠标交互"
+  ]
+}
