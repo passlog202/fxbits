@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "文字从模糊中浮现清晰，AI 产品官网最爱的入场方式。",
-  "descriptionEn": "Text emerges from blur into focus, the AI-site entrance."
+  "descriptionEn": "Text emerges from blur into focus, the AI-site entrance.",
+  "style": "minimal"
 }

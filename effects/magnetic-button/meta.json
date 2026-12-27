@@ -12,5 +12,6 @@
   "mobile": "触屏关闭",
   "reducedMotion": true,
   "descriptionZh": "按钮被鼠标轻轻吸过去，离开弹回。高级感拉满的微交互。",
-  "descriptionEn": "The button is gently pulled toward your cursor and springs back."
+  "descriptionEn": "The button is gently pulled toward your cursor and springs back.",
+  "style": "button-fx"
 }

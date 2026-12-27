@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "三个圆点依次弹跳，落地带小阴影。聊天打字与加载等待的经典款。",
-  "descriptionEn": "Three dots bounce in sequence with soft landing shadows."
+  "descriptionEn": "Three dots bounce in sequence with soft landing shadows.",
+  "style": "loader"
 }

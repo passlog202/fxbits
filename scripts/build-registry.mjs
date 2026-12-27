@@ -11,6 +11,7 @@ const items = readdirSync(effectsDir).sort().map((slug) => {
     type: 'registry:component',
     title: `${m.nameZh} ${m.nameEn}`,
     description: `${m.descriptionEn} ${m.descriptionZh}`,
+    categories: [m.category, m.style],
     files: [{ path: `effects/${slug}/react.tsx`, type: 'registry:component' }],
   };
 });

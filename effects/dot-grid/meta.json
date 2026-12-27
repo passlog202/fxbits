@@ -13,5 +13,6 @@
   "mobile": "流畅（点数自适应）",
   "reducedMotion": true,
   "descriptionZh": "鼠标经过时点阵像水波一样起伏。Canvas 绘制，离屏自动暂停。",
-  "descriptionEn": "A dot grid that ripples around your cursor. Canvas, pauses off-screen."
+  "descriptionEn": "A dot grid that ripples around your cursor. Canvas, pauses off-screen.",
+  "style": "geometry"
 }

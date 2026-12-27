@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "荧光笔在重点词上刷过去，刷痕带手绘感斜边。",
-  "descriptionEn": "A marker stroke sweeps behind the key word."
+  "descriptionEn": "A marker stroke sweeps behind the key word.",
+  "style": "kinetic-type"
 }

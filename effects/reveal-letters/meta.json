@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "标题一个字一个字浮现上移，入场仪式感拉满，纯 CSS 延迟阶梯。",
-  "descriptionEn": "Headline letters fade and rise one by one. Pure CSS staggered delays."
+  "descriptionEn": "Headline letters fade and rise one by one. Pure CSS staggered delays.",
+  "style": "kinetic-type"
 }

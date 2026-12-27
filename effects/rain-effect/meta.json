@@ -12,5 +12,6 @@
   "mobile": "流畅（雨量封顶）",
   "reducedMotion": true,
   "descriptionZh": "细雨斜落的氛围背景，雨丝带拖尾渐隐，数量封顶不卡。",
-  "descriptionEn": "Fine slanted rain with fading streaks, count capped."
+  "descriptionEn": "Fine slanted rain with fading streaks, count capped.",
+  "style": "particle"
 }

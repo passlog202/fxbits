@@ -14,5 +14,6 @@
   "mobile": "流畅（移动端藏一列）",
   "reducedMotion": true,
   "descriptionZh": "多列卡片墙整体透视倾斜，相邻列反向无缝滚动，悬停暂停，零外链图片。",
-  "descriptionEn": "Perspective-tilted card wall, alternating columns scroll seamlessly, hover pauses."
+  "descriptionEn": "Perspective-tilted card wall, alternating columns scroll seamlessly, hover pauses.",
+  "style": "kinetic-type"
 }

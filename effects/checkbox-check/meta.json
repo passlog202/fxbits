@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点选时对勾一笔描出来，方框同步填色，同意协议也要有仪式感。",
-  "descriptionEn": "The check draws itself stroke by stroke as the box fills."
+  "descriptionEn": "The check draws itself stroke by stroke as the box fills.",
+  "style": "minimal"
 }

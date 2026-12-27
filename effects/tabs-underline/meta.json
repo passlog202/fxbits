@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "下划线平滑滑到选中标签并自适应宽度。内容区同步切换淡入。",
-  "descriptionEn": "An underline slides and stretches to the active tab."
+  "descriptionEn": "An underline slides and stretches to the active tab.",
+  "style": "minimal"
 }

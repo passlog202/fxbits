@@ -13,5 +13,6 @@
   "mobile": "流畅，点击重播",
   "reducedMotion": true,
   "descriptionZh": "随机字符逐个锁定成真字，黑客终端式的解码入场，悬停重播。",
-  "descriptionEn": "Random glyphs lock into the real headline one by one, terminal-style."
+  "descriptionEn": "Random glyphs lock into the real headline one by one, terminal-style.",
+  "style": "terminal"
 }

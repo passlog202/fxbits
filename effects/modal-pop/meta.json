@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "遮罩淡入、卡片回弹放大，Esc 和点遮罩关闭，焦点自动进出。",
-  "descriptionEn": "Backdrop fades, card pops with a spring. Esc and click-out close."
+  "descriptionEn": "Backdrop fades, card pops with a spring. Esc and click-out close.",
+  "style": "glass"
 }

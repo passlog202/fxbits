@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "指标大数字+涨跌徽章+迷你折线，仪表盘的基本单元。",
-  "descriptionEn": "KPI card with delta badge and SVG sparkline."
+  "descriptionEn": "KPI card with delta badge and SVG sparkline.",
+  "style": "minimal"
 }

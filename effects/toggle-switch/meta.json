@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "滑块带回弹地滑过轨道，开启亮起渐变，设置页的质感担当。",
-  "descriptionEn": "A springy toggle switch driven by a checkbox. Pure CSS."
+  "descriptionEn": "A springy toggle switch driven by a checkbox. Pure CSS.",
+  "style": "minimal"
 }

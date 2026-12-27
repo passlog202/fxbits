@@ -13,5 +13,6 @@
   "mobile": "窄屏自动收起",
   "reducedMotion": true,
   "descriptionZh": "后台式侧边栏一键折叠成图标条，标签淡出，内容区平滑让位。",
-  "descriptionEn": "Admin sidebar collapses to an icon rail; labels fade, content reflows."
+  "descriptionEn": "Admin sidebar collapses to an icon rail; labels fade, content reflows.",
+  "style": "minimal"
 }

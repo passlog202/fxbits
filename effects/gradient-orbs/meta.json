@@ -12,5 +12,6 @@
   "mobile": "流畅（移动端降模糊）",
   "reducedMotion": true,
   "descriptionZh": "几颗彩色光球在深色背景里缓慢漂浮，柔光氛围天花板。",
-  "descriptionEn": "Colorful glowing orbs drift slowly over a dark backdrop."
+  "descriptionEn": "Colorful glowing orbs drift slowly over a dark backdrop.",
+  "style": "aurora"
 }

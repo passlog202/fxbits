@@ -12,5 +12,6 @@
   "mobile": "触摸可拖",
   "reducedMotion": true,
   "descriptionZh": "拖动分隔线对比处理前后，clip-path 裁剪上层。修图与设计对比神器。",
-  "descriptionEn": "Drag the divider to compare before and after via clip-path."
+  "descriptionEn": "Drag the divider to compare before and after via clip-path.",
+  "style": "minimal"
 }

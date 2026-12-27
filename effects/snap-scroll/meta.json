@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "整屏吸附滚动，每屏一个主题，滚一下稳稳停在一屏，纯 CSS。",
-  "descriptionEn": "Full-screen scroll snapping, one theme per screen. Pure CSS."
+  "descriptionEn": "Full-screen scroll snapping, one theme per screen. Pure CSS.",
+  "style": "minimal"
 }

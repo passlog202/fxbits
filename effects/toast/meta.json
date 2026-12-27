@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "右下角滑入通知，底部进度条倒计时，自动消失，可连发堆叠。",
-  "descriptionEn": "Stackable toasts slide in with a countdown bar and auto-dismiss."
+  "descriptionEn": "Stackable toasts slide in with a countdown bar and auto-dismiss.",
+  "style": "glass"
 }

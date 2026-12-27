@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "标题里的关键词上下轮换，落地页主标题的经典款，纯 CSS 阶梯动画。",
-  "descriptionEn": "Keywords rotate vertically inside the headline. Pure CSS."
+  "descriptionEn": "Keywords rotate vertically inside the headline. Pure CSS.",
+  "style": "kinetic-type"
 }

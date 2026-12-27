@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "展开收起丝滑过渡不用量高度，箭头旋转。FAQ 列表的标准件。",
-  "descriptionEn": "Smooth expand/collapse without measuring heights."
+  "descriptionEn": "Smooth expand/collapse without measuring heights.",
+  "style": "minimal"
 }

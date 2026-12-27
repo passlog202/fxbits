@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "套餐选择做成卡片，选中高亮描边加角标，单选也能很体面。",
-  "descriptionEn": "Plan choices as cards; the selected one glows with a corner badge."
+  "descriptionEn": "Plan choices as cards; the selected one glows with a corner badge.",
+  "style": "minimal"
 }

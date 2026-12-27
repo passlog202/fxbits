@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "标题文字带流动的渐变光泽，纯 CSS，改两个颜色就是你的品牌色。",
-  "descriptionEn": "Headline text with a flowing gradient sheen. Pure CSS, two colors to rebrand."
+  "descriptionEn": "Headline text with a flowing gradient sheen. Pure CSS, two colors to rebrand.",
+  "style": "aurora"
 }

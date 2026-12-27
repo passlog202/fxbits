@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "地图等高线式的同心波纹背景，缓慢呼吸扩散，高级克制。",
-  "descriptionEn": "Topographic contour rings breathing slowly. SVG."
+  "descriptionEn": "Topographic contour rings breathing slowly. SVG.",
+  "style": "geometry"
 }

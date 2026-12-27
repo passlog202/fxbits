@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点分享，一排渠道图标依次弹开，再点收起。",
-  "descriptionEn": "Tap share and channel icons spring out one by one."
+  "descriptionEn": "Tap share and channel icons spring out one by one.",
+  "style": "minimal"
 }

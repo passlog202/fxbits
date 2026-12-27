@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点一下复制文本，按钮变勾显示已复制，1.6 秒后恢复。代码块标配。",
-  "descriptionEn": "Click to copy; the button flips to a check for 1.6 seconds."
+  "descriptionEn": "Click to copy; the button flips to a check for 1.6 seconds.",
+  "style": "minimal"
 }

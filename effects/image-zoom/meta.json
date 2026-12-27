@@ -13,5 +13,6 @@
   "mobile": "触屏静态",
   "reducedMotion": true,
   "descriptionZh": "悬停时图片缓缓放大，标题上浮、遮罩渐显。作品集卡片经典款。",
-  "descriptionEn": "Image zooms slowly on hover while the caption rises."
+  "descriptionEn": "Image zooms slowly on hover while the caption rises.",
+  "style": "spatial-3d"
 }

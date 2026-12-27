@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "同心圆一圈圈扩散淡出，像雷达也像心跳，等待状态专用。",
-  "descriptionEn": "Concentric rings expand and fade like a radar pulse."
+  "descriptionEn": "Concentric rings expand and fade like a radar pulse.",
+  "style": "loader"
 }

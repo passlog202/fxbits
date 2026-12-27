@@ -1,1 +1,20 @@
-{"category":"background","deps":[],"descriptionEn":"WebGL fragment shader: fbm-warped aurora bands over a twinkling starfield, steered by the mouse.","descriptionZh":"WebGL 片元着色器用 fbm 噪声扭曲三条极光带，叠加闪烁星空，鼠标牵引光带升降。","difficulty":3,"mobile":"流畅（降分辨率）","nameEn":"Shader Aurora Pro","nameZh":"Shader 极光 Pro","reducedMotion":true,"slug":"shader-aurora-pro","tags":["背景","Pro","WebGL","Shader","极光"]}
+{
+  "category": "background",
+  "deps": [],
+  "descriptionEn": "WebGL fragment shader: fbm-warped aurora bands over a twinkling starfield, steered by the mouse.",
+  "descriptionZh": "WebGL 片元着色器用 fbm 噪声扭曲三条极光带，叠加闪烁星空，鼠标牵引光带升降。",
+  "difficulty": 3,
+  "mobile": "流畅（降分辨率）",
+  "nameEn": "Shader Aurora Pro",
+  "nameZh": "Shader 极光 Pro",
+  "reducedMotion": true,
+  "slug": "shader-aurora-pro",
+  "tags": [
+    "背景",
+    "Pro",
+    "WebGL",
+    "Shader",
+    "极光"
+  ],
+  "style": "aurora"
+}

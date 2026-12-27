@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "页面顶部细线随阅读推进，长文博客标配，三行核心代码。",
-  "descriptionEn": "A thin bar at the top tracks reading progress."
+  "descriptionEn": "A thin bar at the top tracks reading progress.",
+  "style": "minimal"
 }

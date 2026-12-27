@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "几团彩色光晕缓慢漂移的极光背景，纯 CSS 模糊+动画，零 JS。",
-  "descriptionEn": "Slow-drifting aurora glow background. Pure CSS blur and keyframes, zero JS."
+  "descriptionEn": "Slow-drifting aurora glow background. Pure CSS blur and keyframes, zero JS.",
+  "style": "aurora"
 }

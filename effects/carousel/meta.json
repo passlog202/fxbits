@@ -13,5 +13,6 @@
   "mobile": "触摸滑动",
   "reducedMotion": true,
   "descriptionZh": "自动轮播：轨道平移、圆点指示、左右箭头，悬停暂停，键盘可控。",
-  "descriptionEn": "Auto-playing carousel: sliding track, dots, arrows, pause on hover."
+  "descriptionEn": "Auto-playing carousel: sliding track, dots, arrows, pause on hover.",
+  "style": "minimal"
 }

@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "几句话轮流打出来又删掉，适合首页主标语。十几行 JS，无依赖。",
-  "descriptionEn": "Rotating phrases typed and deleted in a loop. A dozen lines of JS, no deps."
+  "descriptionEn": "Rotating phrases typed and deleted in a loop. A dozen lines of JS, no deps.",
+  "style": "terminal"
 }

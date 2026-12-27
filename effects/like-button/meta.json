@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点一下爱心弹跳变红、小粒子迸发，计数 +1，再点取消。",
-  "descriptionEn": "Tap the heart: it pops red with a particle burst and the count ticks up."
+  "descriptionEn": "Tap the heart: it pops red with a particle burst and the count ticks up.",
+  "style": "minimal"
 }

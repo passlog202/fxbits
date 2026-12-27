@@ -13,5 +13,6 @@
   "mobile": "触屏静态网格",
   "reducedMotion": true,
   "descriptionZh": "科技感网格背景，鼠标处亮起一圈聚光。CSS 画网格，JS 只传坐标。",
-  "descriptionEn": "Techy grid background with a spotlight following your cursor."
+  "descriptionEn": "Techy grid background with a spotlight following your cursor.",
+  "style": "cyberpunk"
 }

@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "多层半透明波浪横向漂移，底部像水面一样呼吸。",
-  "descriptionEn": "Layered translucent SVG waves drift sideways like water."
+  "descriptionEn": "Layered translucent SVG waves drift sideways like water.",
+  "style": "geometry"
 }

@@ -12,5 +12,6 @@
   "mobile": "触屏关闭",
   "reducedMotion": true,
   "descriptionZh": "一团柔光跟随鼠标，整站氛围感。混合模式让光只提亮不遮字。",
-  "descriptionEn": "A soft glow follows the cursor across the page."
+  "descriptionEn": "A soft glow follows the cursor across the page.",
+  "style": "cyberpunk"
 }

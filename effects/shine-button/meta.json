@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "按钮表面一道斜光周期扫过，引导点击的主按钮专用。",
-  "descriptionEn": "A diagonal shine sweeps across the primary button. Pure CSS."
+  "descriptionEn": "A diagonal shine sweeps across the primary button. Pure CSS.",
+  "style": "button-fx"
 }

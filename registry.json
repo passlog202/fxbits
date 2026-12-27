@@ -8,6 +8,10 @@
       "type": "registry:component",
       "title": "手风琴 Accordion",
       "description": "Smooth expand/collapse without measuring heights. 展开收起丝滑过渡不用量高度，箭头旋转。FAQ 列表的标准件。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/accordion/react.tsx",
@@ -20,6 +24,10 @@
       "type": "registry:component",
       "title": "流光渐变背景 Animated Gradient",
       "description": "An oversized gradient slowly flows through hues. One CSS block. 大尺寸渐变缓慢流动变色，最省事的高级感背景，一段 CSS 搞定。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/animated-gradient/react.tsx",
@@ -32,6 +40,10 @@
       "type": "registry:component",
       "title": "箭头滑动按钮 Arrow Button",
       "description": "On hover an arrow slides in and the label makes room. Quietly designed. 悬停时箭头滑入、文字让位，克制又有设计感的链接按钮。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/arrow-button/react.tsx",
@@ -44,6 +56,10 @@
       "type": "registry:component",
       "title": "音频可视化 Audio Visualizer",
       "description": "Circular glowing spectrum bars driven by simulated data, or real WebAudio arpeggio analysis after a click. 环形发光频谱柱：默认模拟数据驱动，按钮开启 WebAudio 合成琶音的真实频谱。",
+      "categories": [
+        "feedback",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/audio-visualizer/react.tsx",
@@ -56,6 +72,10 @@
       "type": "registry:component",
       "title": "极光背景 Aurora Background",
       "description": "Slow-drifting aurora glow background. Pure CSS blur and keyframes, zero JS. 几团彩色光晕缓慢漂移的极光背景，纯 CSS 模糊+动画，零 JS。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/aurora-background/react.tsx",
@@ -68,6 +88,10 @@
       "type": "registry:component",
       "title": "头像堆叠 Avatar Stack",
       "description": "Overlapping avatar stack that spreads on hover, with overflow count. 重叠的头像组，悬停时扇形展开，末尾溢出计数徽章。",
+      "categories": [
+        "image",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/avatar-stack/react.tsx",
@@ -80,6 +104,10 @@
       "type": "registry:component",
       "title": "回到顶部 Back To Top",
       "description": "Appears after scrolling, ring shows progress, tap to glide back up. 滚过一屏右下角浮现，圆环显示阅读进度，点一下平滑回顶。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/back-to-top/react.tsx",
@@ -92,6 +120,10 @@
       "type": "registry:component",
       "title": "条形加载 Bar Loader",
       "description": "Five bars bounce like an equalizer while things load. 五根柱子像均衡器一样起伏，音乐和数据类产品的加载脸。",
+      "categories": [
+        "loading",
+        "loader"
+      ],
       "files": [
         {
           "path": "effects/bar-loader/react.tsx",
@@ -104,6 +136,10 @@
       "type": "registry:component",
       "title": "光束背景 Beam Background",
       "description": "Slanted light beams sweep slowly from the top, stage-light style. 几道斜光束从顶部缓慢扫过，像舞台追光洒进页面。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/beam-background/react.tsx",
@@ -116,6 +152,10 @@
       "type": "registry:component",
       "title": "光束网络 Beam Network",
       "description": "Hub-and-spoke bezier beam network with flowing dashes and travelling pulses. 中心枢纽连接八节点的贝塞尔光束网，虚线光流+光点沿路径流动，悬停点亮通路。",
+      "categories": [
+        "layout",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/beam-network/react.tsx",
@@ -128,6 +168,10 @@
       "type": "registry:component",
       "title": "前后对比滑杆 Before After Slider",
       "description": "Drag the divider to compare before and after via clip-path. 拖动分隔线对比处理前后，clip-path 裁剪上层。修图与设计对比神器。",
+      "categories": [
+        "image",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/before-after/react.tsx",
@@ -140,6 +184,10 @@
       "type": "registry:component",
       "title": "Bento网格 Bento Grid",
       "description": "Apple-style bento grid: mixed-size tiles, hover glow outline. 苹果式 Bento 便当格：大小格拼贴讲功能，hover 微光描边。",
+      "categories": [
+        "layout",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/bento-grid/react.tsx",
@@ -152,6 +200,10 @@
       "type": "registry:component",
       "title": "模糊浮现字 Blur Reveal",
       "description": "Text emerges from blur into focus, the AI-site entrance. 文字从模糊中浮现清晰，AI 产品官网最爱的入场方式。",
+      "categories": [
+        "text",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/blur-reveal/react.tsx",
@@ -164,6 +216,10 @@
       "type": "registry:component",
       "title": "边框流光卡 Border Beam Card",
       "description": "A beam of light travels around the card border. Pure CSS. 一道光沿卡片边框循环跑动，定价卡和推荐卡的点睛之笔。",
+      "categories": [
+        "card",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/border-beam/react.tsx",
@@ -176,6 +232,10 @@
       "type": "registry:component",
       "title": "底部导航 Bottom Nav",
       "description": "Mobile bottom nav with a sliding pill indicator behind the active tab. 移动端底部导航，选中胶囊指示器滑动跟随，图标轻微弹跳。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/bottom-nav/react.tsx",
@@ -188,6 +248,10 @@
       "type": "registry:component",
       "title": "气泡上升 Bubbles",
       "description": "Bubbles wobble upward at varied rhythms. Pure CSS. 气泡摇摇晃晃升起，纯 CSS 多气泡不同节奏，水族感拉满。",
+      "categories": [
+        "background",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/bubbles/react.tsx",
@@ -200,6 +264,10 @@
       "type": "registry:component",
       "title": "拖拽卡片堆 Card Stack Fan",
       "description": "Fanned card stack: drag and fling the top card, it cycles to the back. 扇形卡片堆，顶卡可拖拽甩出循环，轻拖松手弹性回位。",
+      "categories": [
+        "card",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/card-stack-fan/react.tsx",
@@ -212,6 +280,10 @@
       "type": "registry:component",
       "title": "轮播图 Carousel",
       "description": "Auto-playing carousel: sliding track, dots, arrows, pause on hover. 自动轮播：轨道平移、圆点指示、左右箭头，悬停暂停，键盘可控。",
+      "categories": [
+        "image",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/carousel/react.tsx",
@@ -224,6 +296,10 @@
       "type": "registry:component",
       "title": "勾选动画 Checkbox Check",
       "description": "The check draws itself stroke by stroke as the box fills. 点选时对勾一笔描出来，方框同步填色，同意协议也要有仪式感。",
+      "categories": [
+        "form",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/checkbox-check/react.tsx",
@@ -236,6 +312,10 @@
       "type": "registry:component",
       "title": "点击粒子迸发 Click Burst",
       "description": "Particles burst from every click. Celebration feedback. 点击处迸发一圈小粒子，点赞/完成/庆祝时刻的反馈。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/click-burst/react.tsx",
@@ -248,6 +328,10 @@
       "type": "registry:component",
       "title": "命令面板 Command Palette",
       "description": "Cmd+K glass command palette with fuzzy search and keyboard navigation. ⌘K 唤起毛玻璃命令面板，模糊搜索、方向键选择、回车执行有 toast 反馈。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/command-palette/react.tsx",
@@ -260,6 +344,10 @@
       "type": "registry:component",
       "title": "庆祝纸屑 Confetti",
       "description": "Colorful confetti bursts with spin and flutter on click. 点击任意处爆发彩色纸屑，带旋转翻面，庆祝时刻专用。",
+      "categories": [
+        "background",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/confetti/react.tsx",
@@ -272,6 +360,10 @@
       "type": "registry:component",
       "title": "五彩纸屑炮 Confetti Cannon",
       "description": "Twin confetti cannons with gravity, drag, flutter and flip physics on click. 点击双炮齐发五彩纸屑，重力+空气阻力+翻转飘摆的物理粒子庆祝效果。",
+      "categories": [
+        "feedback",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/confetti-cannon/react.tsx",
@@ -284,6 +376,10 @@
       "type": "registry:component",
       "title": "星座连线 Constellation",
       "description": "Drifting points connect when close. Pauses off-screen. 星点漂移、近点自动连线，科技感背景天花板，离屏暂停。",
+      "categories": [
+        "background",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/constellation/react.tsx",
@@ -296,6 +392,10 @@
       "type": "registry:component",
       "title": "复制反馈按钮 Copy Button",
       "description": "Click to copy; the button flips to a check for 1.6 seconds. 点一下复制文本，按钮变勾显示已复制，1.6 秒后恢复。代码块标配。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/copy-button/react.tsx",
@@ -308,6 +408,10 @@
       "type": "registry:component",
       "title": "数字滚动 Count Up",
       "description": "Numbers count up to their target with an ease-out finish. 数字从 0 滚动到目标值，数据展示页的经典款，缓动收尾不生硬。",
+      "categories": [
+        "text",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/count-up/react.tsx",
@@ -320,6 +424,10 @@
       "type": "registry:component",
       "title": "光标光晕 Cursor Glow",
       "description": "A soft glow follows the cursor across the page. 一团柔光跟随鼠标，整站氛围感。混合模式让光只提亮不遮字。",
+      "categories": [
+        "cursor",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/cursor-glow/react.tsx",
@@ -332,6 +440,10 @@
       "type": "registry:component",
       "title": "自定义光标 Custom Cursor",
       "description": "Dot-and-ring custom cursor with inertial ring that grows over links. 圆点+圆环双层光标，圆环惯性跟随，悬停可点元素时放大。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/custom-cursor/react.tsx",
@@ -344,6 +456,10 @@
       "type": "registry:component",
       "title": "程序坞 Dock",
       "description": "macOS-style dock: icons magnify by cursor distance, neighbors swell along. macOS 式程序坞：鼠标靠近的图标放大，邻居按距离联动隆起。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/dock/react.tsx",
@@ -356,6 +472,10 @@
       "type": "registry:component",
       "title": "点阵地球 Dot Globe",
       "description": "Lat/long dot sphere with 3D projection, back-face fade and drag inertia. 经纬点阵球面 3D 投影旋转，背面点淡出，可拖拽带惯性，离屏暂停。",
+      "categories": [
+        "background",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/dot-globe/react.tsx",
@@ -368,6 +488,10 @@
       "type": "registry:component",
       "title": "点阵波纹 Dot Grid Wave",
       "description": "A dot grid that ripples around your cursor. Canvas, pauses off-screen. 鼠标经过时点阵像水波一样起伏。Canvas 绘制，离屏自动暂停。",
+      "categories": [
+        "background",
+        "geometry"
+      ],
       "files": [
         {
           "path": "effects/dot-grid/react.tsx",
@@ -380,6 +504,10 @@
       "type": "registry:component",
       "title": "三点跳动加载 Dots Loader",
       "description": "Three dots bounce in sequence with soft landing shadows. 三个圆点依次弹跳，落地带小阴影。聊天打字与加载等待的经典款。",
+      "categories": [
+        "loading",
+        "loader"
+      ],
       "files": [
         {
           "path": "effects/dots-loader/react.tsx",
@@ -392,6 +520,10 @@
       "type": "registry:component",
       "title": "下载进度按钮 Download Button",
       "description": "Click and the button fills with progress, ending in a check mark. 点下变进度条填充，百分比走完变对勾，下载状态一目了然。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/download-button/react.tsx",
@@ -404,6 +536,10 @@
       "type": "registry:component",
       "title": "下拉菜单 Dropdown Menu",
       "description": "Click dropdown that fades and slides in; Esc and outside-click close it. 点击展开的下拉菜单，淡入下移入场，Esc 与点外部关闭，箭头旋转。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/dropdown-menu/react.tsx",
@@ -416,6 +552,10 @@
       "type": "registry:component",
       "title": "灵动岛 Dynamic Island",
       "description": "A black top pill that elastically morphs between music, incoming-call and timer states, on click or on a timer. 顶部黑色胶囊在音乐播放、来电、计时三种状态间弹性展开收起变形，点击或定时自动切换。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/dynamic-island/react.tsx",
@@ -428,6 +568,10 @@
       "type": "registry:component",
       "title": "错误抖动 Error Shake",
       "description": "Wrong input shakes the field red with a synced error message. 填错提交时输入框左右抖、边框变红，错误提示同步出现。",
+      "categories": [
+        "feedback",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/error-shake/react.tsx",
@@ -440,6 +584,10 @@
       "type": "registry:component",
       "title": "3D翻转卡 Flip Card",
       "description": "A 3D card that flips between front pitch and back details. 卡片 3D 翻面，正面看卖点、背面看细节，悬停或点击翻转。",
+      "categories": [
+        "card",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/flip-card/react.tsx",
@@ -452,6 +600,10 @@
       "type": "registry:component",
       "title": "浮动标签输入框 Floating Label Input",
       "description": "Label rests inside, then floats up small when focused or filled. 标签平时在框里当占位，聚焦或有内容时缩小浮到边框上。",
+      "categories": [
+        "form",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/floating-label/react.tsx",
@@ -464,6 +616,10 @@
       "type": "registry:component",
       "title": "流体拖尾 Fluid Cursor",
       "description": "Cursor injects colored ink particles with swirl and fading additive trails; click bursts, idle auto-demo. 鼠标移动注入彩色墨迹粒子，旋涡扰动加衰减拖尾模拟流体，点击爆发一圈墨花，静止时自动演示。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/fluid-cursor/react.tsx",
@@ -476,6 +632,10 @@
       "type": "registry:component",
       "title": "玻璃拟态卡 Glass Card",
       "description": "Frosted-glass card over a gradient. Pure CSS, great for profile and login cards. 半透明毛玻璃卡片，透出背景渐变。纯 CSS，适合资料卡和登录框。",
+      "categories": [
+        "card",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/glass-card/react.tsx",
@@ -488,6 +648,10 @@
       "type": "registry:component",
       "title": "毛玻璃导航 Glass Nav",
       "description": "Frosted glass navbar that deepens on scroll. 导航栏半透明毛玻璃，滚动后自动加深加阴影。现代站点标配。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/glass-nav/react.tsx",
@@ -500,6 +664,10 @@
       "type": "registry:component",
       "title": "故障字 Glitch Text",
       "description": "RGB-split glitch headline that twitches occasionally. RGB 色彩分离的故障错位字，偶尔抽一下，克制才高级。",
+      "categories": [
+        "text",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/glitch-text/react.tsx",
@@ -512,6 +680,10 @@
       "type": "registry:component",
       "title": "发光按钮 Glow Button",
       "description": "Gradient button with a breathing outer glow that intensifies on hover. 渐变按钮带呼吸外发光，悬停光晕增强，主行动按钮的吸睛款。",
+      "categories": [
+        "button",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/glow-button/react.tsx",
@@ -524,6 +696,10 @@
       "type": "registry:component",
       "title": "渐变边框按钮 Gradient Border Button",
       "description": "A rotating conic gradient border around a calm dark core. 彩虹渐变在边框里缓缓旋转，内部深色沉稳。高级感次级按钮。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
       "files": [
         {
           "path": "effects/gradient-border-button/react.tsx",
@@ -536,6 +712,10 @@
       "type": "registry:component",
       "title": "光球漂浮 Gradient Orbs",
       "description": "Colorful glowing orbs drift slowly over a dark backdrop. 几颗彩色光球在深色背景里缓慢漂浮，柔光氛围天花板。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/gradient-orbs/react.tsx",
@@ -548,6 +728,10 @@
       "type": "registry:component",
       "title": "渐变流光字 Gradient Flow Text",
       "description": "Headline text with a flowing gradient sheen. Pure CSS, two colors to rebrand. 标题文字带流动的渐变光泽，纯 CSS，改两个颜色就是你的品牌色。",
+      "categories": [
+        "text",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/gradient-text/react.tsx",
@@ -560,6 +744,10 @@
       "type": "registry:component",
       "title": "噪点渐变背景 Grain Gradient",
       "description": "Fine film grain over a gradient kills the plastic digital look. 渐变上覆一层细腻噪点，胶片质感，治好数码渐变的塑料感。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/grain-gradient/react.tsx",
@@ -572,6 +760,10 @@
       "type": "registry:component",
       "title": "重力小球 Gravity Balls",
       "description": "Glowing physics balls with gravity, wall bounces and elastic collisions; stir with the cursor, click to blast. 彩色发光小球的重力物理场：墙壁反弹、球间弹性碰撞，鼠标拨动、点击爆炸。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/gravity-balls/react.tsx",
@@ -584,6 +776,10 @@
       "type": "registry:component",
       "title": "荧光笔划线 Highlighter",
       "description": "A marker stroke sweeps behind the key word. 荧光笔在重点词上刷过去，刷痕带手绘感斜边。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/highlighter/react.tsx",
@@ -596,6 +792,10 @@
       "type": "registry:component",
       "title": "全息卡 Hologram Card",
       "description": "Rainbow holographic foil shifts with cursor angle, like a rare trading card. 彩虹全息膜随鼠标角度流动，像稀有卡牌在光下转动。",
+      "categories": [
+        "card",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/hologram-card/react.tsx",
@@ -608,6 +808,10 @@
       "type": "registry:component",
       "title": "全息倾斜卡 Pro Hologram Tilt Pro",
       "description": "Collectible-style holo card with smoothed 3D tilt, conic rainbow foil, glitter parallax and pointer glare. 稀有卡式全息卡：3D 倾斜平滑跟随，conic 彩虹膜、闪粉噪点与眩光随角度流动。",
+      "categories": [
+        "card",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/hologram-tilt-pro/react.tsx",
@@ -620,6 +824,10 @@
       "type": "registry:component",
       "title": "横向滚动 Horizontal Scroll",
       "description": "Horizontal card rail: wheel converts to sideways, drag to scroll, faded edges. 卡片墙横向滚动：滚轮转横移、鼠标可拖拽，两端渐隐提示还有内容。",
+      "categories": [
+        "scroll",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/horizontal-scroll/react.tsx",
@@ -632,6 +840,10 @@
       "type": "registry:component",
       "title": "图片拖尾 Image Trail",
       "description": "Gradient cards pop along the cursor path, rotate, scale and float away; distance-throttled spawning, zero external images. 鼠标移动沿途弹出渐变卡片（CSS 渐变加 emoji 代替图片、零外链），旋转缩放后上飘淡出，距离节流生成。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/image-trail/react.tsx",
@@ -644,6 +856,10 @@
       "type": "registry:component",
       "title": "图片悬停放大 Image Zoom",
       "description": "Image zooms slowly on hover while the caption rises. 悬停时图片缓缓放大，标题上浮、遮罩渐显。作品集卡片经典款。",
+      "categories": [
+        "image",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/image-zoom/react.tsx",
@@ -656,6 +872,10 @@
       "type": "registry:component",
       "title": "图片灯箱 Lightbox",
       "description": "Click a thumbnail to open a full-screen lightbox; Esc closes. 点击缩略图放大到全屏灯箱，遮罩淡入、图片回弹，Esc 关闭。",
+      "categories": [
+        "image",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/lightbox/react.tsx",
@@ -668,6 +888,10 @@
       "type": "registry:component",
       "title": "点赞爱心 Like Button",
       "description": "Tap the heart: it pops red with a particle burst and the count ticks up. 点一下爱心弹跳变红、小粒子迸发，计数 +1，再点取消。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/like-button/react.tsx",
@@ -680,6 +904,10 @@
       "type": "registry:component",
       "title": "液态金属 Liquid Metal",
       "description": "WebGL shader: domain-warped fbm contours with chrome shading; the mouse stirs ripples through the metal. WebGL shader 以 fbm 域扭曲生成噪声等高线，银铬色阶与高光线模拟液态金属，鼠标激起涟漪扰动。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/liquid-metal/react.tsx",
@@ -692,6 +920,10 @@
       "type": "registry:component",
       "title": "磁吸按钮 Magnetic Button",
       "description": "The button is gently pulled toward your cursor and springs back. 按钮被鼠标轻轻吸过去，离开弹回。高级感拉满的微交互。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
       "files": [
         {
           "path": "effects/magnetic-button/react.tsx",
@@ -704,6 +936,10 @@
       "type": "registry:component",
       "title": "无缝跑马灯 Marquee",
       "description": "Seamless infinite marquee, pauses on hover, edges fade out. 内容无缝循环横滚，悬停暂停，两侧边缘渐隐，品牌墙与公告条标配。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/marquee/react.tsx",
@@ -716,6 +952,10 @@
       "type": "registry:component",
       "title": "3D 滚动墙 3D Marquee Wall",
       "description": "Perspective-tilted card wall, alternating columns scroll seamlessly, hover pauses. 多列卡片墙整体透视倾斜，相邻列反向无缝滚动，悬停暂停，零外链图片。",
+      "categories": [
+        "layout",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/marquee-wall-3d/react.tsx",
@@ -728,6 +968,10 @@
       "type": "registry:component",
       "title": "瀑布流 Masonry",
       "description": "Pure CSS columns masonry with staggered gradient cards, zero JS. 纯 CSS columns 瀑布流，卡片高低错落，hover 轻抬，零 JS。",
+      "categories": [
+        "layout",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/masonry/react.tsx",
@@ -740,6 +984,10 @@
       "type": "registry:component",
       "title": "代码雨 Matrix Rain",
       "description": "Falling katakana and digit columns with glowing heads; the cursor brightens and speeds up nearby rain. 假名与数字字符列下落的代码雨，亮白头部渐隐绿尾，鼠标划过点亮加速。",
+      "categories": [
+        "background",
+        "terminal"
+      ],
       "files": [
         {
           "path": "effects/matrix-rain/react.tsx",
@@ -752,6 +1000,10 @@
       "type": "registry:component",
       "title": "网格渐变背景 Mesh Gradient",
       "description": "Colorful blurred blobs drift and blend, keynote-style backdrop. 多团彩色光晕模糊漂移融合，像高端发布会的主视觉背景。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/mesh-gradient/react.tsx",
@@ -764,6 +1016,10 @@
       "type": "registry:component",
       "title": "弹窗入场 Modal Pop",
       "description": "Backdrop fades, card pops with a spring. Esc and click-out close. 遮罩淡入、卡片回弹放大，Esc 和点遮罩关闭，焦点自动进出。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/modal-pop/react.tsx",
@@ -776,6 +1032,10 @@
       "type": "registry:component",
       "title": "音乐播放卡 Music Card",
       "description": "Spinning vinyl, dancing equalizer bars and progress. 黑胶唱片旋转、均衡器柱跳动、进度条推进的播放卡。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/music-card/react.tsx",
@@ -788,6 +1048,10 @@
       "type": "registry:component",
       "title": "霓虹灯字 Neon Text",
       "description": "Layered-glow neon sign text with a gentle breathing flicker. 多层光晕呼吸闪烁的霓虹招牌字，克制配色不刺眼。",
+      "categories": [
+        "text",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/neon-text/react.tsx",
@@ -800,6 +1064,10 @@
       "type": "registry:component",
       "title": "轨道加载 Orbit Loader",
       "description": "A glowing satellite orbits a pulsing core. Pure CSS. 小球绕中心公转拖出光晕，中心呼吸脉冲。科技感加载指示。",
+      "categories": [
+        "loading",
+        "loader"
+      ],
       "files": [
         {
           "path": "effects/orbit-loader/react.tsx",
@@ -812,6 +1080,10 @@
       "type": "registry:component",
       "title": "验证码输入框 OTP Input",
       "description": "Six boxes that auto-advance, backspace back, and split pasted codes. 六格验证码，自动跳格、退格回退、整段粘贴自动分发。",
+      "categories": [
+        "form",
+        "terminal"
+      ],
       "files": [
         {
           "path": "effects/otp-input/react.tsx",
@@ -824,6 +1096,10 @@
       "type": "registry:component",
       "title": "描边填充字 Outline Fill Text",
       "description": "Hollow outlined headline that floods with gradient on hover. 空心描边大字，悬停时渐变从左向右灌满，编辑设计感拉满。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/outline-text/react.tsx",
@@ -836,6 +1112,10 @@
       "type": "registry:component",
       "title": "分页器 Pagination",
       "description": "Smart pagination with ellipsis, gradient current page, disabled edges. 带省略号的智能分页器，当前页渐变高亮，上一页/下一页边界禁用。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/pagination/react.tsx",
@@ -848,6 +1128,10 @@
       "type": "registry:component",
       "title": "视差横幅 Parallax Banner",
       "description": "Background scrolls slower than foreground for instant depth. 背景比前景滚得慢，页面立刻有纵深。rAF 节流不卡滚动。",
+      "categories": [
+        "scroll",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/parallax-banner/react.tsx",
@@ -860,6 +1144,10 @@
       "type": "registry:component",
       "title": "粒子文字 Particle Text",
       "description": "Text sampled from an offscreen canvas into glowing particles that scatter from the cursor and spring back into glyphs. 离屏 canvas 采样文字像素生成发光粒子，弹簧回位、鼠标排斥散开，松开后重新聚合成字。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/particle-text/react.tsx",
@@ -872,6 +1160,10 @@
       "type": "registry:component",
       "title": "密码强度条 Password Strength",
       "description": "Live scoring as you type; four segments light up from weak to strong. 边打边评分，四段强度条逐段点亮变色，弱到强一目了然。",
+      "categories": [
+        "form",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/password-strength/react.tsx",
@@ -884,6 +1176,10 @@
       "type": "registry:component",
       "title": "等离子光球 Plasma Orb",
       "description": "Additive-blended plasma orb with churning core blobs, random arcs and orbiting particles that intensify near the cursor. Canvas 加色混合的发光等离子球：内部能量团翻涌、电弧随机窜出、粒子环绕，鼠标靠近时整体增强。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/plasma-orb/react.tsx",
@@ -896,6 +1192,10 @@
       "type": "registry:component",
       "title": "定价卡 Pricing Card",
       "description": "Pricing tiers with a highlighted plan and monthly/yearly toggle. 三档定价卡，推荐档突出放大，月付/年付一键切换价格。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/pricing-card/react.tsx",
@@ -908,6 +1208,10 @@
       "type": "registry:component",
       "title": "个人名片卡 Profile Card",
       "description": "Profile card with gradient banner, avatar and stats row. 渐变横幅+头像+数据行的个人名片，社交主页标配。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/profile-card/react.tsx",
@@ -920,6 +1224,10 @@
       "type": "registry:component",
       "title": "圆环进度 Progress Ring",
       "description": "An SVG ring draws itself while the percentage counts up. 圆环随百分比描边生长，中间数字同步滚动。上传与完成度展示。",
+      "categories": [
+        "loading",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/progress-ring/react.tsx",
@@ -932,6 +1240,10 @@
       "type": "registry:component",
       "title": "脉冲扩散 Pulse Loader",
       "description": "Concentric rings expand and fade like a radar pulse. 同心圆一圈圈扩散淡出，像雷达也像心跳，等待状态专用。",
+      "categories": [
+        "loading",
+        "loader"
+      ],
       "files": [
         {
           "path": "effects/pulse-loader/react.tsx",
@@ -944,6 +1256,10 @@
       "type": "registry:component",
       "title": "单选卡片 Radio Cards",
       "description": "Plan choices as cards; the selected one glows with a corner badge. 套餐选择做成卡片，选中高亮描边加角标，单选也能很体面。",
+      "categories": [
+        "form",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/radio-cards/react.tsx",
@@ -956,6 +1272,10 @@
       "type": "registry:component",
       "title": "雨幕 Rain Effect",
       "description": "Fine slanted rain with fading streaks, count capped. 细雨斜落的氛围背景，雨丝带拖尾渐隐，数量封顶不卡。",
+      "categories": [
+        "background",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/rain-effect/react.tsx",
@@ -968,6 +1288,10 @@
       "type": "registry:component",
       "title": "美化滑杆 Range Slider",
       "description": "Native range restyled: gradient fill and a value bubble that follows. 原生滑杆换皮：已选段渐变填充，拖动时数值气泡跟随。",
+      "categories": [
+        "form",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/range-slider/react.tsx",
@@ -980,6 +1304,10 @@
       "type": "registry:component",
       "title": "星级评分 Rating Stars",
       "description": "Hover previews the stars, click locks it in, arrows work too. 悬停预览几颗星亮几颗，点击锁定，键盘方向键也能评。",
+      "categories": [
+        "feedback",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/rating-stars/react.tsx",
@@ -992,6 +1320,10 @@
       "type": "registry:component",
       "title": "阅读进度条 Reading Progress",
       "description": "A thin bar at the top tracks reading progress. 页面顶部细线随阅读推进，长文博客标配，三行核心代码。",
+      "categories": [
+        "scroll",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/reading-progress/react.tsx",
@@ -1004,6 +1336,10 @@
       "type": "registry:component",
       "title": "逐字浮现 Reveal Letters",
       "description": "Headline letters fade and rise one by one. Pure CSS staggered delays. 标题一个字一个字浮现上移，入场仪式感拉满，纯 CSS 延迟阶梯。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/reveal-letters/react.tsx",
@@ -1016,6 +1352,10 @@
       "type": "registry:component",
       "title": "涟漪按钮 Ripple Button",
       "description": "A ripple spreads from the exact click point. Classic tap feedback. 点击处扩散一圈涟漪，Material 经典反馈，二十行搞定。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
       "files": [
         {
           "path": "effects/ripple-button/react.tsx",
@@ -1028,6 +1368,10 @@
       "type": "registry:component",
       "title": "波纹网格 Ripple Grid",
       "description": "Canvas dot grid where clicks send colored ripples lighting up dots along the wavefront, with a soft hover glow. Canvas 点阵网格，点击激起彩色波纹扩散点亮沿途的点，鼠标悬停也有微光跟随。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/ripple-grid/react.tsx",
@@ -1040,6 +1384,10 @@
       "type": "registry:component",
       "title": "轮换词 Rotating Words",
       "description": "Keywords rotate vertically inside the headline. Pure CSS. 标题里的关键词上下轮换，落地页主标题的经典款，纯 CSS 阶梯动画。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/rotating-words/react.tsx",
@@ -1052,6 +1400,10 @@
       "type": "registry:component",
       "title": "滚动渐入 Scroll Reveal",
       "description": "Sections fade and rise as they enter the viewport. 内容滚进视口时淡入上移，长页面的呼吸感来源。",
+      "categories": [
+        "scroll",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/scroll-reveal/react.tsx",
@@ -1064,6 +1416,10 @@
       "type": "registry:component",
       "title": "滚动缩放 Hero Scroll Zoom Hero",
       "description": "Sticky stage driven by scroll progress: the hero headline and glow zoom out and fade while the next section rises in. sticky 舞台加滚动进度计算，Hero 大字与光晕随滚动放大淡出，下一段卡片内容浮现接管。",
+      "categories": [
+        "scroll",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/scroll-zoom-hero/react.tsx",
@@ -1076,6 +1432,10 @@
       "type": "registry:component",
       "title": "滚动目录 Scrollspy",
       "description": "Docs scrollspy: the side table of contents highlights the current section. 文档页滚动目录：滚到哪章，左侧目录自动高亮哪章。",
+      "categories": [
+        "scroll",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/scrollspy/react.tsx",
@@ -1088,6 +1448,10 @@
       "type": "registry:component",
       "title": "Shader 极光 Pro Shader Aurora Pro",
       "description": "WebGL fragment shader: fbm-warped aurora bands over a twinkling starfield, steered by the mouse. WebGL 片元着色器用 fbm 噪声扭曲三条极光带，叠加闪烁星空，鼠标牵引光带升降。",
+      "categories": [
+        "background",
+        "aurora"
+      ],
       "files": [
         {
           "path": "effects/shader-aurora-pro/react.tsx",
@@ -1100,6 +1464,10 @@
       "type": "registry:component",
       "title": "分享展开按钮 Share Button",
       "description": "Tap share and channel icons spring out one by one. 点分享，一排渠道图标依次弹开，再点收起。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/share-button/react.tsx",
@@ -1112,6 +1480,10 @@
       "type": "registry:component",
       "title": "流光按钮 Shine Button",
       "description": "A diagonal shine sweeps across the primary button. Pure CSS. 按钮表面一道斜光周期扫过，引导点击的主按钮专用。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
       "files": [
         {
           "path": "effects/shine-button/react.tsx",
@@ -1124,6 +1496,10 @@
       "type": "registry:component",
       "title": "侧边栏折叠 Collapsible Sidebar",
       "description": "Admin sidebar collapses to an icon rail; labels fade, content reflows. 后台式侧边栏一键折叠成图标条，标签淡出，内容区平滑让位。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/sidebar-collapse/react.tsx",
@@ -1136,6 +1512,10 @@
       "type": "registry:component",
       "title": "头像占位 Skeleton Avatar",
       "description": "Avatar stack placeholder: gradient circles breathing with shimmer bars. 头像组加载占位：渐变圆脉冲呼吸，名字条同步扫光。",
+      "categories": [
+        "loading",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/skeleton-avatar/react.tsx",
@@ -1148,6 +1528,10 @@
       "type": "registry:component",
       "title": "骨架屏 Skeleton Screen",
       "description": "Shimmering placeholder blocks while content loads. 内容未到先占位，灰块上一道扫光缓缓划过。感知速度翻倍。",
+      "categories": [
+        "loading",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/skeleton-screen/react.tsx",
@@ -1160,6 +1544,10 @@
       "type": "registry:component",
       "title": "吸附滚动 Snap Scroll",
       "description": "Full-screen scroll snapping, one theme per screen. Pure CSS. 整屏吸附滚动，每屏一个主题，滚一下稳稳停在一屏，纯 CSS。",
+      "categories": [
+        "scroll",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/snap-scroll/react.tsx",
@@ -1172,6 +1560,10 @@
       "type": "registry:component",
       "title": "聚光卡片 Spotlight Card",
       "description": "The card lights up where your cursor is, like a flashlight. 鼠标移到哪，卡片哪亮，像手电筒照过。功能卡墙的经典交互。",
+      "categories": [
+        "card",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/spotlight-card/react.tsx",
@@ -1184,6 +1576,10 @@
       "type": "registry:component",
       "title": "网格聚光灯 Spotlight Grid",
       "description": "Techy grid background with a spotlight following your cursor. 科技感网格背景，鼠标处亮起一圈聚光。CSS 画网格，JS 只传坐标。",
+      "categories": [
+        "background",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/spotlight-grid/react.tsx",
@@ -1196,6 +1592,10 @@
       "type": "registry:component",
       "title": "堆叠卡片 Stack Cards",
       "description": "Three stacked cards fan out on hover, like spreading a hand of cards. 三张卡错落堆叠，悬停时扇形展开，像摊开一手牌。",
+      "categories": [
+        "card",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/stack-cards/react.tsx",
@@ -1208,6 +1608,10 @@
       "type": "registry:component",
       "title": "星空粒子 Starfield",
       "description": "Twinkling drifting stars on canvas. Pauses off-screen. 星星缓慢闪烁漂移的深空背景，Canvas 绘制，离屏暂停。",
+      "categories": [
+        "background",
+        "cyberpunk"
+      ],
       "files": [
         {
           "path": "effects/starfield/react.tsx",
@@ -1220,6 +1624,10 @@
       "type": "registry:component",
       "title": "数据指标卡 Stats Card",
       "description": "KPI card with delta badge and SVG sparkline. 指标大数字+涨跌徽章+迷你折线，仪表盘的基本单元。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/stats-card/react.tsx",
@@ -1232,6 +1640,10 @@
       "type": "registry:component",
       "title": "粘性堆叠滚动 Sticky Stack",
       "description": "Cards stick and stack as you scroll, earlier ones scale back. 卡片滚动时依次粘住叠压，前卡缩放退后。产品叙事页的招牌滚动。",
+      "categories": [
+        "scroll",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/sticky-stack/react.tsx",
@@ -1244,6 +1656,10 @@
       "type": "registry:component",
       "title": "成功打勾 Success Check",
       "description": "The ring draws first, then the check lands. Payment-success calm. 圆圈先描一圈，对勾再一笔落下，支付成功页的定心丸。",
+      "categories": [
+        "feedback",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/success-check/react.tsx",
@@ -1256,6 +1672,10 @@
       "type": "registry:component",
       "title": "滑动下划线标签 Tabs Underline",
       "description": "An underline slides and stretches to the active tab. 下划线平滑滑到选中标签并自适应宽度。内容区同步切换淡入。",
+      "categories": [
+        "nav",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/tabs-underline/react.tsx",
@@ -1268,6 +1688,10 @@
       "type": "registry:component",
       "title": "评价卡 Testimonial Card",
       "description": "Testimonial card with quote mark, stars and gradient avatar. 大引号+星级+渐变头像的用户评价卡，落地页信任区标配。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/testimonial-card/react.tsx",
@@ -1280,6 +1704,10 @@
       "type": "registry:component",
       "title": "文字变形 Text Morph",
       "description": "Glowing headline words morph into each other like liquid via an SVG gooey threshold filter plus blur and scale. 发光大字轮换，SVG gooey 阈值滤镜加 blur/scale 让文字像液体一样融化重组。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/text-morph/react.tsx",
@@ -1292,6 +1720,10 @@
       "type": "registry:component",
       "title": "乱码解码字 Text Scramble",
       "description": "Random glyphs lock into the real headline one by one, terminal-style. 随机字符逐个锁定成真字，黑客终端式的解码入场，悬停重播。",
+      "categories": [
+        "text",
+        "terminal"
+      ],
       "files": [
         {
           "path": "effects/text-scramble/react.tsx",
@@ -1304,6 +1736,10 @@
       "type": "registry:component",
       "title": "3D 倾斜卡 3D Tilt Card",
       "description": "Card tilts toward your cursor with a moving highlight. A portfolio classic. 卡片随鼠标位置微微倾斜，带高光扫过。作品集和产品卡的经典款。",
+      "categories": [
+        "card",
+        "spatial-3d"
+      ],
       "files": [
         {
           "path": "effects/tilt-card/react.tsx",
@@ -1316,6 +1752,10 @@
       "type": "registry:component",
       "title": "时间轴 Timeline",
       "description": "Vertical timeline with glowing nodes; entries rise in as you scroll. 竖线贯穿的时间轴，节点发光，条目滚入视口依次浮现。",
+      "categories": [
+        "layout",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/timeline/react.tsx",
@@ -1328,6 +1768,10 @@
       "type": "registry:component",
       "title": "通知弹窗 Toast",
       "description": "Stackable toasts slide in with a countdown bar and auto-dismiss. 右下角滑入通知，底部进度条倒计时，自动消失，可连发堆叠。",
+      "categories": [
+        "nav",
+        "glass"
+      ],
       "files": [
         {
           "path": "effects/toast/react.tsx",
@@ -1340,6 +1784,10 @@
       "type": "registry:component",
       "title": "弹性开关 Toggle Switch",
       "description": "A springy toggle switch driven by a checkbox. Pure CSS. 滑块带回弹地滑过轨道，开启亮起渐变，设置页的质感担当。",
+      "categories": [
+        "button",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/toggle-switch/react.tsx",
@@ -1352,6 +1800,10 @@
       "type": "registry:component",
       "title": "等高线 Topo Lines",
       "description": "Topographic contour rings breathing slowly. SVG. 地图等高线式的同心波纹背景，缓慢呼吸扩散，高级克制。",
+      "categories": [
+        "background",
+        "geometry"
+      ],
       "files": [
         {
           "path": "effects/topo-lines/react.tsx",
@@ -1364,6 +1816,10 @@
       "type": "registry:component",
       "title": "拖尾光标 Trail Cursor",
       "description": "Rainbow particle trail follows the cursor, capped for performance. 鼠标划过留下彩色粒子拖尾，色相流转，数量封顶不卡。",
+      "categories": [
+        "cursor",
+        "particle"
+      ],
       "files": [
         {
           "path": "effects/trail-cursor/react.tsx",
@@ -1376,6 +1832,10 @@
       "type": "registry:component",
       "title": "打字机 Typewriter",
       "description": "Rotating phrases typed and deleted in a loop. A dozen lines of JS, no deps. 几句话轮流打出来又删掉，适合首页主标语。十几行 JS，无依赖。",
+      "categories": [
+        "text",
+        "terminal"
+      ],
       "files": [
         {
           "path": "effects/typewriter/react.tsx",
@@ -1388,6 +1848,10 @@
       "type": "registry:component",
       "title": "输入中气泡 Typing Indicator",
       "description": "The chat bubble with three bouncing dots and a little tail. 聊天里对方正在输入的三点气泡，带小尾巴，阶梯跳动。",
+      "categories": [
+        "loading",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/typing-indicator/react.tsx",
@@ -1400,6 +1864,10 @@
       "type": "registry:component",
       "title": "下划线描绘 Underline Draw",
       "description": "Link underline draws in from left, exits to the right. 链接下划线从左描绘、离开向右收走，方向感十足的经典微交互。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/underline-draw/react.tsx",
@@ -1412,6 +1880,10 @@
       "type": "registry:component",
       "title": "波浪线条背景 Wave Lines",
       "description": "Layered translucent SVG waves drift sideways like water. 多层半透明波浪横向漂移，底部像水面一样呼吸。",
+      "categories": [
+        "background",
+        "geometry"
+      ],
       "files": [
         {
           "path": "effects/wave-lines/react.tsx",
@@ -1424,6 +1896,10 @@
       "type": "registry:component",
       "title": "波浪字 Wave Text",
       "description": "Letters bob in a sine wave, staggered across the headline. 每个字按正弦节奏上下浮动，整行像波浪一样起伏。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
       "files": [
         {
           "path": "effects/wave-text/react.tsx",
@@ -1436,6 +1912,10 @@
       "type": "registry:component",
       "title": "天气卡 Weather Card",
       "description": "Sunny weather card with CSS sun glow and drifting clouds. 晴空渐变天气卡，CSS 太阳光晕+云朵漂移，温度大字报。",
+      "categories": [
+        "card",
+        "minimal"
+      ],
       "files": [
         {
           "path": "effects/weather-card/react.tsx",

@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "小球绕中心公转拖出光晕，中心呼吸脉冲。科技感加载指示。",
-  "descriptionEn": "A glowing satellite orbits a pulsing core. Pure CSS."
+  "descriptionEn": "A glowing satellite orbits a pulsing core. Pure CSS.",
+  "style": "loader"
 }

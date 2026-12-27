@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "RGB 色彩分离的故障错位字，偶尔抽一下，克制才高级。",
-  "descriptionEn": "RGB-split glitch headline that twitches occasionally."
+  "descriptionEn": "RGB-split glitch headline that twitches occasionally.",
+  "style": "cyberpunk"
 }

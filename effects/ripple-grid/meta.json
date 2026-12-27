@@ -1,1 +1,19 @@
-{"category":"cursor","deps":[],"descriptionEn":"Canvas dot grid where clicks send colored ripples lighting up dots along the wavefront, with a soft hover glow.","descriptionZh":"Canvas 点阵网格，点击激起彩色波纹扩散点亮沿途的点，鼠标悬停也有微光跟随。","difficulty":3,"mobile":"流畅（点数自适应）","nameEn":"Ripple Grid","nameZh":"波纹网格","reducedMotion":true,"slug":"ripple-grid","tags":["Pro","光标","Canvas","点阵"]}
+{
+  "category": "cursor",
+  "deps": [],
+  "descriptionEn": "Canvas dot grid where clicks send colored ripples lighting up dots along the wavefront, with a soft hover glow.",
+  "descriptionZh": "Canvas 点阵网格，点击激起彩色波纹扩散点亮沿途的点，鼠标悬停也有微光跟随。",
+  "difficulty": 3,
+  "mobile": "流畅（点数自适应）",
+  "nameEn": "Ripple Grid",
+  "nameZh": "波纹网格",
+  "reducedMotion": true,
+  "slug": "ripple-grid",
+  "tags": [
+    "Pro",
+    "光标",
+    "Canvas",
+    "点阵"
+  ],
+  "style": "particle"
+}

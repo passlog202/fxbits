@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点下变进度条填充，百分比走完变对勾，下载状态一目了然。",
-  "descriptionEn": "Click and the button fills with progress, ending in a check mark."
+  "descriptionEn": "Click and the button fills with progress, ending in a check mark.",
+  "style": "minimal"
 }

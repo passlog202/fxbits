@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "渐变按钮带呼吸外发光，悬停光晕增强，主行动按钮的吸睛款。",
-  "descriptionEn": "Gradient button with a breathing outer glow that intensifies on hover."
+  "descriptionEn": "Gradient button with a breathing outer glow that intensifies on hover.",
+  "style": "cyberpunk"
 }

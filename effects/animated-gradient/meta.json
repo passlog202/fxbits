@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "大尺寸渐变缓慢流动变色，最省事的高级感背景，一段 CSS 搞定。",
-  "descriptionEn": "An oversized gradient slowly flows through hues. One CSS block."
+  "descriptionEn": "An oversized gradient slowly flows through hues. One CSS block.",
+  "style": "aurora"
 }

@@ -13,5 +13,6 @@
   "mobile": "触屏静态排列",
   "reducedMotion": true,
   "descriptionZh": "macOS 式程序坞：鼠标靠近的图标放大，邻居按距离联动隆起。",
-  "descriptionEn": "macOS-style dock: icons magnify by cursor distance, neighbors swell along."
+  "descriptionEn": "macOS-style dock: icons magnify by cursor distance, neighbors swell along.",
+  "style": "glass"
 }

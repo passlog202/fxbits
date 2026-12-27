@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "圆环随百分比描边生长，中间数字同步滚动。上传与完成度展示。",
-  "descriptionEn": "An SVG ring draws itself while the percentage counts up."
+  "descriptionEn": "An SVG ring draws itself while the percentage counts up.",
+  "style": "minimal"
 }

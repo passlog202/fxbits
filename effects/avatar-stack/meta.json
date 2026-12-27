@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "重叠的头像组，悬停时扇形展开，末尾溢出计数徽章。",
-  "descriptionEn": "Overlapping avatar stack that spreads on hover, with overflow count."
+  "descriptionEn": "Overlapping avatar stack that spreads on hover, with overflow count.",
+  "style": "minimal"
 }

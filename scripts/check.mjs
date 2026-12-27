@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const effectsDir = join(root, 'effects');
 const required = ['vanilla.html', 'react.tsx', 'README.md', 'prompt.md', 'meta.json'];
-const fields = ['slug','nameZh','nameEn','category','difficulty','tags','deps','mobile','reducedMotion','descriptionZh','descriptionEn'];
+const fields = ['slug','nameZh','nameEn','category','difficulty','tags','deps','mobile','reducedMotion','descriptionZh','descriptionEn','style'];
 let fail = 0;
 
 for (const slug of readdirSync(effectsDir)) {

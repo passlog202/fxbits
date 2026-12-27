@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点击缩略图放大到全屏灯箱，遮罩淡入、图片回弹，Esc 关闭。",
-  "descriptionEn": "Click a thumbnail to open a full-screen lightbox; Esc closes."
+  "descriptionEn": "Click a thumbnail to open a full-screen lightbox; Esc closes.",
+  "style": "glass"
 }

@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "边打边评分，四段强度条逐段点亮变色，弱到强一目了然。",
-  "descriptionEn": "Live scoring as you type; four segments light up from weak to strong."
+  "descriptionEn": "Live scoring as you type; four segments light up from weak to strong.",
+  "style": "minimal"
 }

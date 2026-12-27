@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "大引号+星级+渐变头像的用户评价卡，落地页信任区标配。",
-  "descriptionEn": "Testimonial card with quote mark, stars and gradient avatar."
+  "descriptionEn": "Testimonial card with quote mark, stars and gradient avatar.",
+  "style": "minimal"
 }

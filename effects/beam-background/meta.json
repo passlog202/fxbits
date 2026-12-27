@@ -13,5 +13,6 @@
   "mobile": "流畅，光束减弱",
   "reducedMotion": true,
   "descriptionZh": "几道斜光束从顶部缓慢扫过，像舞台追光洒进页面。",
-  "descriptionEn": "Slanted light beams sweep slowly from the top, stage-light style."
+  "descriptionEn": "Slanted light beams sweep slowly from the top, stage-light style.",
+  "style": "aurora"
 }

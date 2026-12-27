@@ -12,5 +12,6 @@
   "mobile": "触屏无聚光",
   "reducedMotion": true,
   "descriptionZh": "鼠标移到哪，卡片哪亮，像手电筒照过。功能卡墙的经典交互。",
-  "descriptionEn": "The card lights up where your cursor is, like a flashlight."
+  "descriptionEn": "The card lights up where your cursor is, like a flashlight.",
+  "style": "cyberpunk"
 }

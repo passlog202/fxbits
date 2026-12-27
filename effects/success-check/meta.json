@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "圆圈先描一圈，对勾再一笔落下，支付成功页的定心丸。",
-  "descriptionEn": "The ring draws first, then the check lands. Payment-success calm."
+  "descriptionEn": "The ring draws first, then the check lands. Payment-success calm.",
+  "style": "minimal"
 }

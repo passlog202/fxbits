@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "原生滑杆换皮：已选段渐变填充，拖动时数值气泡跟随。",
-  "descriptionEn": "Native range restyled: gradient fill and a value bubble that follows."
+  "descriptionEn": "Native range restyled: gradient fill and a value bubble that follows.",
+  "style": "minimal"
 }

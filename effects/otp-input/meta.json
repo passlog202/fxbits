@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "六格验证码，自动跳格、退格回退、整段粘贴自动分发。",
-  "descriptionEn": "Six boxes that auto-advance, backspace back, and split pasted codes."
+  "descriptionEn": "Six boxes that auto-advance, backspace back, and split pasted codes.",
+  "style": "terminal"
 }

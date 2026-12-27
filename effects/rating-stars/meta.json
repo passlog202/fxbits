@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "悬停预览几颗星亮几颗，点击锁定，键盘方向键也能评。",
-  "descriptionEn": "Hover previews the stars, click locks it in, arrows work too."
+  "descriptionEn": "Hover previews the stars, click locks it in, arrows work too.",
+  "style": "minimal"
 }

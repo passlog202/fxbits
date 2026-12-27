@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "标签平时在框里当占位，聚焦或有内容时缩小浮到边框上。",
-  "descriptionEn": "Label rests inside, then floats up small when focused or filled."
+  "descriptionEn": "Label rests inside, then floats up small when focused or filled.",
+  "style": "minimal"
 }

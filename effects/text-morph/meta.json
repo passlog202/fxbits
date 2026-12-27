@@ -1,1 +1,19 @@
-{"category":"text","deps":[],"descriptionEn":"Glowing headline words morph into each other like liquid via an SVG gooey threshold filter plus blur and scale.","descriptionZh":"发光大字轮换，SVG gooey 阈值滤镜加 blur/scale 让文字像液体一样融化重组。","difficulty":3,"mobile":"流畅（移动端降模糊）","nameEn":"Text Morph","nameZh":"文字变形","reducedMotion":true,"slug":"text-morph","tags":["Pro","文字","gooey滤镜","轮换"]}
+{
+  "category": "text",
+  "deps": [],
+  "descriptionEn": "Glowing headline words morph into each other like liquid via an SVG gooey threshold filter plus blur and scale.",
+  "descriptionZh": "发光大字轮换，SVG gooey 阈值滤镜加 blur/scale 让文字像液体一样融化重组。",
+  "difficulty": 3,
+  "mobile": "流畅（移动端降模糊）",
+  "nameEn": "Text Morph",
+  "nameZh": "文字变形",
+  "reducedMotion": true,
+  "slug": "text-morph",
+  "tags": [
+    "Pro",
+    "文字",
+    "gooey滤镜",
+    "轮换"
+  ],
+  "style": "kinetic-type"
+}

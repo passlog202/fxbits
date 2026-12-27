@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点击处迸发一圈小粒子，点赞/完成/庆祝时刻的反馈。",
-  "descriptionEn": "Particles burst from every click. Celebration feedback."
+  "descriptionEn": "Particles burst from every click. Celebration feedback.",
+  "style": "particle"
 }

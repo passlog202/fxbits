@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "卡片滚动时依次粘住叠压，前卡缩放退后。产品叙事页的招牌滚动。",
-  "descriptionEn": "Cards stick and stack as you scroll, earlier ones scale back."
+  "descriptionEn": "Cards stick and stack as you scroll, earlier ones scale back.",
+  "style": "spatial-3d"
 }

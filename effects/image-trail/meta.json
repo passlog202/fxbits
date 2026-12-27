@@ -1,1 +1,19 @@
-{"category":"cursor","deps":[],"descriptionEn":"Gradient cards pop along the cursor path, rotate, scale and float away; distance-throttled spawning, zero external images.","descriptionZh":"鼠标移动沿途弹出渐变卡片（CSS 渐变加 emoji 代替图片、零外链），旋转缩放后上飘淡出，距离节流生成。","difficulty":2,"mobile":"触摸滑动","nameEn":"Image Trail","nameZh":"图片拖尾","reducedMotion":true,"slug":"image-trail","tags":["Pro","光标","拖尾","WAAPI"]}
+{
+  "category": "cursor",
+  "deps": [],
+  "descriptionEn": "Gradient cards pop along the cursor path, rotate, scale and float away; distance-throttled spawning, zero external images.",
+  "descriptionZh": "鼠标移动沿途弹出渐变卡片（CSS 渐变加 emoji 代替图片、零外链），旋转缩放后上飘淡出，距离节流生成。",
+  "difficulty": 2,
+  "mobile": "触摸滑动",
+  "nameEn": "Image Trail",
+  "nameZh": "图片拖尾",
+  "reducedMotion": true,
+  "slug": "image-trail",
+  "tags": [
+    "Pro",
+    "光标",
+    "拖尾",
+    "WAAPI"
+  ],
+  "style": "particle"
+}

@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "气泡摇摇晃晃升起，纯 CSS 多气泡不同节奏，水族感拉满。",
-  "descriptionEn": "Bubbles wobble upward at varied rhythms. Pure CSS."
+  "descriptionEn": "Bubbles wobble upward at varied rhythms. Pure CSS.",
+  "style": "particle"
 }

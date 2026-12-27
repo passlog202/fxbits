@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "数字从 0 滚动到目标值，数据展示页的经典款，缓动收尾不生硬。",
-  "descriptionEn": "Numbers count up to their target with an ease-out finish."
+  "descriptionEn": "Numbers count up to their target with an ease-out finish.",
+  "style": "minimal"
 }

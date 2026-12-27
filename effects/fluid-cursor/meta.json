@@ -1,1 +1,20 @@
-{"category":"cursor","deps":[],"descriptionEn":"Cursor injects colored ink particles with swirl and fading additive trails; click bursts, idle auto-demo.","descriptionZh":"鼠标移动注入彩色墨迹粒子，旋涡扰动加衰减拖尾模拟流体，点击爆发一圈墨花，静止时自动演示。","difficulty":2,"mobile":"流畅（粒子封顶，触摸可用）","nameEn":"Fluid Cursor","nameZh":"流体拖尾","reducedMotion":true,"slug":"fluid-cursor","tags":["光标","Pro","Canvas","流体","粒子"]}
+{
+  "category": "cursor",
+  "deps": [],
+  "descriptionEn": "Cursor injects colored ink particles with swirl and fading additive trails; click bursts, idle auto-demo.",
+  "descriptionZh": "鼠标移动注入彩色墨迹粒子，旋涡扰动加衰减拖尾模拟流体，点击爆发一圈墨花，静止时自动演示。",
+  "difficulty": 2,
+  "mobile": "流畅（粒子封顶，触摸可用）",
+  "nameEn": "Fluid Cursor",
+  "nameZh": "流体拖尾",
+  "reducedMotion": true,
+  "slug": "fluid-cursor",
+  "tags": [
+    "光标",
+    "Pro",
+    "Canvas",
+    "流体",
+    "粒子"
+  ],
+  "style": "particle"
+}

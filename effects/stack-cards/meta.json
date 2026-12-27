@@ -13,5 +13,6 @@
   "mobile": "点击/聚焦展开",
   "reducedMotion": true,
   "descriptionZh": "三张卡错落堆叠，悬停时扇形展开，像摊开一手牌。",
-  "descriptionEn": "Three stacked cards fan out on hover, like spreading a hand of cards."
+  "descriptionEn": "Three stacked cards fan out on hover, like spreading a hand of cards.",
+  "style": "spatial-3d"
 }

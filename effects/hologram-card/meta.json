@@ -13,5 +13,6 @@
   "mobile": "触屏静态彩虹",
   "reducedMotion": true,
   "descriptionZh": "彩虹全息膜随鼠标角度流动，像稀有卡牌在光下转动。",
-  "descriptionEn": "Rainbow holographic foil shifts with cursor angle, like a rare trading card."
+  "descriptionEn": "Rainbow holographic foil shifts with cursor angle, like a rare trading card.",
+  "style": "cyberpunk"
 }

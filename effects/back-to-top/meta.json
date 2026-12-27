@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "滚过一屏右下角浮现，圆环显示阅读进度，点一下平滑回顶。",
-  "descriptionEn": "Appears after scrolling, ring shows progress, tap to glide back up."
+  "descriptionEn": "Appears after scrolling, ring shows progress, tap to glide back up.",
+  "style": "minimal"
 }

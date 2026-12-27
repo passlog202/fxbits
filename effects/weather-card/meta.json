@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "晴空渐变天气卡，CSS 太阳光晕+云朵漂移，温度大字报。",
-  "descriptionEn": "Sunny weather card with CSS sun glow and drifting clouds."
+  "descriptionEn": "Sunny weather card with CSS sun glow and drifting clouds.",
+  "style": "minimal"
 }

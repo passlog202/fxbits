@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "彩虹渐变在边框里缓缓旋转，内部深色沉稳。高级感次级按钮。",
-  "descriptionEn": "A rotating conic gradient border around a calm dark core."
+  "descriptionEn": "A rotating conic gradient border around a calm dark core.",
+  "style": "button-fx"
 }

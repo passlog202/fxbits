@@ -14,5 +14,6 @@
   "mobile": "流畅（面板自适应宽度）",
   "reducedMotion": true,
   "descriptionZh": "⌘K 唤起毛玻璃命令面板，模糊搜索、方向键选择、回车执行有 toast 反馈。",
-  "descriptionEn": "Cmd+K glass command palette with fuzzy search and keyboard navigation."
+  "descriptionEn": "Cmd+K glass command palette with fuzzy search and keyboard navigation.",
+  "style": "glass"
 }

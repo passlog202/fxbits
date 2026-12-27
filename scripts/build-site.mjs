@@ -12,14 +12,17 @@ const metas = readdirSync(effectsDir).sort().map(slug =>
 const cats = [...new Set(metas.map(m => m.category))];
 const catZh = {text:'文字',background:'背景',card:'卡片',button:'按钮',scroll:'滚动',cursor:'鼠标',loading:'加载',nav:'导航',image:'图片',form:'表单',feedback:'反馈',layout:'布局'};
 const catCount = c => metas.filter(m => m.category === c).length;
+const styleZh = {aurora:'极光渐变',glass:'玻璃拟态',cyberpunk:'赛博霓虹',terminal:'终端黑客','kinetic-type':'动态排版',particle:'粒子物理','spatial-3d':'3D空间',minimal:'极简扁平','button-fx':'按钮光效',loader:'加载动效',geometry:'线条几何'};
+const styles = Object.keys(styleZh).filter(st => metas.some(m => m.style === st));
+const styleCount = st => metas.filter(m => m.style === st).length;
 
 const cards = metas.map(m => `
-<article class="card" data-cat="${m.category}" data-search="${m.nameZh} ${m.nameEn} ${m.tags.join(' ')}">
+<article class="card" data-cat="${m.category}" data-style="${m.style}" data-search="${m.nameZh} ${m.nameEn} ${m.tags.join(' ')}">
   <iframe loading="lazy" src="effects/${m.slug}/vanilla.html" title="${m.nameEn}"></iframe>
   <div class="body">
     <h3>${m.nameZh} <span>${m.nameEn}</span></h3>
     <p>${m.descriptionZh}</p>
-    <p class="meta">难度 ${'●'.repeat(m.difficulty)}${'○'.repeat(3 - m.difficulty)} · ${m.category} · 移动端 ${m.mobile}</p>
+    <p class="meta">难度 ${'●'.repeat(m.difficulty)}${'○'.repeat(3 - m.difficulty)} · ${styleZh[m.style]||m.style} · 移动端 ${m.mobile}</p>
     <div class="row">
       <button onclick="copyFile('effects/${m.slug}/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/${m.slug}/prompt.md', this)">复制 AI 提示词</button>
@@ -58,19 +61,23 @@ footer{text-align:center;color:#66738c;padding:0 16px 48px;font-size:13px}
 <p class="sub">优美高效的前端效果 · 零构建 · 单文件复制即用 · 中文讲清原理<br>
 Beautiful effects, zero build. Copy, paste, understand.</p></header>
 <div style="text-align:center;padding:0 16px 14px"><input id="q" type="search" placeholder="搜效果：星空 / button / 卡片" style="width:min(420px,90vw);padding:10px 16px;border-radius:999px;border:1px solid #26304a;background:#121722;color:#e6e9f0"></div>
-<nav class="filters"><button class="on" data-f="all">全部 ${metas.length}</button>${cats.map(c => `<button data-f="${c}">${catZh[c]||c} ${catCount(c)}</button>`).join('')}</nav>
+<nav class="filters" id="catFilters"><button class="on" data-f="all">全部 ${metas.length}</button>${cats.map(c => `<button data-f="${c}">${catZh[c]||c} ${catCount(c)}</button>`).join('')}</nav>
+<nav class="filters" id="styleFilters"><button class="on" data-s="all">全部风格</button>${styles.map(st => `<button data-s="${st}">${styleZh[st]} ${styleCount(st)}</button>`).join('')}</nav>
 <main class="grid">${cards}</main>
 <footer>MIT License · 每个效果都附 React 版与 AI 提示词版，见仓库 effects/ 目录</footer>
 <script>
-document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  curFilter = b.dataset.f; applyFilter();
+let curFilter='all', curStyle='all';
+document.querySelectorAll('#catFilters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#catFilters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); curFilter = b.dataset.f; applyFilter();
 });
-let curFilter='all';
+document.querySelectorAll('#styleFilters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#styleFilters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); curStyle = b.dataset.s; applyFilter();
+});
 function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase();
   document.querySelectorAll('.card').forEach(c=>{
-    const okCat=curFilter==='all'||c.dataset.cat===curFilter;
+    const okCat=(curFilter==='all'||c.dataset.cat===curFilter)&&(curStyle==='all'||c.dataset.style===curStyle);
     const okQ=!q||c.dataset.search.toLowerCase().includes(q);
     c.style.display=(okCat&&okQ)?'':'none';});}
 document.getElementById('q').addEventListener('input',applyFilter);

@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "内容滚进视口时淡入上移，长页面的呼吸感来源。",
-  "descriptionEn": "Sections fade and rise as they enter the viewport."
+  "descriptionEn": "Sections fade and rise as they enter the viewport.",
+  "style": "minimal"
 }

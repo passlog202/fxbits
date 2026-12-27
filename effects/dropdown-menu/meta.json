@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "点击展开的下拉菜单，淡入下移入场，Esc 与点外部关闭，箭头旋转。",
-  "descriptionEn": "Click dropdown that fades and slides in; Esc and outside-click close it."
+  "descriptionEn": "Click dropdown that fades and slides in; Esc and outside-click close it.",
+  "style": "minimal"
 }

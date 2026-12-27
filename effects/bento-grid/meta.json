@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "苹果式 Bento 便当格：大小格拼贴讲功能，hover 微光描边。",
-  "descriptionEn": "Apple-style bento grid: mixed-size tiles, hover glow outline."
+  "descriptionEn": "Apple-style bento grid: mixed-size tiles, hover glow outline.",
+  "style": "minimal"
 }

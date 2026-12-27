@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "渐变横幅+头像+数据行的个人名片，社交主页标配。",
-  "descriptionEn": "Profile card with gradient banner, avatar and stats row."
+  "descriptionEn": "Profile card with gradient banner, avatar and stats row.",
+  "style": "minimal"
 }

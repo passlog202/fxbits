@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "三档定价卡，推荐档突出放大，月付/年付一键切换价格。",
-  "descriptionEn": "Pricing tiers with a highlighted plan and monthly/yearly toggle."
+  "descriptionEn": "Pricing tiers with a highlighted plan and monthly/yearly toggle.",
+  "style": "minimal"
 }

@@ -13,5 +13,6 @@
   "mobile": "触屏关闭",
   "reducedMotion": true,
   "descriptionZh": "鼠标划过留下彩色粒子拖尾，色相流转，数量封顶不卡。",
-  "descriptionEn": "Rainbow particle trail follows the cursor, capped for performance."
+  "descriptionEn": "Rainbow particle trail follows the cursor, capped for performance.",
+  "style": "particle"
 }

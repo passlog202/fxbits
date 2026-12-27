@@ -14,5 +14,6 @@
   "mobile": "流畅（触摸拖拽）",
   "reducedMotion": true,
   "descriptionZh": "扇形卡片堆，顶卡可拖拽甩出循环，轻拖松手弹性回位。",
-  "descriptionEn": "Fanned card stack: drag and fling the top card, it cycles to the back."
+  "descriptionEn": "Fanned card stack: drag and fling the top card, it cycles to the back.",
+  "style": "spatial-3d"
 }

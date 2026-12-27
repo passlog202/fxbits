@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "填错提交时输入框左右抖、边框变红，错误提示同步出现。",
-  "descriptionEn": "Wrong input shakes the field red with a synced error message."
+  "descriptionEn": "Wrong input shakes the field red with a synced error message.",
+  "style": "minimal"
 }

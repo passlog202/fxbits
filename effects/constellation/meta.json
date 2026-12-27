@@ -12,5 +12,6 @@
   "mobile": "流畅（点数封顶）",
   "reducedMotion": true,
   "descriptionZh": "星点漂移、近点自动连线，科技感背景天花板，离屏暂停。",
-  "descriptionEn": "Drifting points connect when close. Pauses off-screen."
+  "descriptionEn": "Drifting points connect when close. Pauses off-screen.",
+  "style": "cyberpunk"
 }

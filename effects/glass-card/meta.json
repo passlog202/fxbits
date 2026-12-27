@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "半透明毛玻璃卡片，透出背景渐变。纯 CSS，适合资料卡和登录框。",
-  "descriptionEn": "Frosted-glass card over a gradient. Pure CSS, great for profile and login cards."
+  "descriptionEn": "Frosted-glass card over a gradient. Pure CSS, great for profile and login cards.",
+  "style": "glass"
 }

@@ -12,5 +12,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "一道光沿卡片边框循环跑动，定价卡和推荐卡的点睛之笔。",
-  "descriptionEn": "A beam of light travels around the card border. Pure CSS."
+  "descriptionEn": "A beam of light travels around the card border. Pure CSS.",
+  "style": "cyberpunk"
 }

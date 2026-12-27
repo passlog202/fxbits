@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "内容未到先占位，灰块上一道扫光缓缓划过。感知速度翻倍。",
-  "descriptionEn": "Shimmering placeholder blocks while content loads."
+  "descriptionEn": "Shimmering placeholder blocks while content loads.",
+  "style": "minimal"
 }

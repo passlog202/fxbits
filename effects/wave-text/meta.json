@@ -13,5 +13,6 @@
   "mobile": "流畅",
   "reducedMotion": true,
   "descriptionZh": "每个字按正弦节奏上下浮动，整行像波浪一样起伏。",
-  "descriptionEn": "Letters bob in a sine wave, staggered across the headline."
+  "descriptionEn": "Letters bob in a sine wave, staggered across the headline.",
+  "style": "kinetic-type"
 }
