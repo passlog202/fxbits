@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader 极光 Pro · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+  main{min-height:100vh;display:grid;place-items:center;text-align:center;pointer-events:none}
+  h1{font-size:clamp(34px,7vw,64px);margin:0;letter-spacing:.08em;
+     text-shadow:0 0 32px rgba(80,255,190,.45)}
+  p{color:#aeb8cc;margin:.7em 0 0}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-aurora" aria-hidden="true"></canvas>
+  <main><div><h1>Shader 极光 Pro</h1><p>移动鼠标，牵引极光带</p></div></main>
+<script>
+  const cv=document.getElementById('fx-aurora'),gl=cv.getContext('webgl');
+  const FS=`precision highp float;uniform vec2 r,m;uniform float t;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+11.7;a*=.5;}return v;}
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;
+    vec3 col=mix(vec3(.012,.02,.05),vec3(.03,.05,.11),uv.y+.5);
+    vec2 g=floor(gl_FragCoord.xy/3.);float s=h(g);
+    if(s>.997)col+=vec3(.8,.9,1.)*(.35+.65*abs(sin(t*1.5+s*40.)));
+    float warp=fbm(vec2(uv.x*1.5+t*.035,uv.y*2.4-t*.02));
+    for(int i=0;i<3;i++){float fi=float(i);
+      float c=.30-fi*.24+.16*sin(uv.x*1.4+t*.16+fi*2.1)+(m.y-.5)*.45
+             +(warp-.5)*.75+(m.x-.5)*.10*sin(fi*3.+uv.x*2.);
+      float d=uv.y-c;
+      float band=exp(-abs(d)*(5.5+fi*1.6))*smoothstep(-.55,.25,d);
+      float rays=.55+.45*sin(uv.x*34.+warp*14.-t*.7+fi*4.);
+      vec3 ac=mix(vec3(.05,1.,.55),vec3(.1,.55,1.),fi*.45);
+      ac=mix(ac,vec3(.62,.25,1.),smoothstep(.05,.55,d)*.75);
+      col+=ac*band*rays*(.34-fi*.07);}
+    col*=1.-.38*dot(uv,uv);
+    gl_FragColor=vec4(col,1.);}`;
+  let raf=0,visible=true,mx=.5,my=.62,tx=.5,ty=.62,loc={};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);
+    gl.compileShader(s);return s;}
+  function init(){if(!gl)return false;
+    const pr=gl.createProgram();
+    gl.attachShader(pr,shader(gl.VERTEX_SHADER,
+      'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    for(const k of['r','m','t'])loc[k]=gl.getUniformLocation(pr,k);
+    return true;}
+  function resize(){const dpr=Math.min(devicePixelRatio||1,innerWidth<768?1:1.5);
+    cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+    gl.viewport(0,0,cv.width,cv.height);
+    if(reduced)frame(performance.now());}
+  function frame(now){mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+    gl.uniform2f(loc.r,cv.width,cv.height);
+    gl.uniform2f(loc.m,mx,my);
+    gl.uniform1f(loc.t,reduced?8:now*.001);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(visible&&!reduced)raf=requestAnimationFrame(frame);}
+  if(init()){resize();addEventListener('resize',resize);
+    addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;
+      ty=1-e.clientY/innerHeight;});
+    if(reduced)frame(0);
+    else{raf=requestAnimationFrame(frame);
+      new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+        cancelAnimationFrame(raf);
+        if(visible)raf=requestAnimationFrame(frame);}).observe(cv);}}
+</script>
+</body></html>

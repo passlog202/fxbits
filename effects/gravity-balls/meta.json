@@ -1,0 +1,19 @@
+{
+  "category": "cursor",
+  "deps": [],
+  "descriptionEn": "Glowing physics balls with gravity, wall bounces and elastic collisions; stir with the cursor, click to blast.",
+  "descriptionZh": "彩色发光小球的重力物理场：墙壁反弹、球间弹性碰撞，鼠标拨动、点击爆炸。",
+  "difficulty": 3,
+  "mobile": "流畅（球数降级）",
+  "nameEn": "Gravity Balls",
+  "nameZh": "重力小球",
+  "reducedMotion": true,
+  "slug": "gravity-balls",
+  "tags": [
+    "Pro",
+    "Canvas",
+    "物理",
+    "碰撞",
+    "鼠标交互"
+  ]
+}

@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "audio-visualizer",
+      "type": "registry:component",
+      "title": "音频可视化 Audio Visualizer",
+      "description": "Circular glowing spectrum bars driven by simulated data, or real WebAudio arpeggio analysis after a click. 环形发光频谱柱：默认模拟数据驱动，按钮开启 WebAudio 合成琶音的真实频谱。",
+      "files": [
+        {
+          "path": "effects/audio-visualizer/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "aurora-background",
       "type": "registry:component",
       "title": "极光背景 Aurora Background",
@@ -95,6 +107,18 @@
       "files": [
         {
           "path": "effects/beam-background/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "beam-network",
+      "type": "registry:component",
+      "title": "光束网络 Beam Network",
+      "description": "Hub-and-spoke bezier beam network with flowing dashes and travelling pulses. 中心枢纽连接八节点的贝塞尔光束网，虚线光流+光点沿路径流动，悬停点亮通路。",
+      "files": [
+        {
+          "path": "effects/beam-network/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -172,6 +196,18 @@
       ]
     },
     {
+      "name": "card-stack-fan",
+      "type": "registry:component",
+      "title": "拖拽卡片堆 Card Stack Fan",
+      "description": "Fanned card stack: drag and fling the top card, it cycles to the back. 扇形卡片堆，顶卡可拖拽甩出循环，轻拖松手弹性回位。",
+      "files": [
+        {
+          "path": "effects/card-stack-fan/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:component",
       "title": "轮播图 Carousel",
@@ -208,6 +244,18 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "命令面板 Command Palette",
+      "description": "Cmd+K glass command palette with fuzzy search and keyboard navigation. ⌘K 唤起毛玻璃命令面板，模糊搜索、方向键选择、回车执行有 toast 反馈。",
+      "files": [
+        {
+          "path": "effects/command-palette/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "confetti",
       "type": "registry:component",
       "title": "庆祝纸屑 Confetti",
@@ -215,6 +263,18 @@
       "files": [
         {
           "path": "effects/confetti/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "confetti-cannon",
+      "type": "registry:component",
+      "title": "五彩纸屑炮 Confetti Cannon",
+      "description": "Twin confetti cannons with gravity, drag, flutter and flip physics on click. 点击双炮齐发五彩纸屑，重力+空气阻力+翻转飘摆的物理粒子庆祝效果。",
+      "files": [
+        {
+          "path": "effects/confetti-cannon/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -292,6 +352,18 @@
       ]
     },
     {
+      "name": "dot-globe",
+      "type": "registry:component",
+      "title": "点阵地球 Dot Globe",
+      "description": "Lat/long dot sphere with 3D projection, back-face fade and drag inertia. 经纬点阵球面 3D 投影旋转，背面点淡出，可拖拽带惯性，离屏暂停。",
+      "files": [
+        {
+          "path": "effects/dot-globe/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dot-grid",
       "type": "registry:component",
       "title": "点阵波纹 Dot Grid Wave",
@@ -340,6 +412,18 @@
       ]
     },
     {
+      "name": "dynamic-island",
+      "type": "registry:component",
+      "title": "灵动岛 Dynamic Island",
+      "description": "A black top pill that elastically morphs between music, incoming-call and timer states, on click or on a timer. 顶部黑色胶囊在音乐播放、来电、计时三种状态间弹性展开收起变形，点击或定时自动切换。",
+      "files": [
+        {
+          "path": "effects/dynamic-island/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "error-shake",
       "type": "registry:component",
       "title": "错误抖动 Error Shake",
@@ -371,6 +455,18 @@
       "files": [
         {
           "path": "effects/floating-label/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fluid-cursor",
+      "type": "registry:component",
+      "title": "流体拖尾 Fluid Cursor",
+      "description": "Cursor injects colored ink particles with swirl and fading additive trails; click bursts, idle auto-demo. 鼠标移动注入彩色墨迹粒子，旋涡扰动加衰减拖尾模拟流体，点击爆发一圈墨花，静止时自动演示。",
+      "files": [
+        {
+          "path": "effects/fluid-cursor/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -472,6 +568,18 @@
       ]
     },
     {
+      "name": "gravity-balls",
+      "type": "registry:component",
+      "title": "重力小球 Gravity Balls",
+      "description": "Glowing physics balls with gravity, wall bounces and elastic collisions; stir with the cursor, click to blast. 彩色发光小球的重力物理场：墙壁反弹、球间弹性碰撞，鼠标拨动、点击爆炸。",
+      "files": [
+        {
+          "path": "effects/gravity-balls/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "highlighter",
       "type": "registry:component",
       "title": "荧光笔划线 Highlighter",
@@ -496,6 +604,18 @@
       ]
     },
     {
+      "name": "hologram-tilt-pro",
+      "type": "registry:component",
+      "title": "全息倾斜卡 Pro Hologram Tilt Pro",
+      "description": "Collectible-style holo card with smoothed 3D tilt, conic rainbow foil, glitter parallax and pointer glare. 稀有卡式全息卡：3D 倾斜平滑跟随，conic 彩虹膜、闪粉噪点与眩光随角度流动。",
+      "files": [
+        {
+          "path": "effects/hologram-tilt-pro/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "horizontal-scroll",
       "type": "registry:component",
       "title": "横向滚动 Horizontal Scroll",
@@ -503,6 +623,18 @@
       "files": [
         {
           "path": "effects/horizontal-scroll/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:component",
+      "title": "图片拖尾 Image Trail",
+      "description": "Gradient cards pop along the cursor path, rotate, scale and float away; distance-throttled spawning, zero external images. 鼠标移动沿途弹出渐变卡片（CSS 渐变加 emoji 代替图片、零外链），旋转缩放后上飘淡出，距离节流生成。",
+      "files": [
+        {
+          "path": "effects/image-trail/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -544,6 +676,18 @@
       ]
     },
     {
+      "name": "liquid-metal",
+      "type": "registry:component",
+      "title": "液态金属 Liquid Metal",
+      "description": "WebGL shader: domain-warped fbm contours with chrome shading; the mouse stirs ripples through the metal. WebGL shader 以 fbm 域扭曲生成噪声等高线，银铬色阶与高光线模拟液态金属，鼠标激起涟漪扰动。",
+      "files": [
+        {
+          "path": "effects/liquid-metal/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "magnetic-button",
       "type": "registry:component",
       "title": "磁吸按钮 Magnetic Button",
@@ -568,6 +712,18 @@
       ]
     },
     {
+      "name": "marquee-wall-3d",
+      "type": "registry:component",
+      "title": "3D 滚动墙 3D Marquee Wall",
+      "description": "Perspective-tilted card wall, alternating columns scroll seamlessly, hover pauses. 多列卡片墙整体透视倾斜，相邻列反向无缝滚动，悬停暂停，零外链图片。",
+      "files": [
+        {
+          "path": "effects/marquee-wall-3d/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "masonry",
       "type": "registry:component",
       "title": "瀑布流 Masonry",
@@ -575,6 +731,18 @@
       "files": [
         {
           "path": "effects/masonry/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "matrix-rain",
+      "type": "registry:component",
+      "title": "代码雨 Matrix Rain",
+      "description": "Falling katakana and digit columns with glowing heads; the cursor brightens and speeds up nearby rain. 假名与数字字符列下落的代码雨，亮白头部渐隐绿尾，鼠标划过点亮加速。",
+      "files": [
+        {
+          "path": "effects/matrix-rain/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -688,6 +856,18 @@
       ]
     },
     {
+      "name": "particle-text",
+      "type": "registry:component",
+      "title": "粒子文字 Particle Text",
+      "description": "Text sampled from an offscreen canvas into glowing particles that scatter from the cursor and spring back into glyphs. 离屏 canvas 采样文字像素生成发光粒子，弹簧回位、鼠标排斥散开，松开后重新聚合成字。",
+      "files": [
+        {
+          "path": "effects/particle-text/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "password-strength",
       "type": "registry:component",
       "title": "密码强度条 Password Strength",
@@ -695,6 +875,18 @@
       "files": [
         {
           "path": "effects/password-strength/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plasma-orb",
+      "type": "registry:component",
+      "title": "等离子光球 Plasma Orb",
+      "description": "Additive-blended plasma orb with churning core blobs, random arcs and orbiting particles that intensify near the cursor. Canvas 加色混合的发光等离子球：内部能量团翻涌、电弧随机窜出、粒子环绕，鼠标靠近时整体增强。",
+      "files": [
+        {
+          "path": "effects/plasma-orb/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -832,6 +1024,18 @@
       ]
     },
     {
+      "name": "ripple-grid",
+      "type": "registry:component",
+      "title": "波纹网格 Ripple Grid",
+      "description": "Canvas dot grid where clicks send colored ripples lighting up dots along the wavefront, with a soft hover glow. Canvas 点阵网格，点击激起彩色波纹扩散点亮沿途的点，鼠标悬停也有微光跟随。",
+      "files": [
+        {
+          "path": "effects/ripple-grid/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "rotating-words",
       "type": "registry:component",
       "title": "轮换词 Rotating Words",
@@ -856,6 +1060,18 @@
       ]
     },
     {
+      "name": "scroll-zoom-hero",
+      "type": "registry:component",
+      "title": "滚动缩放 Hero Scroll Zoom Hero",
+      "description": "Sticky stage driven by scroll progress: the hero headline and glow zoom out and fade while the next section rises in. sticky 舞台加滚动进度计算，Hero 大字与光晕随滚动放大淡出，下一段卡片内容浮现接管。",
+      "files": [
+        {
+          "path": "effects/scroll-zoom-hero/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "scrollspy",
       "type": "registry:component",
       "title": "滚动目录 Scrollspy",
@@ -863,6 +1079,18 @@
       "files": [
         {
           "path": "effects/scrollspy/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shader-aurora-pro",
+      "type": "registry:component",
+      "title": "Shader 极光 Pro Shader Aurora Pro",
+      "description": "WebGL fragment shader: fbm-warped aurora bands over a twinkling starfield, steered by the mouse. WebGL 片元着色器用 fbm 噪声扭曲三条极光带，叠加闪烁星空，鼠标牵引光带升降。",
+      "files": [
+        {
+          "path": "effects/shader-aurora-pro/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -1043,6 +1271,18 @@
       "files": [
         {
           "path": "effects/testimonial-card/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:component",
+      "title": "文字变形 Text Morph",
+      "description": "Glowing headline words morph into each other like liquid via an SVG gooey threshold filter plus blur and scale. 发光大字轮换，SVG gooey 阈值滤镜加 blur/scale 让文字像液体一样融化重组。",
+      "files": [
+        {
+          "path": "effects/text-morph/react.tsx",
           "type": "registry:component"
         }
       ]

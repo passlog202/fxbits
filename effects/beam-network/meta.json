@@ -1,0 +1,18 @@
+{
+  "slug": "beam-network",
+  "nameZh": "光束网络",
+  "nameEn": "Beam Network",
+  "category": "layout",
+  "difficulty": 3,
+  "tags": [
+    "Pro",
+    "SVG",
+    "光束",
+    "节点"
+  ],
+  "deps": [],
+  "mobile": "流畅（SVG 自适应缩放）",
+  "reducedMotion": true,
+  "descriptionZh": "中心枢纽连接八节点的贝塞尔光束网，虚线光流+光点沿路径流动，悬停点亮通路。",
+  "descriptionEn": "Hub-and-spoke bezier beam network with flowing dashes and travelling pulses."
+}

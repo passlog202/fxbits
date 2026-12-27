@@ -1,0 +1,18 @@
+{
+  "slug": "marquee-wall-3d",
+  "nameZh": "3D 滚动墙",
+  "nameEn": "3D Marquee Wall",
+  "category": "layout",
+  "difficulty": 2,
+  "tags": [
+    "Pro",
+    "布局",
+    "滚动",
+    "3D"
+  ],
+  "deps": [],
+  "mobile": "流畅（移动端藏一列）",
+  "reducedMotion": true,
+  "descriptionZh": "多列卡片墙整体透视倾斜，相邻列反向无缝滚动，悬停暂停，零外链图片。",
+  "descriptionEn": "Perspective-tilted card wall, alternating columns scroll seamlessly, hover pauses."
+}

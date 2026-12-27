@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 滚动墙 · fxbits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow:hidden;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:fixed;inset:6vh 0 auto;text-align:center;z-index:2;pointer-events:none;
+         padding:0 20px}
+  h1{font-size:clamp(28px,5vw,48px);margin:0;text-shadow:0 0 30px rgba(80,180,255,.6)}
+  p{color:#9db4d8;margin:8px 0 0}
+  .stage{position:fixed;inset:0;display:grid;place-items:center;
+         perspective:1100px;overflow:hidden}
+  .wall{display:flex;gap:18px;transform:rotateX(16deg) rotateY(-16deg) scale(1.12);
+        transform-style:preserve-3d;
+        -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
+        mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  .col{height:130vh;overflow:hidden}
+  .track{display:flex;flex-direction:column;gap:18px;padding-bottom:18px;
+         animation:roll var(--d) linear infinite;will-change:transform}
+  .col.rev .track{animation-direction:reverse}
+  .stage:hover .track{animation-play-state:paused}
+  @keyframes roll{to{transform:translateY(-50%)}}
+  .card{width:190px;height:240px;border-radius:18px;padding:18px;flex:none;
+        display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+        border:1px solid rgba(255,255,255,.22);
+        box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+  .card b{font-size:21px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+  .card span{color:rgba(255,255,255,.82);font-size:13px;line-height:1.5}
+  .card i{width:38px;height:38px;border-radius:12px;margin-bottom:auto;
+          background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);
+          box-shadow:inset 0 0 18px rgba(255,255,255,.35)}
+  @media (max-width:640px){.col:nth-child(4){display:none}
+    .card{width:150px;height:200px}
+    .wall{transform:rotateX(12deg) rotateY(-10deg) scale(1.08)}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>3D 滚动墙</h1><p>多列反向无缝滚动 · 悬停暂停细看</p></header>
+<div class="stage" id="fx-wall" aria-label="倾斜透视的卡片滚动墙"></div>
+<script>
+  const items=[
+    ['极光背景','渐变光晕缓慢漂移','#2745c9','#7a2ea0'],
+    ['星座连线','星点近距自动连线','#0e4d6e','#38bdf8'],
+    ['点阵地球','球面点阵拖拽旋转','#14532d','#22c55e'],
+    ['光束网络','节点之间光流穿梭','#7c2d12','#f59e0b'],
+    ['玻璃卡片','毛玻璃透光质感','#155e75','#2dd4bf'],
+    ['磁吸按钮','光标靠近被吸住','#581c87','#c084fc'],
+    ['流光边框','高光沿边框巡游','#831843','#f472b6'],
+    ['打字机','逐字敲出文案','#1e3a8a','#60a5fa'],
+    ['翻转卡片','悬停 3D 翻面','#713f12','#facc15'],
+    ['波浪文字','字母依次起伏','#134e4a','#5eead4'],
+    ['粒子爆发','点击炸开彩屑','#7f1d1d','#fb7185'],
+    ['骨架屏','加载占位微光','#334155','#94a3b8']];
+  const wall=document.createElement('div');wall.className='wall';
+  const COLS=4,PER=4;
+  for(let c=0;c<COLS;c++){
+    const col=document.createElement('div');
+    col.className='col'+(c%2?' rev':''); // 相邻列反向
+    const track=document.createElement('div');track.className='track';
+    track.style.setProperty('--d',(26+c*5)+'s');
+    const group=items.slice(c*PER%items.length)
+      .concat(items.slice(0,c*PER%items.length)).slice(0,PER);
+    for(let copy=0;copy<2;copy++) // 内容复制两份，-50% 处无缝衔接
+      for(const [t,s,a,b] of group){
+        const card=document.createElement('div');card.className='card';
+        card.style.background=
+          `radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.35),transparent 55%),`+
+          `linear-gradient(150deg,${a},${b})`;
+        card.innerHTML=`<i></i><b>${t}</b><span>${s}</span>`;
+        track.append(card);
+      }
+    col.append(track);wall.append(col);
+  }
+  document.getElementById('fx-wall').append(wall);
+</script>
+</body></html>

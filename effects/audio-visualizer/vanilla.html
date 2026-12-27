@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音频可视化 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:radial-gradient(900px 640px at 50% 45%,#141c38,#0b0e14 68%);
+       color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  canvas{position:fixed;inset:0}
+  main{position:relative;min-height:100vh;display:flex;flex-direction:column;
+       align-items:center;justify-content:space-between;padding:7vh 24px 6vh;box-sizing:border-box}
+  h1{font-size:clamp(32px,6vw,54px);margin:0;text-align:center;
+     background:linear-gradient(90deg,#38bdf8,#a78bfa,#ff5d8f);
+     -webkit-background-clip:text;background-clip:text;color:transparent}
+  p{color:#9fb0d0;margin:10px 0 0;text-align:center}
+  button{font:inherit;font-weight:700;color:#0b0e14;border:0;border-radius:999px;
+    padding:14px 32px;cursor:pointer;background:linear-gradient(90deg,#38bdf8,#a78bfa);
+    box-shadow:0 0 32px rgba(124,108,255,.55);transition:transform .15s}
+  button:hover{transform:translateY(-2px)} button:active{transform:scale(.96)}
+  #fx-mode{color:#7dd3fc;font-size:14px;margin:0 0 12px;text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <canvas id="fx-av" aria-hidden="true"></canvas>
+  <main><div><h1>音频可视化</h1><p>默认模拟频谱驱动；点按钮开启真实合成音频</p></div>
+  <div><p id="fx-mode">当前模式：模拟频谱（无声）</p>
+  <button id="fx-toggle" type="button">▶ 开启真实音频（合成琶音）</button></div></main>
+<script>
+  const N=72,cv=document.getElementById('fx-av'),ctx=cv.getContext('2d');
+  const btn=document.getElementById('fx-toggle'),mode=document.getElementById('fx-mode');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,visible=true,vals=new Float32Array(N),caps=new Float32Array(N);
+  let ac=null,analyser=null,timer=0,freq=null,step=0;
+  const NOTES=[220,261.63,329.63,392,440,523.25,659.25,783.99]; // A 小调五声琶音
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+  function simulated(t){const beat=Math.exp(-((t*.9)%1)*5); // 每拍低频冲击
+    for(let i=0;i<N;i++){const f=i/N;
+      let v=.34+.26*Math.sin(t*2.1+i*.42)+.18*Math.sin(t*3.7-i*.23)
+           +.3*beat*(1-f)+.12*Math.sin(t*9+i*1.7)*f;
+      vals[i]+=(Math.max(.04,Math.min(1,v))-vals[i])*.35;}}
+  function real(){analyser.getByteFrequencyData(freq);
+    for(let i=0;i<N;i++){const idx=2+Math.floor(Math.pow(i/N,1.6)*96);
+      const v=Math.min(1,freq[idx]/215);
+      vals[i]+= (v-vals[i])*(v>vals[i]?.65:.18);}} // 上升快、回落慢
+  function draw(t){raf=0;t/=1000;
+    if(analyser)real();else simulated(t);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const cx=cv.width/2,cy=cv.height*.52,R=Math.min(cv.width,cv.height)*.21;
+    const bass=(vals[2]+vals[4]+vals[6])/3;
+    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.7);
+    glow.addColorStop(0,`rgba(124,108,255,${.28+bass*.4})`);glow.addColorStop(1,'transparent');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*1.7,0,7);ctx.fill();
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2,v=vals[i];
+      caps[i]=Math.max(v,caps[i]-.006);
+      const len=8+v*R*.95,hue=190+i/N*150;
+      ctx.strokeStyle=`hsl(${hue} 95% ${58+v*22}%)`;ctx.lineWidth=Math.max(3,R*.045);
+      ctx.lineCap='round';ctx.shadowColor=`hsl(${hue} 95% 65%)`;ctx.shadowBlur=14;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+      ctx.lineTo(cx+Math.cos(a)*(R+len),cy+Math.sin(a)*(R+len));ctx.stroke();
+      const cr=R+10+caps[i]*R*.95;                            // 峰值帽
+      ctx.fillStyle='#fff';ctx.beginPath();
+      ctx.arc(cx+Math.cos(a)*cr,cy+Math.sin(a)*cr,2.2,0,7);ctx.fill();}
+    ctx.shadowBlur=0;
+    ctx.beginPath();ctx.arc(cx,cy,R*(.72+bass*.14),0,7);    // 中央脉冲圆
+    ctx.fillStyle='rgba(13,18,36,.92)';ctx.fill();
+    ctx.strokeStyle='rgba(160,190,255,.5)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle='#e6e9f0';ctx.font=`${R*.42}px system-ui`;ctx.textAlign='center';
+    ctx.textBaseline='middle';ctx.fillText('♪',cx,cy+2);
+    if(visible&&!reduced)raf=requestAnimationFrame(draw);}
+  function note(){const t=ac.currentTime,osc=ac.createOscillator(),g=ac.createGain();
+    osc.type=step%8<4?'triangle':'sine';
+    osc.frequency.value=NOTES[[0,2,4,5,7,5,4,2][step%8]]*(step%16>=8?2:1);step++;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);
+    g.gain.exponentialRampToValueAtTime(.001,t+.55);
+    osc.connect(g);g.connect(analyser);osc.start(t);osc.stop(t+.6);
+    osc.onended=()=>{osc.disconnect();g.disconnect();};}
+  async function toggle(){ // 音频只能由用户手势启动
+    if(ac){clearInterval(timer);await ac.close();ac=analyser=null;
+      btn.textContent='▶ 开启真实音频（合成琶音）';
+      mode.textContent='当前模式：模拟频谱（无声）';return;}
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    analyser=ac.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+    const master=ac.createGain();master.gain.value=.16;
+    analyser.connect(master);master.connect(ac.destination);
+    freq=new Uint8Array(analyser.frequencyBinCount);
+    await ac.resume();note();timer=setInterval(note,215);
+    btn.textContent='⏸ 停止真实音频';
+    mode.textContent='当前模式：真实音频（WebAudio 合成 + AnalyserNode）';}
+  btn.addEventListener('click',toggle);
+  resize();addEventListener('resize',resize);
+  if(reduced){simulated(1.2);draw(1200);mode.textContent='当前模式：模拟频谱（已按减少动态静止）';}
+  else{raf=requestAnimationFrame(draw);
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;
+      cancelAnimationFrame(raf);raf=0;
+      if(visible)raf=requestAnimationFrame(draw);}).observe(cv);}
+</script>
+</body></html>

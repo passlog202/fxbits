@@ -1,0 +1,19 @@
+{
+  "category": "feedback",
+  "deps": [],
+  "descriptionEn": "Circular glowing spectrum bars driven by simulated data, or real WebAudio arpeggio analysis after a click.",
+  "descriptionZh": "环形发光频谱柱：默认模拟数据驱动，按钮开启 WebAudio 合成琶音的真实频谱。",
+  "difficulty": 3,
+  "mobile": "流畅（环形自适应）",
+  "nameEn": "Audio Visualizer",
+  "nameZh": "音频可视化",
+  "reducedMotion": true,
+  "slug": "audio-visualizer",
+  "tags": [
+    "Pro",
+    "Canvas",
+    "WebAudio",
+    "频谱",
+    "音乐"
+  ]
+}

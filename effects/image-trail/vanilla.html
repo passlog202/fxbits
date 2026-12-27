@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片拖尾 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;overflow:hidden;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .glow{position:fixed;inset:0;background:
+    radial-gradient(50vmax 50vmax at 50% 45%,rgba(39,69,201,.32),transparent 65%)}
+  main{min-height:100vh;display:grid;place-items:center;position:relative;text-align:center;
+    pointer-events:none;padding:20px}
+  h1{font-size:clamp(34px,7vw,64px);margin:0 0 10px;
+    text-shadow:0 0 32px rgba(110,150,255,.65)}
+  p{color:#9aa3b8;margin:0}
+  /* 拖尾卡片:渐变+emoji 代替图片,零外链 */
+  .card{position:fixed;width:118px;height:148px;border-radius:18px;z-index:5;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    pointer-events:none;border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(120,150,255,.35);
+    will-change:transform,opacity}
+  .card .ic{font-size:46px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+  .card b{font-size:15px;letter-spacing:.15em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  @media (prefers-reduced-motion: reduce){.card{display:none}}
+</style></head><body>
+  <div class="glow"></div>
+  <main><div><h1>图片拖尾</h1><p>移动鼠标(或手指滑动),沿途会弹出渐变卡片</p></div></main>
+<script>
+  const ITEMS=[ // [emoji,文案,渐变]
+    ['🚀','起飞','linear-gradient(150deg,#2745c9,#7a2ea0)'],
+    ['🌌','星河','linear-gradient(150deg,#0e2a6e,#0e6e6e)'],
+    ['🔥','热浪','linear-gradient(150deg,#ff5f3c,#ff2e7e)'],
+    ['🌿','森息','linear-gradient(150deg,#0e6e4e,#8ac926)'],
+    ['🍑','蜜桃','linear-gradient(150deg,#ff9e7e,#ff5f9e)'],
+    ['⚡','电光','linear-gradient(150deg,#ffb340,#ff5f3c)'],
+    ['🪐','轨道','linear-gradient(150deg,#3a2ea0,#2745c9)'],
+    ['❄️','极光','linear-gradient(150deg,#0e6e6e,#3cc8ff)']];
+  const GAP=78,MAX=22; // 生成间距(px)/同屏上限
+  let lastX=-999,lastY=-999,seq=0;
+  function spawn(x,y){
+    if(document.querySelectorAll('.card').length>=MAX)return;
+    const [ic,label,bg]=ITEMS[seq++%ITEMS.length];
+    const el=document.createElement('div');
+    el.className='card';el.style.background=bg;
+    el.style.left=(x-59)+'px';el.style.top=(y-74)+'px';
+    el.innerHTML=`<span class="ic">${ic}</span><b>${label}</b>`;
+    document.body.appendChild(el);
+    const rot=(Math.random()-.5)*36,drift=(Math.random()-.5)*70;
+    el.animate([ // 弹出→悬停→上飘淡出,WAAPI 播完自删
+      {transform:`rotate(${rot*.4}deg) scale(.45)`,opacity:0},
+      {transform:`rotate(${rot}deg) scale(1.06)`,opacity:1,offset:.22},
+      {transform:`rotate(${rot}deg) scale(1) translateY(-14px)`,opacity:1,offset:.55},
+      {transform:`rotate(${rot*1.25}deg) scale(.88) translate(${drift}px,-84px)`,opacity:0}
+    ],{duration:1150,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>el.remove();}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    addEventListener('pointermove',e=>{
+      const dx=e.clientX-lastX,dy=e.clientY-lastY;
+      if(dx*dx+dy*dy<GAP*GAP)return; // 距离节流:移够 GAP 才生成下一张
+      lastX=e.clientX;lastY=e.clientY;spawn(e.clientX,e.clientY);},
+      {passive:true});}
+</script>
+</body></html>
