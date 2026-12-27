@@ -28,14 +28,15 @@ footer{text-align:center;color:#66738c;padding:0 16px 48px;font-size:13px}
 <p class="sub">优美高效的前端效果 · 零构建 · 单文件复制即用 · 中文讲清原理<br>
 Beautiful effects, zero build. Copy, paste, understand.</p></header>
 <div style="text-align:center;padding:0 16px 14px"><input id="q" type="search" placeholder="搜效果：星空 / button / 卡片" style="width:min(420px,90vw);padding:10px 16px;border-radius:999px;border:1px solid #26304a;background:#121722;color:#e6e9f0"></div>
-<nav class="filters"><button class="on" data-f="all">全部 120</button><button data-f="nav">导航 12</button><button data-f="background">背景 20</button><button data-f="button">按钮 12</button><button data-f="feedback">反馈 5</button><button data-f="image">图片 5</button><button data-f="loading">加载 8</button><button data-f="layout">布局 5</button><button data-f="text">文字 16</button><button data-f="card">卡片 15</button><button data-f="form">表单 6</button><button data-f="cursor">鼠标 8</button><button data-f="scroll">滚动 8</button></nav>
+<nav class="filters" id="catFilters"><button class="on" data-f="all">全部 120</button><button data-f="nav">导航 12</button><button data-f="background">背景 20</button><button data-f="button">按钮 12</button><button data-f="feedback">反馈 5</button><button data-f="image">图片 5</button><button data-f="loading">加载 8</button><button data-f="layout">布局 5</button><button data-f="text">文字 16</button><button data-f="card">卡片 15</button><button data-f="form">表单 6</button><button data-f="cursor">鼠标 8</button><button data-f="scroll">滚动 8</button></nav>
+<nav class="filters" id="styleFilters"><button class="on" data-s="all">全部风格</button><button data-s="aurora">极光渐变 10</button><button data-s="glass">玻璃拟态 8</button><button data-s="cyberpunk">赛博霓虹 13</button><button data-s="terminal">终端黑客 4</button><button data-s="kinetic-type">动态排版 10</button><button data-s="particle">粒子物理 12</button><button data-s="spatial-3d">3D空间 9</button><button data-s="minimal">极简扁平 43</button><button data-s="button-fx">按钮光效 4</button><button data-s="loader">加载动效 4</button><button data-s="geometry">线条几何 3</button></nav>
 <main class="grid">
-<article class="card" data-cat="nav" data-search="手风琴 Accordion 导航 折叠">
+<article class="card" data-cat="nav" data-style="minimal" data-search="手风琴 Accordion 导航 折叠">
   <iframe loading="lazy" src="effects/accordion/vanilla.html" title="Accordion"></iframe>
   <div class="body">
     <h3>手风琴 <span>Accordion</span></h3>
     <p>展开收起丝滑过渡不用量高度，箭头旋转。FAQ 列表的标准件。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/accordion/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/accordion/prompt.md', this)">复制 AI 提示词</button>
@@ -44,12 +45,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="流光渐变背景 Animated Gradient 背景 纯CSS">
+<article class="card" data-cat="background" data-style="aurora" data-search="流光渐变背景 Animated Gradient 背景 纯CSS">
   <iframe loading="lazy" src="effects/animated-gradient/vanilla.html" title="Animated Gradient"></iframe>
   <div class="body">
     <h3>流光渐变背景 <span>Animated Gradient</span></h3>
     <p>大尺寸渐变缓慢流动变色，最省事的高级感背景，一段 CSS 搞定。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极光渐变 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/animated-gradient/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/animated-gradient/prompt.md', this)">复制 AI 提示词</button>
@@ -58,12 +59,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="箭头滑动按钮 Arrow Button 按钮 纯CSS 悬停">
+<article class="card" data-cat="button" data-style="minimal" data-search="箭头滑动按钮 Arrow Button 按钮 纯CSS 悬停">
   <iframe loading="lazy" src="effects/arrow-button/vanilla.html" title="Arrow Button"></iframe>
   <div class="body">
     <h3>箭头滑动按钮 <span>Arrow Button</span></h3>
     <p>悬停时箭头滑入、文字让位，克制又有设计感的链接按钮。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/arrow-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/arrow-button/prompt.md', this)">复制 AI 提示词</button>
@@ -72,12 +73,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="feedback" data-search="音频可视化 Audio Visualizer Pro Canvas WebAudio 频谱 音乐">
+<article class="card" data-cat="feedback" data-style="particle" data-search="音频可视化 Audio Visualizer Pro Canvas WebAudio 频谱 音乐">
   <iframe loading="lazy" src="effects/audio-visualizer/vanilla.html" title="Audio Visualizer"></iframe>
   <div class="body">
     <h3>音频可视化 <span>Audio Visualizer</span></h3>
     <p>环形发光频谱柱：默认模拟数据驱动，按钮开启 WebAudio 合成琶音的真实频谱。</p>
-    <p class="meta">难度 ●●● · feedback · 移动端 流畅（环形自适应）</p>
+    <p class="meta">难度 ●●● · 粒子物理 · 移动端 流畅（环形自适应）</p>
     <div class="row">
       <button onclick="copyFile('effects/audio-visualizer/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/audio-visualizer/prompt.md', this)">复制 AI 提示词</button>
@@ -86,12 +87,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="极光背景 Aurora Background 背景 渐变 纯CSS">
+<article class="card" data-cat="background" data-style="aurora" data-search="极光背景 Aurora Background 背景 渐变 纯CSS">
   <iframe loading="lazy" src="effects/aurora-background/vanilla.html" title="Aurora Background"></iframe>
   <div class="body">
     <h3>极光背景 <span>Aurora Background</span></h3>
     <p>几团彩色光晕缓慢漂移的极光背景，纯 CSS 模糊+动画，零 JS。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极光渐变 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/aurora-background/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/aurora-background/prompt.md', this)">复制 AI 提示词</button>
@@ -100,12 +101,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="image" data-search="头像堆叠 Avatar Stack 图片 社交 纯CSS">
+<article class="card" data-cat="image" data-style="minimal" data-search="头像堆叠 Avatar Stack 图片 社交 纯CSS">
   <iframe loading="lazy" src="effects/avatar-stack/vanilla.html" title="Avatar Stack"></iframe>
   <div class="body">
     <h3>头像堆叠 <span>Avatar Stack</span></h3>
     <p>重叠的头像组，悬停时扇形展开，末尾溢出计数徽章。</p>
-    <p class="meta">难度 ●○○ · image · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/avatar-stack/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/avatar-stack/prompt.md', this)">复制 AI 提示词</button>
@@ -114,12 +115,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="回到顶部 Back To Top 按钮 滚动 进度">
+<article class="card" data-cat="button" data-style="minimal" data-search="回到顶部 Back To Top 按钮 滚动 进度">
   <iframe loading="lazy" src="effects/back-to-top/vanilla.html" title="Back To Top"></iframe>
   <div class="body">
     <h3>回到顶部 <span>Back To Top</span></h3>
     <p>滚过一屏右下角浮现，圆环显示阅读进度，点一下平滑回顶。</p>
-    <p class="meta">难度 ●●○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/back-to-top/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/back-to-top/prompt.md', this)">复制 AI 提示词</button>
@@ -128,12 +129,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="条形加载 Bar Loader 加载 纯CSS">
+<article class="card" data-cat="loading" data-style="loader" data-search="条形加载 Bar Loader 加载 纯CSS">
   <iframe loading="lazy" src="effects/bar-loader/vanilla.html" title="Bar Loader"></iframe>
   <div class="body">
     <h3>条形加载 <span>Bar Loader</span></h3>
     <p>五根柱子像均衡器一样起伏，音乐和数据类产品的加载脸。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 加载动效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/bar-loader/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/bar-loader/prompt.md', this)">复制 AI 提示词</button>
@@ -142,12 +143,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="光束背景 Beam Background 背景 纯CSS 氛围">
+<article class="card" data-cat="background" data-style="aurora" data-search="光束背景 Beam Background 背景 纯CSS 氛围">
   <iframe loading="lazy" src="effects/beam-background/vanilla.html" title="Beam Background"></iframe>
   <div class="body">
     <h3>光束背景 <span>Beam Background</span></h3>
     <p>几道斜光束从顶部缓慢扫过，像舞台追光洒进页面。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅，光束减弱</p>
+    <p class="meta">难度 ●●○ · 极光渐变 · 移动端 流畅，光束减弱</p>
     <div class="row">
       <button onclick="copyFile('effects/beam-background/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/beam-background/prompt.md', this)">复制 AI 提示词</button>
@@ -156,12 +157,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="layout" data-search="光束网络 Beam Network Pro SVG 光束 节点">
+<article class="card" data-cat="layout" data-style="cyberpunk" data-search="光束网络 Beam Network Pro SVG 光束 节点">
   <iframe loading="lazy" src="effects/beam-network/vanilla.html" title="Beam Network"></iframe>
   <div class="body">
     <h3>光束网络 <span>Beam Network</span></h3>
     <p>中心枢纽连接八节点的贝塞尔光束网，虚线光流+光点沿路径流动，悬停点亮通路。</p>
-    <p class="meta">难度 ●●● · layout · 移动端 流畅（SVG 自适应缩放）</p>
+    <p class="meta">难度 ●●● · 赛博霓虹 · 移动端 流畅（SVG 自适应缩放）</p>
     <div class="row">
       <button onclick="copyFile('effects/beam-network/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/beam-network/prompt.md', this)">复制 AI 提示词</button>
@@ -170,12 +171,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="image" data-search="前后对比滑杆 Before After Slider 图片 拖拽">
+<article class="card" data-cat="image" data-style="minimal" data-search="前后对比滑杆 Before After Slider 图片 拖拽">
   <iframe loading="lazy" src="effects/before-after/vanilla.html" title="Before After Slider"></iframe>
   <div class="body">
     <h3>前后对比滑杆 <span>Before After Slider</span></h3>
     <p>拖动分隔线对比处理前后，clip-path 裁剪上层。修图与设计对比神器。</p>
-    <p class="meta">难度 ●●○ · image · 移动端 触摸可拖</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 触摸可拖</p>
     <div class="row">
       <button onclick="copyFile('effects/before-after/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/before-after/prompt.md', this)">复制 AI 提示词</button>
@@ -184,12 +185,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="layout" data-search="Bento网格 Bento Grid 布局 落地页 纯CSS">
+<article class="card" data-cat="layout" data-style="minimal" data-search="Bento网格 Bento Grid 布局 落地页 纯CSS">
   <iframe loading="lazy" src="effects/bento-grid/vanilla.html" title="Bento Grid"></iframe>
   <div class="body">
     <h3>Bento网格 <span>Bento Grid</span></h3>
     <p>苹果式 Bento 便当格：大小格拼贴讲功能，hover 微光描边。</p>
-    <p class="meta">难度 ●○○ · layout · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/bento-grid/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/bento-grid/prompt.md', this)">复制 AI 提示词</button>
@@ -198,12 +199,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="模糊浮现字 Blur Reveal 标题 入场">
+<article class="card" data-cat="text" data-style="minimal" data-search="模糊浮现字 Blur Reveal 标题 入场">
   <iframe loading="lazy" src="effects/blur-reveal/vanilla.html" title="Blur Reveal"></iframe>
   <div class="body">
     <h3>模糊浮现字 <span>Blur Reveal</span></h3>
     <p>文字从模糊中浮现清晰，AI 产品官网最爱的入场方式。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/blur-reveal/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/blur-reveal/prompt.md', this)">复制 AI 提示词</button>
@@ -212,12 +213,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="边框流光卡 Border Beam Card 卡片 纯CSS">
+<article class="card" data-cat="card" data-style="cyberpunk" data-search="边框流光卡 Border Beam Card 卡片 纯CSS">
   <iframe loading="lazy" src="effects/border-beam/vanilla.html" title="Border Beam Card"></iframe>
   <div class="body">
     <h3>边框流光卡 <span>Border Beam Card</span></h3>
     <p>一道光沿卡片边框循环跑动，定价卡和推荐卡的点睛之笔。</p>
-    <p class="meta">难度 ●●○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 赛博霓虹 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/border-beam/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/border-beam/prompt.md', this)">复制 AI 提示词</button>
@@ -226,12 +227,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="底部导航 Bottom Nav 导航 移动端 指示器">
+<article class="card" data-cat="nav" data-style="minimal" data-search="底部导航 Bottom Nav 导航 移动端 指示器">
   <iframe loading="lazy" src="effects/bottom-nav/vanilla.html" title="Bottom Nav"></iframe>
   <div class="body">
     <h3>底部导航 <span>Bottom Nav</span></h3>
     <p>移动端底部导航，选中胶囊指示器滑动跟随，图标轻微弹跳。</p>
-    <p class="meta">难度 ●○○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/bottom-nav/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/bottom-nav/prompt.md', this)">复制 AI 提示词</button>
@@ -240,12 +241,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="气泡上升 Bubbles 背景 纯CSS">
+<article class="card" data-cat="background" data-style="particle" data-search="气泡上升 Bubbles 背景 纯CSS">
   <iframe loading="lazy" src="effects/bubbles/vanilla.html" title="Bubbles"></iframe>
   <div class="body">
     <h3>气泡上升 <span>Bubbles</span></h3>
     <p>气泡摇摇晃晃升起，纯 CSS 多气泡不同节奏，水族感拉满。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 粒子物理 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/bubbles/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/bubbles/prompt.md', this)">复制 AI 提示词</button>
@@ -254,12 +255,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="拖拽卡片堆 Card Stack Fan Pro 卡片 拖拽 手势">
+<article class="card" data-cat="card" data-style="spatial-3d" data-search="拖拽卡片堆 Card Stack Fan Pro 卡片 拖拽 手势">
   <iframe loading="lazy" src="effects/card-stack-fan/vanilla.html" title="Card Stack Fan"></iframe>
   <div class="body">
     <h3>拖拽卡片堆 <span>Card Stack Fan</span></h3>
     <p>扇形卡片堆，顶卡可拖拽甩出循环，轻拖松手弹性回位。</p>
-    <p class="meta">难度 ●●● · card · 移动端 流畅（触摸拖拽）</p>
+    <p class="meta">难度 ●●● · 3D空间 · 移动端 流畅（触摸拖拽）</p>
     <div class="row">
       <button onclick="copyFile('effects/card-stack-fan/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/card-stack-fan/prompt.md', this)">复制 AI 提示词</button>
@@ -268,12 +269,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="image" data-search="轮播图 Carousel 图片 自动播放 键盘">
+<article class="card" data-cat="image" data-style="minimal" data-search="轮播图 Carousel 图片 自动播放 键盘">
   <iframe loading="lazy" src="effects/carousel/vanilla.html" title="Carousel"></iframe>
   <div class="body">
     <h3>轮播图 <span>Carousel</span></h3>
     <p>自动轮播：轨道平移、圆点指示、左右箭头，悬停暂停，键盘可控。</p>
-    <p class="meta">难度 ●●○ · image · 移动端 触摸滑动</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 触摸滑动</p>
     <div class="row">
       <button onclick="copyFile('effects/carousel/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/carousel/prompt.md', this)">复制 AI 提示词</button>
@@ -282,12 +283,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="勾选动画 Checkbox Check 表单 复选框 SVG">
+<article class="card" data-cat="form" data-style="minimal" data-search="勾选动画 Checkbox Check 表单 复选框 SVG">
   <iframe loading="lazy" src="effects/checkbox-check/vanilla.html" title="Checkbox Check"></iframe>
   <div class="body">
     <h3>勾选动画 <span>Checkbox Check</span></h3>
     <p>点选时对勾一笔描出来，方框同步填色，同意协议也要有仪式感。</p>
-    <p class="meta">难度 ●○○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/checkbox-check/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/checkbox-check/prompt.md', this)">复制 AI 提示词</button>
@@ -296,12 +297,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="点击粒子迸发 Click Burst 鼠标 Canvas 庆祝">
+<article class="card" data-cat="cursor" data-style="particle" data-search="点击粒子迸发 Click Burst 鼠标 Canvas 庆祝">
   <iframe loading="lazy" src="effects/click-burst/vanilla.html" title="Click Burst"></iframe>
   <div class="body">
     <h3>点击粒子迸发 <span>Click Burst</span></h3>
     <p>点击处迸发一圈小粒子，点赞/完成/庆祝时刻的反馈。</p>
-    <p class="meta">难度 ●●○ · cursor · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/click-burst/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/click-burst/prompt.md', this)">复制 AI 提示词</button>
@@ -310,12 +311,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="命令面板 Command Palette Pro 导航 搜索 键盘">
+<article class="card" data-cat="nav" data-style="glass" data-search="命令面板 Command Palette Pro 导航 搜索 键盘">
   <iframe loading="lazy" src="effects/command-palette/vanilla.html" title="Command Palette"></iframe>
   <div class="body">
     <h3>命令面板 <span>Command Palette</span></h3>
     <p>⌘K 唤起毛玻璃命令面板，模糊搜索、方向键选择、回车执行有 toast 反馈。</p>
-    <p class="meta">难度 ●●● · nav · 移动端 流畅（面板自适应宽度）</p>
+    <p class="meta">难度 ●●● · 玻璃拟态 · 移动端 流畅（面板自适应宽度）</p>
     <div class="row">
       <button onclick="copyFile('effects/command-palette/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/command-palette/prompt.md', this)">复制 AI 提示词</button>
@@ -324,12 +325,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="庆祝纸屑 Confetti 庆祝 Canvas">
+<article class="card" data-cat="background" data-style="particle" data-search="庆祝纸屑 Confetti 庆祝 Canvas">
   <iframe loading="lazy" src="effects/confetti/vanilla.html" title="Confetti"></iframe>
   <div class="body">
     <h3>庆祝纸屑 <span>Confetti</span></h3>
     <p>点击任意处爆发彩色纸屑，带旋转翻面，庆祝时刻专用。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/confetti/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/confetti/prompt.md', this)">复制 AI 提示词</button>
@@ -338,12 +339,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="feedback" data-search="五彩纸屑炮 Confetti Cannon Pro Canvas 粒子 物理 庆祝">
+<article class="card" data-cat="feedback" data-style="particle" data-search="五彩纸屑炮 Confetti Cannon Pro Canvas 粒子 物理 庆祝">
   <iframe loading="lazy" src="effects/confetti-cannon/vanilla.html" title="Confetti Cannon"></iframe>
   <div class="body">
     <h3>五彩纸屑炮 <span>Confetti Cannon</span></h3>
     <p>点击双炮齐发五彩纸屑，重力+空气阻力+翻转飘摆的物理粒子庆祝效果。</p>
-    <p class="meta">难度 ●●○ · feedback · 移动端 流畅（纸屑减半）</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 流畅（纸屑减半）</p>
     <div class="row">
       <button onclick="copyFile('effects/confetti-cannon/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/confetti-cannon/prompt.md', this)">复制 AI 提示词</button>
@@ -352,12 +353,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="星座连线 Constellation 背景 Canvas">
+<article class="card" data-cat="background" data-style="cyberpunk" data-search="星座连线 Constellation 背景 Canvas">
   <iframe loading="lazy" src="effects/constellation/vanilla.html" title="Constellation"></iframe>
   <div class="body">
     <h3>星座连线 <span>Constellation</span></h3>
     <p>星点漂移、近点自动连线，科技感背景天花板，离屏暂停。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（点数封顶）</p>
+    <p class="meta">难度 ●●○ · 赛博霓虹 · 移动端 流畅（点数封顶）</p>
     <div class="row">
       <button onclick="copyFile('effects/constellation/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/constellation/prompt.md', this)">复制 AI 提示词</button>
@@ -366,12 +367,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="复制反馈按钮 Copy Button 按钮 反馈">
+<article class="card" data-cat="button" data-style="minimal" data-search="复制反馈按钮 Copy Button 按钮 反馈">
   <iframe loading="lazy" src="effects/copy-button/vanilla.html" title="Copy Button"></iframe>
   <div class="body">
     <h3>复制反馈按钮 <span>Copy Button</span></h3>
     <p>点一下复制文本，按钮变勾显示已复制，1.6 秒后恢复。代码块标配。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/copy-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/copy-button/prompt.md', this)">复制 AI 提示词</button>
@@ -380,12 +381,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="数字滚动 Count Up 数据 入场">
+<article class="card" data-cat="text" data-style="minimal" data-search="数字滚动 Count Up 数据 入场">
   <iframe loading="lazy" src="effects/count-up/vanilla.html" title="Count Up"></iframe>
   <div class="body">
     <h3>数字滚动 <span>Count Up</span></h3>
     <p>数字从 0 滚动到目标值，数据展示页的经典款，缓动收尾不生硬。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/count-up/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/count-up/prompt.md', this)">复制 AI 提示词</button>
@@ -394,12 +395,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="光标光晕 Cursor Glow 鼠标 氛围">
+<article class="card" data-cat="cursor" data-style="cyberpunk" data-search="光标光晕 Cursor Glow 鼠标 氛围">
   <iframe loading="lazy" src="effects/cursor-glow/vanilla.html" title="Cursor Glow"></iframe>
   <div class="body">
     <h3>光标光晕 <span>Cursor Glow</span></h3>
     <p>一团柔光跟随鼠标，整站氛围感。混合模式让光只提亮不遮字。</p>
-    <p class="meta">难度 ●○○ · cursor · 移动端 触屏关闭</p>
+    <p class="meta">难度 ●○○ · 赛博霓虹 · 移动端 触屏关闭</p>
     <div class="row">
       <button onclick="copyFile('effects/cursor-glow/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/cursor-glow/prompt.md', this)">复制 AI 提示词</button>
@@ -408,12 +409,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="自定义光标 Custom Cursor 鼠标 氛围">
+<article class="card" data-cat="cursor" data-style="particle" data-search="自定义光标 Custom Cursor 鼠标 氛围">
   <iframe loading="lazy" src="effects/custom-cursor/vanilla.html" title="Custom Cursor"></iframe>
   <div class="body">
     <h3>自定义光标 <span>Custom Cursor</span></h3>
     <p>圆点+圆环双层光标，圆环惯性跟随，悬停可点元素时放大。</p>
-    <p class="meta">难度 ●●○ · cursor · 移动端 触屏关闭</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 触屏关闭</p>
     <div class="row">
       <button onclick="copyFile('effects/custom-cursor/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/custom-cursor/prompt.md', this)">复制 AI 提示词</button>
@@ -422,12 +423,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="程序坞 Dock 导航 macOS 鼠标互动">
+<article class="card" data-cat="nav" data-style="glass" data-search="程序坞 Dock 导航 macOS 鼠标互动">
   <iframe loading="lazy" src="effects/dock/vanilla.html" title="Dock"></iframe>
   <div class="body">
     <h3>程序坞 <span>Dock</span></h3>
     <p>macOS 式程序坞：鼠标靠近的图标放大，邻居按距离联动隆起。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 触屏静态排列</p>
+    <p class="meta">难度 ●●○ · 玻璃拟态 · 移动端 触屏静态排列</p>
     <div class="row">
       <button onclick="copyFile('effects/dock/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dock/prompt.md', this)">复制 AI 提示词</button>
@@ -436,12 +437,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="点阵地球 Dot Globe Pro 背景 Canvas 3D">
+<article class="card" data-cat="background" data-style="cyberpunk" data-search="点阵地球 Dot Globe Pro 背景 Canvas 3D">
   <iframe loading="lazy" src="effects/dot-globe/vanilla.html" title="Dot Globe"></iframe>
   <div class="body">
     <h3>点阵地球 <span>Dot Globe</span></h3>
     <p>经纬点阵球面 3D 投影旋转，背面点淡出，可拖拽带惯性，离屏暂停。</p>
-    <p class="meta">难度 ●●● · background · 移动端 流畅（移动端点阵降密）</p>
+    <p class="meta">难度 ●●● · 赛博霓虹 · 移动端 流畅（移动端点阵降密）</p>
     <div class="row">
       <button onclick="copyFile('effects/dot-globe/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dot-globe/prompt.md', this)">复制 AI 提示词</button>
@@ -450,12 +451,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="点阵波纹 Dot Grid Wave 背景 Canvas 鼠标互动">
+<article class="card" data-cat="background" data-style="geometry" data-search="点阵波纹 Dot Grid Wave 背景 Canvas 鼠标互动">
   <iframe loading="lazy" src="effects/dot-grid/vanilla.html" title="Dot Grid Wave"></iframe>
   <div class="body">
     <h3>点阵波纹 <span>Dot Grid Wave</span></h3>
     <p>鼠标经过时点阵像水波一样起伏。Canvas 绘制，离屏自动暂停。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（点数自适应）</p>
+    <p class="meta">难度 ●●○ · 线条几何 · 移动端 流畅（点数自适应）</p>
     <div class="row">
       <button onclick="copyFile('effects/dot-grid/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dot-grid/prompt.md', this)">复制 AI 提示词</button>
@@ -464,12 +465,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="三点跳动加载 Dots Loader 加载 纯CSS">
+<article class="card" data-cat="loading" data-style="loader" data-search="三点跳动加载 Dots Loader 加载 纯CSS">
   <iframe loading="lazy" src="effects/dots-loader/vanilla.html" title="Dots Loader"></iframe>
   <div class="body">
     <h3>三点跳动加载 <span>Dots Loader</span></h3>
     <p>三个圆点依次弹跳，落地带小阴影。聊天打字与加载等待的经典款。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 加载动效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/dots-loader/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dots-loader/prompt.md', this)">复制 AI 提示词</button>
@@ -478,12 +479,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="下载进度按钮 Download Button 按钮 进度 反馈">
+<article class="card" data-cat="button" data-style="minimal" data-search="下载进度按钮 Download Button 按钮 进度 反馈">
   <iframe loading="lazy" src="effects/download-button/vanilla.html" title="Download Button"></iframe>
   <div class="body">
     <h3>下载进度按钮 <span>Download Button</span></h3>
     <p>点下变进度条填充，百分比走完变对勾，下载状态一目了然。</p>
-    <p class="meta">难度 ●●○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/download-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/download-button/prompt.md', this)">复制 AI 提示词</button>
@@ -492,12 +493,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="下拉菜单 Dropdown Menu 导航 菜单 键盘">
+<article class="card" data-cat="nav" data-style="minimal" data-search="下拉菜单 Dropdown Menu 导航 菜单 键盘">
   <iframe loading="lazy" src="effects/dropdown-menu/vanilla.html" title="Dropdown Menu"></iframe>
   <div class="body">
     <h3>下拉菜单 <span>Dropdown Menu</span></h3>
     <p>点击展开的下拉菜单，淡入下移入场，Esc 与点外部关闭，箭头旋转。</p>
-    <p class="meta">难度 ●○○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/dropdown-menu/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dropdown-menu/prompt.md', this)">复制 AI 提示词</button>
@@ -506,12 +507,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="灵动岛 Dynamic Island Pro 导航 弹性动画 状态切换">
+<article class="card" data-cat="nav" data-style="glass" data-search="灵动岛 Dynamic Island Pro 导航 弹性动画 状态切换">
   <iframe loading="lazy" src="effects/dynamic-island/vanilla.html" title="Dynamic Island"></iframe>
   <div class="body">
     <h3>灵动岛 <span>Dynamic Island</span></h3>
     <p>顶部黑色胶囊在音乐播放、来电、计时三种状态间弹性展开收起变形，点击或定时自动切换。</p>
-    <p class="meta">难度 ●●● · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●●● · 玻璃拟态 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/dynamic-island/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/dynamic-island/prompt.md', this)">复制 AI 提示词</button>
@@ -520,12 +521,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="feedback" data-search="错误抖动 Error Shake 反馈 错误 表单">
+<article class="card" data-cat="feedback" data-style="minimal" data-search="错误抖动 Error Shake 反馈 错误 表单">
   <iframe loading="lazy" src="effects/error-shake/vanilla.html" title="Error Shake"></iframe>
   <div class="body">
     <h3>错误抖动 <span>Error Shake</span></h3>
     <p>填错提交时输入框左右抖、边框变红，错误提示同步出现。</p>
-    <p class="meta">难度 ●○○ · feedback · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/error-shake/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/error-shake/prompt.md', this)">复制 AI 提示词</button>
@@ -534,12 +535,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="3D翻转卡 Flip Card 卡片 3D 点击">
+<article class="card" data-cat="card" data-style="spatial-3d" data-search="3D翻转卡 Flip Card 卡片 3D 点击">
   <iframe loading="lazy" src="effects/flip-card/vanilla.html" title="Flip Card"></iframe>
   <div class="body">
     <h3>3D翻转卡 <span>Flip Card</span></h3>
     <p>卡片 3D 翻面，正面看卖点、背面看细节，悬停或点击翻转。</p>
-    <p class="meta">难度 ●●○ · card · 移动端 点击翻面</p>
+    <p class="meta">难度 ●●○ · 3D空间 · 移动端 点击翻面</p>
     <div class="row">
       <button onclick="copyFile('effects/flip-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/flip-card/prompt.md', this)">复制 AI 提示词</button>
@@ -548,12 +549,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="浮动标签输入框 Floating Label Input 表单 输入框 纯CSS">
+<article class="card" data-cat="form" data-style="minimal" data-search="浮动标签输入框 Floating Label Input 表单 输入框 纯CSS">
   <iframe loading="lazy" src="effects/floating-label/vanilla.html" title="Floating Label Input"></iframe>
   <div class="body">
     <h3>浮动标签输入框 <span>Floating Label Input</span></h3>
     <p>标签平时在框里当占位，聚焦或有内容时缩小浮到边框上。</p>
-    <p class="meta">难度 ●○○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/floating-label/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/floating-label/prompt.md', this)">复制 AI 提示词</button>
@@ -562,12 +563,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="流体拖尾 Fluid Cursor 光标 Pro Canvas 流体 粒子">
+<article class="card" data-cat="cursor" data-style="particle" data-search="流体拖尾 Fluid Cursor 光标 Pro Canvas 流体 粒子">
   <iframe loading="lazy" src="effects/fluid-cursor/vanilla.html" title="Fluid Cursor"></iframe>
   <div class="body">
     <h3>流体拖尾 <span>Fluid Cursor</span></h3>
     <p>鼠标移动注入彩色墨迹粒子，旋涡扰动加衰减拖尾模拟流体，点击爆发一圈墨花，静止时自动演示。</p>
-    <p class="meta">难度 ●●○ · cursor · 移动端 流畅（粒子封顶，触摸可用）</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 流畅（粒子封顶，触摸可用）</p>
     <div class="row">
       <button onclick="copyFile('effects/fluid-cursor/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/fluid-cursor/prompt.md', this)">复制 AI 提示词</button>
@@ -576,12 +577,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="玻璃拟态卡 Glass Card 卡片 纯CSS 毛玻璃">
+<article class="card" data-cat="card" data-style="glass" data-search="玻璃拟态卡 Glass Card 卡片 纯CSS 毛玻璃">
   <iframe loading="lazy" src="effects/glass-card/vanilla.html" title="Glass Card"></iframe>
   <div class="body">
     <h3>玻璃拟态卡 <span>Glass Card</span></h3>
     <p>半透明毛玻璃卡片，透出背景渐变。纯 CSS，适合资料卡和登录框。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 玻璃拟态 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/glass-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/glass-card/prompt.md', this)">复制 AI 提示词</button>
@@ -590,12 +591,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="毛玻璃导航 Glass Nav 导航 毛玻璃">
+<article class="card" data-cat="nav" data-style="glass" data-search="毛玻璃导航 Glass Nav 导航 毛玻璃">
   <iframe loading="lazy" src="effects/glass-nav/vanilla.html" title="Glass Nav"></iframe>
   <div class="body">
     <h3>毛玻璃导航 <span>Glass Nav</span></h3>
     <p>导航栏半透明毛玻璃，滚动后自动加深加阴影。现代站点标配。</p>
-    <p class="meta">难度 ●○○ · nav · 移动端 流畅（模糊降级）</p>
+    <p class="meta">难度 ●○○ · 玻璃拟态 · 移动端 流畅（模糊降级）</p>
     <div class="row">
       <button onclick="copyFile('effects/glass-nav/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/glass-nav/prompt.md', this)">复制 AI 提示词</button>
@@ -604,12 +605,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="故障字 Glitch Text 标题 赛博">
+<article class="card" data-cat="text" data-style="cyberpunk" data-search="故障字 Glitch Text 标题 赛博">
   <iframe loading="lazy" src="effects/glitch-text/vanilla.html" title="Glitch Text"></iframe>
   <div class="body">
     <h3>故障字 <span>Glitch Text</span></h3>
     <p>RGB 色彩分离的故障错位字，偶尔抽一下，克制才高级。</p>
-    <p class="meta">难度 ●●○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 赛博霓虹 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/glitch-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/glitch-text/prompt.md', this)">复制 AI 提示词</button>
@@ -618,12 +619,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="发光按钮 Glow Button 按钮 纯CSS">
+<article class="card" data-cat="button" data-style="cyberpunk" data-search="发光按钮 Glow Button 按钮 纯CSS">
   <iframe loading="lazy" src="effects/glow-button/vanilla.html" title="Glow Button"></iframe>
   <div class="body">
     <h3>发光按钮 <span>Glow Button</span></h3>
     <p>渐变按钮带呼吸外发光，悬停光晕增强，主行动按钮的吸睛款。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 赛博霓虹 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/glow-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/glow-button/prompt.md', this)">复制 AI 提示词</button>
@@ -632,12 +633,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="渐变边框按钮 Gradient Border Button 按钮 纯CSS">
+<article class="card" data-cat="button" data-style="button-fx" data-search="渐变边框按钮 Gradient Border Button 按钮 纯CSS">
   <iframe loading="lazy" src="effects/gradient-border-button/vanilla.html" title="Gradient Border Button"></iframe>
   <div class="body">
     <h3>渐变边框按钮 <span>Gradient Border Button</span></h3>
     <p>彩虹渐变在边框里缓缓旋转，内部深色沉稳。高级感次级按钮。</p>
-    <p class="meta">难度 ●●○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 按钮光效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/gradient-border-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/gradient-border-button/prompt.md', this)">复制 AI 提示词</button>
@@ -646,12 +647,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="光球漂浮 Gradient Orbs 背景 纯CSS">
+<article class="card" data-cat="background" data-style="aurora" data-search="光球漂浮 Gradient Orbs 背景 纯CSS">
   <iframe loading="lazy" src="effects/gradient-orbs/vanilla.html" title="Gradient Orbs"></iframe>
   <div class="body">
     <h3>光球漂浮 <span>Gradient Orbs</span></h3>
     <p>几颗彩色光球在深色背景里缓慢漂浮，柔光氛围天花板。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅（移动端降模糊）</p>
+    <p class="meta">难度 ●○○ · 极光渐变 · 移动端 流畅（移动端降模糊）</p>
     <div class="row">
       <button onclick="copyFile('effects/gradient-orbs/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/gradient-orbs/prompt.md', this)">复制 AI 提示词</button>
@@ -660,12 +661,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="渐变流光字 Gradient Flow Text 标题 渐变 纯CSS">
+<article class="card" data-cat="text" data-style="aurora" data-search="渐变流光字 Gradient Flow Text 标题 渐变 纯CSS">
   <iframe loading="lazy" src="effects/gradient-text/vanilla.html" title="Gradient Flow Text"></iframe>
   <div class="body">
     <h3>渐变流光字 <span>Gradient Flow Text</span></h3>
     <p>标题文字带流动的渐变光泽，纯 CSS，改两个颜色就是你的品牌色。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极光渐变 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/gradient-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/gradient-text/prompt.md', this)">复制 AI 提示词</button>
@@ -674,12 +675,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="噪点渐变背景 Grain Gradient 背景 SVG 质感">
+<article class="card" data-cat="background" data-style="aurora" data-search="噪点渐变背景 Grain Gradient 背景 SVG 质感">
   <iframe loading="lazy" src="effects/grain-gradient/vanilla.html" title="Grain Gradient"></iframe>
   <div class="body">
     <h3>噪点渐变背景 <span>Grain Gradient</span></h3>
     <p>渐变上覆一层细腻噪点，胶片质感，治好数码渐变的塑料感。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极光渐变 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/grain-gradient/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/grain-gradient/prompt.md', this)">复制 AI 提示词</button>
@@ -688,12 +689,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="重力小球 Gravity Balls Pro Canvas 物理 碰撞 鼠标交互">
+<article class="card" data-cat="cursor" data-style="particle" data-search="重力小球 Gravity Balls Pro Canvas 物理 碰撞 鼠标交互">
   <iframe loading="lazy" src="effects/gravity-balls/vanilla.html" title="Gravity Balls"></iframe>
   <div class="body">
     <h3>重力小球 <span>Gravity Balls</span></h3>
     <p>彩色发光小球的重力物理场：墙壁反弹、球间弹性碰撞，鼠标拨动、点击爆炸。</p>
-    <p class="meta">难度 ●●● · cursor · 移动端 流畅（球数降级）</p>
+    <p class="meta">难度 ●●● · 粒子物理 · 移动端 流畅（球数降级）</p>
     <div class="row">
       <button onclick="copyFile('effects/gravity-balls/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/gravity-balls/prompt.md', this)">复制 AI 提示词</button>
@@ -702,12 +703,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="荧光笔划线 Highlighter 强调 纯CSS">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="荧光笔划线 Highlighter 强调 纯CSS">
   <iframe loading="lazy" src="effects/highlighter/vanilla.html" title="Highlighter"></iframe>
   <div class="body">
     <h3>荧光笔划线 <span>Highlighter</span></h3>
     <p>荧光笔在重点词上刷过去，刷痕带手绘感斜边。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/highlighter/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/highlighter/prompt.md', this)">复制 AI 提示词</button>
@@ -716,12 +717,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="全息卡 Hologram Card 卡片 鼠标互动 彩虹">
+<article class="card" data-cat="card" data-style="cyberpunk" data-search="全息卡 Hologram Card 卡片 鼠标互动 彩虹">
   <iframe loading="lazy" src="effects/hologram-card/vanilla.html" title="Hologram Card"></iframe>
   <div class="body">
     <h3>全息卡 <span>Hologram Card</span></h3>
     <p>彩虹全息膜随鼠标角度流动，像稀有卡牌在光下转动。</p>
-    <p class="meta">难度 ●●● · card · 移动端 触屏静态彩虹</p>
+    <p class="meta">难度 ●●● · 赛博霓虹 · 移动端 触屏静态彩虹</p>
     <div class="row">
       <button onclick="copyFile('effects/hologram-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/hologram-card/prompt.md', this)">复制 AI 提示词</button>
@@ -730,12 +731,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="全息倾斜卡 Pro Hologram Tilt Pro Pro 3D 全息 卡片 鼠标交互">
+<article class="card" data-cat="card" data-style="cyberpunk" data-search="全息倾斜卡 Pro Hologram Tilt Pro Pro 3D 全息 卡片 鼠标交互">
   <iframe loading="lazy" src="effects/hologram-tilt-pro/vanilla.html" title="Hologram Tilt Pro"></iframe>
   <div class="body">
     <h3>全息倾斜卡 Pro <span>Hologram Tilt Pro</span></h3>
     <p>稀有卡式全息卡：3D 倾斜平滑跟随，conic 彩虹膜、闪粉噪点与眩光随角度流动。</p>
-    <p class="meta">难度 ●●● · card · 移动端 触摸滑动倾斜</p>
+    <p class="meta">难度 ●●● · 赛博霓虹 · 移动端 触摸滑动倾斜</p>
     <div class="row">
       <button onclick="copyFile('effects/hologram-tilt-pro/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/hologram-tilt-pro/prompt.md', this)">复制 AI 提示词</button>
@@ -744,12 +745,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="横向滚动 Horizontal Scroll 滚动 卡片墙 拖动">
+<article class="card" data-cat="scroll" data-style="minimal" data-search="横向滚动 Horizontal Scroll 滚动 卡片墙 拖动">
   <iframe loading="lazy" src="effects/horizontal-scroll/vanilla.html" title="Horizontal Scroll"></iframe>
   <div class="body">
     <h3>横向滚动 <span>Horizontal Scroll</span></h3>
     <p>卡片墙横向滚动：滚轮转横移、鼠标可拖拽，两端渐隐提示还有内容。</p>
-    <p class="meta">难度 ●●○ · scroll · 移动端 触摸原生横滑</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 触摸原生横滑</p>
     <div class="row">
       <button onclick="copyFile('effects/horizontal-scroll/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/horizontal-scroll/prompt.md', this)">复制 AI 提示词</button>
@@ -758,12 +759,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="图片拖尾 Image Trail Pro 光标 拖尾 WAAPI">
+<article class="card" data-cat="cursor" data-style="particle" data-search="图片拖尾 Image Trail Pro 光标 拖尾 WAAPI">
   <iframe loading="lazy" src="effects/image-trail/vanilla.html" title="Image Trail"></iframe>
   <div class="body">
     <h3>图片拖尾 <span>Image Trail</span></h3>
     <p>鼠标移动沿途弹出渐变卡片（CSS 渐变加 emoji 代替图片、零外链），旋转缩放后上飘淡出，距离节流生成。</p>
-    <p class="meta">难度 ●●○ · cursor · 移动端 触摸滑动</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 触摸滑动</p>
     <div class="row">
       <button onclick="copyFile('effects/image-trail/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/image-trail/prompt.md', this)">复制 AI 提示词</button>
@@ -772,12 +773,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="image" data-search="图片悬停放大 Image Zoom 图片 卡片 纯CSS">
+<article class="card" data-cat="image" data-style="spatial-3d" data-search="图片悬停放大 Image Zoom 图片 卡片 纯CSS">
   <iframe loading="lazy" src="effects/image-zoom/vanilla.html" title="Image Zoom"></iframe>
   <div class="body">
     <h3>图片悬停放大 <span>Image Zoom</span></h3>
     <p>悬停时图片缓缓放大，标题上浮、遮罩渐显。作品集卡片经典款。</p>
-    <p class="meta">难度 ●○○ · image · 移动端 触屏静态</p>
+    <p class="meta">难度 ●○○ · 3D空间 · 移动端 触屏静态</p>
     <div class="row">
       <button onclick="copyFile('effects/image-zoom/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/image-zoom/prompt.md', this)">复制 AI 提示词</button>
@@ -786,12 +787,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="image" data-search="图片灯箱 Lightbox 图片 弹窗 键盘">
+<article class="card" data-cat="image" data-style="glass" data-search="图片灯箱 Lightbox 图片 弹窗 键盘">
   <iframe loading="lazy" src="effects/lightbox/vanilla.html" title="Lightbox"></iframe>
   <div class="body">
     <h3>图片灯箱 <span>Lightbox</span></h3>
     <p>点击缩略图放大到全屏灯箱，遮罩淡入、图片回弹，Esc 关闭。</p>
-    <p class="meta">难度 ●●○ · image · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 玻璃拟态 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/lightbox/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/lightbox/prompt.md', this)">复制 AI 提示词</button>
@@ -800,12 +801,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="点赞爱心 Like Button 按钮 点赞 微交互">
+<article class="card" data-cat="button" data-style="minimal" data-search="点赞爱心 Like Button 按钮 点赞 微交互">
   <iframe loading="lazy" src="effects/like-button/vanilla.html" title="Like Button"></iframe>
   <div class="body">
     <h3>点赞爱心 <span>Like Button</span></h3>
     <p>点一下爱心弹跳变红、小粒子迸发，计数 +1，再点取消。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/like-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/like-button/prompt.md', this)">复制 AI 提示词</button>
@@ -814,12 +815,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="液态金属 Liquid Metal 背景 Pro WebGL Shader 金属">
+<article class="card" data-cat="background" data-style="aurora" data-search="液态金属 Liquid Metal 背景 Pro WebGL Shader 金属">
   <iframe loading="lazy" src="effects/liquid-metal/vanilla.html" title="Liquid Metal"></iframe>
   <div class="body">
     <h3>液态金属 <span>Liquid Metal</span></h3>
     <p>WebGL shader 以 fbm 域扭曲生成噪声等高线，银铬色阶与高光线模拟液态金属，鼠标激起涟漪扰动。</p>
-    <p class="meta">难度 ●●● · background · 移动端 流畅（降分辨率）</p>
+    <p class="meta">难度 ●●● · 极光渐变 · 移动端 流畅（降分辨率）</p>
     <div class="row">
       <button onclick="copyFile('effects/liquid-metal/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/liquid-metal/prompt.md', this)">复制 AI 提示词</button>
@@ -828,12 +829,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="磁吸按钮 Magnetic Button 按钮 鼠标互动">
+<article class="card" data-cat="button" data-style="button-fx" data-search="磁吸按钮 Magnetic Button 按钮 鼠标互动">
   <iframe loading="lazy" src="effects/magnetic-button/vanilla.html" title="Magnetic Button"></iframe>
   <div class="body">
     <h3>磁吸按钮 <span>Magnetic Button</span></h3>
     <p>按钮被鼠标轻轻吸过去，离开弹回。高级感拉满的微交互。</p>
-    <p class="meta">难度 ●●○ · button · 移动端 触屏关闭</p>
+    <p class="meta">难度 ●●○ · 按钮光效 · 移动端 触屏关闭</p>
     <div class="row">
       <button onclick="copyFile('effects/magnetic-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/magnetic-button/prompt.md', this)">复制 AI 提示词</button>
@@ -842,12 +843,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="无缝跑马灯 Marquee 滚动条 纯CSS 品牌墙">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="无缝跑马灯 Marquee 滚动条 纯CSS 品牌墙">
   <iframe loading="lazy" src="effects/marquee/vanilla.html" title="Marquee"></iframe>
   <div class="body">
     <h3>无缝跑马灯 <span>Marquee</span></h3>
     <p>内容无缝循环横滚，悬停暂停，两侧边缘渐隐，品牌墙与公告条标配。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/marquee/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/marquee/prompt.md', this)">复制 AI 提示词</button>
@@ -856,12 +857,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="layout" data-search="3D 滚动墙 3D Marquee Wall Pro 布局 滚动 3D">
+<article class="card" data-cat="layout" data-style="kinetic-type" data-search="3D 滚动墙 3D Marquee Wall Pro 布局 滚动 3D">
   <iframe loading="lazy" src="effects/marquee-wall-3d/vanilla.html" title="3D Marquee Wall"></iframe>
   <div class="body">
     <h3>3D 滚动墙 <span>3D Marquee Wall</span></h3>
     <p>多列卡片墙整体透视倾斜，相邻列反向无缝滚动，悬停暂停，零外链图片。</p>
-    <p class="meta">难度 ●●○ · layout · 移动端 流畅（移动端藏一列）</p>
+    <p class="meta">难度 ●●○ · 动态排版 · 移动端 流畅（移动端藏一列）</p>
     <div class="row">
       <button onclick="copyFile('effects/marquee-wall-3d/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/marquee-wall-3d/prompt.md', this)">复制 AI 提示词</button>
@@ -870,12 +871,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="layout" data-search="瀑布流 Masonry 布局 画廊 纯CSS">
+<article class="card" data-cat="layout" data-style="spatial-3d" data-search="瀑布流 Masonry 布局 画廊 纯CSS">
   <iframe loading="lazy" src="effects/masonry/vanilla.html" title="Masonry"></iframe>
   <div class="body">
     <h3>瀑布流 <span>Masonry</span></h3>
     <p>纯 CSS columns 瀑布流，卡片高低错落，hover 轻抬，零 JS。</p>
-    <p class="meta">难度 ●○○ · layout · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 3D空间 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/masonry/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/masonry/prompt.md', this)">复制 AI 提示词</button>
@@ -884,12 +885,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="代码雨 Matrix Rain Pro Canvas 背景 字符 鼠标交互">
+<article class="card" data-cat="background" data-style="terminal" data-search="代码雨 Matrix Rain Pro Canvas 背景 字符 鼠标交互">
   <iframe loading="lazy" src="effects/matrix-rain/vanilla.html" title="Matrix Rain"></iframe>
   <div class="body">
     <h3>代码雨 <span>Matrix Rain</span></h3>
     <p>假名与数字字符列下落的代码雨，亮白头部渐隐绿尾，鼠标划过点亮加速。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（列数降级）</p>
+    <p class="meta">难度 ●●○ · 终端黑客 · 移动端 流畅（列数降级）</p>
     <div class="row">
       <button onclick="copyFile('effects/matrix-rain/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/matrix-rain/prompt.md', this)">复制 AI 提示词</button>
@@ -898,12 +899,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="网格渐变背景 Mesh Gradient 背景 纯CSS 氛围">
+<article class="card" data-cat="background" data-style="aurora" data-search="网格渐变背景 Mesh Gradient 背景 纯CSS 氛围">
   <iframe loading="lazy" src="effects/mesh-gradient/vanilla.html" title="Mesh Gradient"></iframe>
   <div class="body">
     <h3>网格渐变背景 <span>Mesh Gradient</span></h3>
     <p>多团彩色光晕模糊漂移融合，像高端发布会的主视觉背景。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 降模糊降透明度</p>
+    <p class="meta">难度 ●●○ · 极光渐变 · 移动端 降模糊降透明度</p>
     <div class="row">
       <button onclick="copyFile('effects/mesh-gradient/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/mesh-gradient/prompt.md', this)">复制 AI 提示词</button>
@@ -912,12 +913,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="弹窗入场 Modal Pop 导航 弹窗">
+<article class="card" data-cat="nav" data-style="glass" data-search="弹窗入场 Modal Pop 导航 弹窗">
   <iframe loading="lazy" src="effects/modal-pop/vanilla.html" title="Modal Pop"></iframe>
   <div class="body">
     <h3>弹窗入场 <span>Modal Pop</span></h3>
     <p>遮罩淡入、卡片回弹放大，Esc 和点遮罩关闭，焦点自动进出。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 玻璃拟态 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/modal-pop/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/modal-pop/prompt.md', this)">复制 AI 提示词</button>
@@ -926,12 +927,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="音乐播放卡 Music Card 卡片 音乐">
+<article class="card" data-cat="card" data-style="minimal" data-search="音乐播放卡 Music Card 卡片 音乐">
   <iframe loading="lazy" src="effects/music-card/vanilla.html" title="Music Card"></iframe>
   <div class="body">
     <h3>音乐播放卡 <span>Music Card</span></h3>
     <p>黑胶唱片旋转、均衡器柱跳动、进度条推进的播放卡。</p>
-    <p class="meta">难度 ●●○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/music-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/music-card/prompt.md', this)">复制 AI 提示词</button>
@@ -940,12 +941,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="霓虹灯字 Neon Text 标题 纯CSS 氛围">
+<article class="card" data-cat="text" data-style="cyberpunk" data-search="霓虹灯字 Neon Text 标题 纯CSS 氛围">
   <iframe loading="lazy" src="effects/neon-text/vanilla.html" title="Neon Text"></iframe>
   <div class="body">
     <h3>霓虹灯字 <span>Neon Text</span></h3>
     <p>多层光晕呼吸闪烁的霓虹招牌字，克制配色不刺眼。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 赛博霓虹 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/neon-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/neon-text/prompt.md', this)">复制 AI 提示词</button>
@@ -954,12 +955,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="轨道加载 Orbit Loader 加载 纯CSS">
+<article class="card" data-cat="loading" data-style="loader" data-search="轨道加载 Orbit Loader 加载 纯CSS">
   <iframe loading="lazy" src="effects/orbit-loader/vanilla.html" title="Orbit Loader"></iframe>
   <div class="body">
     <h3>轨道加载 <span>Orbit Loader</span></h3>
     <p>小球绕中心公转拖出光晕，中心呼吸脉冲。科技感加载指示。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 加载动效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/orbit-loader/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/orbit-loader/prompt.md', this)">复制 AI 提示词</button>
@@ -968,12 +969,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="验证码输入框 OTP Input 表单 验证码">
+<article class="card" data-cat="form" data-style="terminal" data-search="验证码输入框 OTP Input 表单 验证码">
   <iframe loading="lazy" src="effects/otp-input/vanilla.html" title="OTP Input"></iframe>
   <div class="body">
     <h3>验证码输入框 <span>OTP Input</span></h3>
     <p>六格验证码，自动跳格、退格回退、整段粘贴自动分发。</p>
-    <p class="meta">难度 ●●○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 终端黑客 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/otp-input/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/otp-input/prompt.md', this)">复制 AI 提示词</button>
@@ -982,12 +983,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="描边填充字 Outline Fill Text 标题 纯CSS 悬停">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="描边填充字 Outline Fill Text 标题 纯CSS 悬停">
   <iframe loading="lazy" src="effects/outline-text/vanilla.html" title="Outline Fill Text"></iframe>
   <div class="body">
     <h3>描边填充字 <span>Outline Fill Text</span></h3>
     <p>空心描边大字，悬停时渐变从左向右灌满，编辑设计感拉满。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 触屏常显描边，点击填充</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 触屏常显描边，点击填充</p>
     <div class="row">
       <button onclick="copyFile('effects/outline-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/outline-text/prompt.md', this)">复制 AI 提示词</button>
@@ -996,12 +997,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="分页器 Pagination 导航 列表">
+<article class="card" data-cat="nav" data-style="minimal" data-search="分页器 Pagination 导航 列表">
   <iframe loading="lazy" src="effects/pagination/vanilla.html" title="Pagination"></iframe>
   <div class="body">
     <h3>分页器 <span>Pagination</span></h3>
     <p>带省略号的智能分页器，当前页渐变高亮，上一页/下一页边界禁用。</p>
-    <p class="meta">难度 ●○○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/pagination/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/pagination/prompt.md', this)">复制 AI 提示词</button>
@@ -1010,12 +1011,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="视差横幅 Parallax Banner 滚动 背景">
+<article class="card" data-cat="scroll" data-style="spatial-3d" data-search="视差横幅 Parallax Banner 滚动 背景">
   <iframe loading="lazy" src="effects/parallax-banner/vanilla.html" title="Parallax Banner"></iframe>
   <div class="body">
     <h3>视差横幅 <span>Parallax Banner</span></h3>
     <p>背景比前景滚得慢，页面立刻有纵深。rAF 节流不卡滚动。</p>
-    <p class="meta">难度 ●●○ · scroll · 移动端 移动端降级静态</p>
+    <p class="meta">难度 ●●○ · 3D空间 · 移动端 移动端降级静态</p>
     <div class="row">
       <button onclick="copyFile('effects/parallax-banner/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/parallax-banner/prompt.md', this)">复制 AI 提示词</button>
@@ -1024,12 +1025,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="粒子文字 Particle Text 文字 Pro Canvas 粒子 交互">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="粒子文字 Particle Text 文字 Pro Canvas 粒子 交互">
   <iframe loading="lazy" src="effects/particle-text/vanilla.html" title="Particle Text"></iframe>
   <div class="body">
     <h3>粒子文字 <span>Particle Text</span></h3>
     <p>离屏 canvas 采样文字像素生成发光粒子，弹簧回位、鼠标排斥散开，松开后重新聚合成字。</p>
-    <p class="meta">难度 ●●○ · text · 移动端 流畅（采样步长加大）</p>
+    <p class="meta">难度 ●●○ · 动态排版 · 移动端 流畅（采样步长加大）</p>
     <div class="row">
       <button onclick="copyFile('effects/particle-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/particle-text/prompt.md', this)">复制 AI 提示词</button>
@@ -1038,12 +1039,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="密码强度条 Password Strength 表单 密码 反馈">
+<article class="card" data-cat="form" data-style="minimal" data-search="密码强度条 Password Strength 表单 密码 反馈">
   <iframe loading="lazy" src="effects/password-strength/vanilla.html" title="Password Strength"></iframe>
   <div class="body">
     <h3>密码强度条 <span>Password Strength</span></h3>
     <p>边打边评分，四段强度条逐段点亮变色，弱到强一目了然。</p>
-    <p class="meta">难度 ●●○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/password-strength/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/password-strength/prompt.md', this)">复制 AI 提示词</button>
@@ -1052,12 +1053,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="等离子光球 Plasma Orb 背景 Pro Canvas 粒子 电弧">
+<article class="card" data-cat="background" data-style="aurora" data-search="等离子光球 Plasma Orb 背景 Pro Canvas 粒子 电弧">
   <iframe loading="lazy" src="effects/plasma-orb/vanilla.html" title="Plasma Orb"></iframe>
   <div class="body">
     <h3>等离子光球 <span>Plasma Orb</span></h3>
     <p>Canvas 加色混合的发光等离子球：内部能量团翻涌、电弧随机窜出、粒子环绕，鼠标靠近时整体增强。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（粒子减半）</p>
+    <p class="meta">难度 ●●○ · 极光渐变 · 移动端 流畅（粒子减半）</p>
     <div class="row">
       <button onclick="copyFile('effects/plasma-orb/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/plasma-orb/prompt.md', this)">复制 AI 提示词</button>
@@ -1066,12 +1067,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="定价卡 Pricing Card 卡片 定价">
+<article class="card" data-cat="card" data-style="minimal" data-search="定价卡 Pricing Card 卡片 定价">
   <iframe loading="lazy" src="effects/pricing-card/vanilla.html" title="Pricing Card"></iframe>
   <div class="body">
     <h3>定价卡 <span>Pricing Card</span></h3>
     <p>三档定价卡，推荐档突出放大，月付/年付一键切换价格。</p>
-    <p class="meta">难度 ●●○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/pricing-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/pricing-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1080,12 +1081,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="个人名片卡 Profile Card 卡片 名片">
+<article class="card" data-cat="card" data-style="minimal" data-search="个人名片卡 Profile Card 卡片 名片">
   <iframe loading="lazy" src="effects/profile-card/vanilla.html" title="Profile Card"></iframe>
   <div class="body">
     <h3>个人名片卡 <span>Profile Card</span></h3>
     <p>渐变横幅+头像+数据行的个人名片，社交主页标配。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/profile-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/profile-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1094,12 +1095,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="圆环进度 Progress Ring 加载 SVG 数据">
+<article class="card" data-cat="loading" data-style="minimal" data-search="圆环进度 Progress Ring 加载 SVG 数据">
   <iframe loading="lazy" src="effects/progress-ring/vanilla.html" title="Progress Ring"></iframe>
   <div class="body">
     <h3>圆环进度 <span>Progress Ring</span></h3>
     <p>圆环随百分比描边生长，中间数字同步滚动。上传与完成度展示。</p>
-    <p class="meta">难度 ●●○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/progress-ring/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/progress-ring/prompt.md', this)">复制 AI 提示词</button>
@@ -1108,12 +1109,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="脉冲扩散 Pulse Loader 加载 纯CSS">
+<article class="card" data-cat="loading" data-style="loader" data-search="脉冲扩散 Pulse Loader 加载 纯CSS">
   <iframe loading="lazy" src="effects/pulse-loader/vanilla.html" title="Pulse Loader"></iframe>
   <div class="body">
     <h3>脉冲扩散 <span>Pulse Loader</span></h3>
     <p>同心圆一圈圈扩散淡出，像雷达也像心跳，等待状态专用。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 加载动效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/pulse-loader/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/pulse-loader/prompt.md', this)">复制 AI 提示词</button>
@@ -1122,12 +1123,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="单选卡片 Radio Cards 表单 单选 卡片">
+<article class="card" data-cat="form" data-style="minimal" data-search="单选卡片 Radio Cards 表单 单选 卡片">
   <iframe loading="lazy" src="effects/radio-cards/vanilla.html" title="Radio Cards"></iframe>
   <div class="body">
     <h3>单选卡片 <span>Radio Cards</span></h3>
     <p>套餐选择做成卡片，选中高亮描边加角标，单选也能很体面。</p>
-    <p class="meta">难度 ●○○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/radio-cards/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/radio-cards/prompt.md', this)">复制 AI 提示词</button>
@@ -1136,12 +1137,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="雨幕 Rain Effect 背景 Canvas">
+<article class="card" data-cat="background" data-style="particle" data-search="雨幕 Rain Effect 背景 Canvas">
   <iframe loading="lazy" src="effects/rain-effect/vanilla.html" title="Rain Effect"></iframe>
   <div class="body">
     <h3>雨幕 <span>Rain Effect</span></h3>
     <p>细雨斜落的氛围背景，雨丝带拖尾渐隐，数量封顶不卡。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（雨量封顶）</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 流畅（雨量封顶）</p>
     <div class="row">
       <button onclick="copyFile('effects/rain-effect/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/rain-effect/prompt.md', this)">复制 AI 提示词</button>
@@ -1150,12 +1151,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="form" data-search="美化滑杆 Range Slider 表单 滑杆">
+<article class="card" data-cat="form" data-style="minimal" data-search="美化滑杆 Range Slider 表单 滑杆">
   <iframe loading="lazy" src="effects/range-slider/vanilla.html" title="Range Slider"></iframe>
   <div class="body">
     <h3>美化滑杆 <span>Range Slider</span></h3>
     <p>原生滑杆换皮：已选段渐变填充，拖动时数值气泡跟随。</p>
-    <p class="meta">难度 ●○○ · form · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/range-slider/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/range-slider/prompt.md', this)">复制 AI 提示词</button>
@@ -1164,12 +1165,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="feedback" data-search="星级评分 Rating Stars 反馈 评分">
+<article class="card" data-cat="feedback" data-style="minimal" data-search="星级评分 Rating Stars 反馈 评分">
   <iframe loading="lazy" src="effects/rating-stars/vanilla.html" title="Rating Stars"></iframe>
   <div class="body">
     <h3>星级评分 <span>Rating Stars</span></h3>
     <p>悬停预览几颗星亮几颗，点击锁定，键盘方向键也能评。</p>
-    <p class="meta">难度 ●●○ · feedback · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/rating-stars/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/rating-stars/prompt.md', this)">复制 AI 提示词</button>
@@ -1178,12 +1179,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="阅读进度条 Reading Progress 滚动 导航">
+<article class="card" data-cat="scroll" data-style="minimal" data-search="阅读进度条 Reading Progress 滚动 导航">
   <iframe loading="lazy" src="effects/reading-progress/vanilla.html" title="Reading Progress"></iframe>
   <div class="body">
     <h3>阅读进度条 <span>Reading Progress</span></h3>
     <p>页面顶部细线随阅读推进，长文博客标配，三行核心代码。</p>
-    <p class="meta">难度 ●○○ · scroll · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/reading-progress/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/reading-progress/prompt.md', this)">复制 AI 提示词</button>
@@ -1192,12 +1193,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="逐字浮现 Reveal Letters 标题 入场">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="逐字浮现 Reveal Letters 标题 入场">
   <iframe loading="lazy" src="effects/reveal-letters/vanilla.html" title="Reveal Letters"></iframe>
   <div class="body">
     <h3>逐字浮现 <span>Reveal Letters</span></h3>
     <p>标题一个字一个字浮现上移，入场仪式感拉满，纯 CSS 延迟阶梯。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/reveal-letters/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/reveal-letters/prompt.md', this)">复制 AI 提示词</button>
@@ -1206,12 +1207,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="涟漪按钮 Ripple Button 按钮 点击反馈">
+<article class="card" data-cat="button" data-style="button-fx" data-search="涟漪按钮 Ripple Button 按钮 点击反馈">
   <iframe loading="lazy" src="effects/ripple-button/vanilla.html" title="Ripple Button"></iframe>
   <div class="body">
     <h3>涟漪按钮 <span>Ripple Button</span></h3>
     <p>点击处扩散一圈涟漪，Material 经典反馈，二十行搞定。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 按钮光效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/ripple-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/ripple-button/prompt.md', this)">复制 AI 提示词</button>
@@ -1220,12 +1221,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="波纹网格 Ripple Grid Pro 光标 Canvas 点阵">
+<article class="card" data-cat="cursor" data-style="particle" data-search="波纹网格 Ripple Grid Pro 光标 Canvas 点阵">
   <iframe loading="lazy" src="effects/ripple-grid/vanilla.html" title="Ripple Grid"></iframe>
   <div class="body">
     <h3>波纹网格 <span>Ripple Grid</span></h3>
     <p>Canvas 点阵网格，点击激起彩色波纹扩散点亮沿途的点，鼠标悬停也有微光跟随。</p>
-    <p class="meta">难度 ●●● · cursor · 移动端 流畅（点数自适应）</p>
+    <p class="meta">难度 ●●● · 粒子物理 · 移动端 流畅（点数自适应）</p>
     <div class="row">
       <button onclick="copyFile('effects/ripple-grid/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/ripple-grid/prompt.md', this)">复制 AI 提示词</button>
@@ -1234,12 +1235,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="轮换词 Rotating Words 标题 轮播">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="轮换词 Rotating Words 标题 轮播">
   <iframe loading="lazy" src="effects/rotating-words/vanilla.html" title="Rotating Words"></iframe>
   <div class="body">
     <h3>轮换词 <span>Rotating Words</span></h3>
     <p>标题里的关键词上下轮换，落地页主标题的经典款，纯 CSS 阶梯动画。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/rotating-words/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/rotating-words/prompt.md', this)">复制 AI 提示词</button>
@@ -1248,12 +1249,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="滚动渐入 Scroll Reveal 滚动 入场">
+<article class="card" data-cat="scroll" data-style="minimal" data-search="滚动渐入 Scroll Reveal 滚动 入场">
   <iframe loading="lazy" src="effects/scroll-reveal/vanilla.html" title="Scroll Reveal"></iframe>
   <div class="body">
     <h3>滚动渐入 <span>Scroll Reveal</span></h3>
     <p>内容滚进视口时淡入上移，长页面的呼吸感来源。</p>
-    <p class="meta">难度 ●○○ · scroll · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/scroll-reveal/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/scroll-reveal/prompt.md', this)">复制 AI 提示词</button>
@@ -1262,12 +1263,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="滚动缩放 Hero Scroll Zoom Hero Pro 滚动 sticky 视差">
+<article class="card" data-cat="scroll" data-style="spatial-3d" data-search="滚动缩放 Hero Scroll Zoom Hero Pro 滚动 sticky 视差">
   <iframe loading="lazy" src="effects/scroll-zoom-hero/vanilla.html" title="Scroll Zoom Hero"></iframe>
   <div class="body">
     <h3>滚动缩放 Hero <span>Scroll Zoom Hero</span></h3>
     <p>sticky 舞台加滚动进度计算，Hero 大字与光晕随滚动放大淡出，下一段卡片内容浮现接管。</p>
-    <p class="meta">难度 ●●● · scroll · 移动端 流畅</p>
+    <p class="meta">难度 ●●● · 3D空间 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/scroll-zoom-hero/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/scroll-zoom-hero/prompt.md', this)">复制 AI 提示词</button>
@@ -1276,12 +1277,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="滚动目录 Scrollspy 滚动 文档 导航">
+<article class="card" data-cat="scroll" data-style="minimal" data-search="滚动目录 Scrollspy 滚动 文档 导航">
   <iframe loading="lazy" src="effects/scrollspy/vanilla.html" title="Scrollspy"></iframe>
   <div class="body">
     <h3>滚动目录 <span>Scrollspy</span></h3>
     <p>文档页滚动目录：滚到哪章，左侧目录自动高亮哪章。</p>
-    <p class="meta">难度 ●●○ · scroll · 移动端 目录收起为顶栏</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 目录收起为顶栏</p>
     <div class="row">
       <button onclick="copyFile('effects/scrollspy/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/scrollspy/prompt.md', this)">复制 AI 提示词</button>
@@ -1290,12 +1291,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="Shader 极光 Pro Shader Aurora Pro 背景 Pro WebGL Shader 极光">
+<article class="card" data-cat="background" data-style="aurora" data-search="Shader 极光 Pro Shader Aurora Pro 背景 Pro WebGL Shader 极光">
   <iframe loading="lazy" src="effects/shader-aurora-pro/vanilla.html" title="Shader Aurora Pro"></iframe>
   <div class="body">
     <h3>Shader 极光 Pro <span>Shader Aurora Pro</span></h3>
     <p>WebGL 片元着色器用 fbm 噪声扭曲三条极光带，叠加闪烁星空，鼠标牵引光带升降。</p>
-    <p class="meta">难度 ●●● · background · 移动端 流畅（降分辨率）</p>
+    <p class="meta">难度 ●●● · 极光渐变 · 移动端 流畅（降分辨率）</p>
     <div class="row">
       <button onclick="copyFile('effects/shader-aurora-pro/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/shader-aurora-pro/prompt.md', this)">复制 AI 提示词</button>
@@ -1304,12 +1305,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="分享展开按钮 Share Button 按钮 分享 展开">
+<article class="card" data-cat="button" data-style="minimal" data-search="分享展开按钮 Share Button 按钮 分享 展开">
   <iframe loading="lazy" src="effects/share-button/vanilla.html" title="Share Button"></iframe>
   <div class="body">
     <h3>分享展开按钮 <span>Share Button</span></h3>
     <p>点分享，一排渠道图标依次弹开，再点收起。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/share-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/share-button/prompt.md', this)">复制 AI 提示词</button>
@@ -1318,12 +1319,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="流光按钮 Shine Button 按钮 纯CSS">
+<article class="card" data-cat="button" data-style="button-fx" data-search="流光按钮 Shine Button 按钮 纯CSS">
   <iframe loading="lazy" src="effects/shine-button/vanilla.html" title="Shine Button"></iframe>
   <div class="body">
     <h3>流光按钮 <span>Shine Button</span></h3>
     <p>按钮表面一道斜光周期扫过，引导点击的主按钮专用。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 按钮光效 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/shine-button/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/shine-button/prompt.md', this)">复制 AI 提示词</button>
@@ -1332,12 +1333,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="侧边栏折叠 Collapsible Sidebar 导航 后台 布局">
+<article class="card" data-cat="nav" data-style="minimal" data-search="侧边栏折叠 Collapsible Sidebar 导航 后台 布局">
   <iframe loading="lazy" src="effects/sidebar-collapse/vanilla.html" title="Collapsible Sidebar"></iframe>
   <div class="body">
     <h3>侧边栏折叠 <span>Collapsible Sidebar</span></h3>
     <p>后台式侧边栏一键折叠成图标条，标签淡出，内容区平滑让位。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 窄屏自动收起</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 窄屏自动收起</p>
     <div class="row">
       <button onclick="copyFile('effects/sidebar-collapse/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/sidebar-collapse/prompt.md', this)">复制 AI 提示词</button>
@@ -1346,12 +1347,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="头像占位 Skeleton Avatar 加载 骨架 纯CSS">
+<article class="card" data-cat="loading" data-style="minimal" data-search="头像占位 Skeleton Avatar 加载 骨架 纯CSS">
   <iframe loading="lazy" src="effects/skeleton-avatar/vanilla.html" title="Skeleton Avatar"></iframe>
   <div class="body">
     <h3>头像占位 <span>Skeleton Avatar</span></h3>
     <p>头像组加载占位：渐变圆脉冲呼吸，名字条同步扫光。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/skeleton-avatar/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/skeleton-avatar/prompt.md', this)">复制 AI 提示词</button>
@@ -1360,12 +1361,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="骨架屏 Skeleton Screen 加载 占位 纯CSS">
+<article class="card" data-cat="loading" data-style="minimal" data-search="骨架屏 Skeleton Screen 加载 占位 纯CSS">
   <iframe loading="lazy" src="effects/skeleton-screen/vanilla.html" title="Skeleton Screen"></iframe>
   <div class="body">
     <h3>骨架屏 <span>Skeleton Screen</span></h3>
     <p>内容未到先占位，灰块上一道扫光缓缓划过。感知速度翻倍。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/skeleton-screen/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/skeleton-screen/prompt.md', this)">复制 AI 提示词</button>
@@ -1374,12 +1375,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="吸附滚动 Snap Scroll 滚动 整屏 纯CSS">
+<article class="card" data-cat="scroll" data-style="minimal" data-search="吸附滚动 Snap Scroll 滚动 整屏 纯CSS">
   <iframe loading="lazy" src="effects/snap-scroll/vanilla.html" title="Snap Scroll"></iframe>
   <div class="body">
     <h3>吸附滚动 <span>Snap Scroll</span></h3>
     <p>整屏吸附滚动，每屏一个主题，滚一下稳稳停在一屏，纯 CSS。</p>
-    <p class="meta">难度 ●○○ · scroll · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/snap-scroll/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/snap-scroll/prompt.md', this)">复制 AI 提示词</button>
@@ -1388,12 +1389,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="聚光卡片 Spotlight Card 卡片 鼠标互动">
+<article class="card" data-cat="card" data-style="cyberpunk" data-search="聚光卡片 Spotlight Card 卡片 鼠标互动">
   <iframe loading="lazy" src="effects/spotlight-card/vanilla.html" title="Spotlight Card"></iframe>
   <div class="body">
     <h3>聚光卡片 <span>Spotlight Card</span></h3>
     <p>鼠标移到哪，卡片哪亮，像手电筒照过。功能卡墙的经典交互。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 触屏无聚光</p>
+    <p class="meta">难度 ●○○ · 赛博霓虹 · 移动端 触屏无聚光</p>
     <div class="row">
       <button onclick="copyFile('effects/spotlight-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/spotlight-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1402,12 +1403,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="网格聚光灯 Spotlight Grid 背景 鼠标互动 纯CSS变量">
+<article class="card" data-cat="background" data-style="cyberpunk" data-search="网格聚光灯 Spotlight Grid 背景 鼠标互动 纯CSS变量">
   <iframe loading="lazy" src="effects/spotlight-grid/vanilla.html" title="Spotlight Grid"></iframe>
   <div class="body">
     <h3>网格聚光灯 <span>Spotlight Grid</span></h3>
     <p>科技感网格背景，鼠标处亮起一圈聚光。CSS 画网格，JS 只传坐标。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 触屏静态网格</p>
+    <p class="meta">难度 ●○○ · 赛博霓虹 · 移动端 触屏静态网格</p>
     <div class="row">
       <button onclick="copyFile('effects/spotlight-grid/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/spotlight-grid/prompt.md', this)">复制 AI 提示词</button>
@@ -1416,12 +1417,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="堆叠卡片 Stack Cards 卡片 纯CSS 悬停">
+<article class="card" data-cat="card" data-style="spatial-3d" data-search="堆叠卡片 Stack Cards 卡片 纯CSS 悬停">
   <iframe loading="lazy" src="effects/stack-cards/vanilla.html" title="Stack Cards"></iframe>
   <div class="body">
     <h3>堆叠卡片 <span>Stack Cards</span></h3>
     <p>三张卡错落堆叠，悬停时扇形展开，像摊开一手牌。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 点击/聚焦展开</p>
+    <p class="meta">难度 ●○○ · 3D空间 · 移动端 点击/聚焦展开</p>
     <div class="row">
       <button onclick="copyFile('effects/stack-cards/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/stack-cards/prompt.md', this)">复制 AI 提示词</button>
@@ -1430,12 +1431,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="星空粒子 Starfield 背景 Canvas">
+<article class="card" data-cat="background" data-style="cyberpunk" data-search="星空粒子 Starfield 背景 Canvas">
   <iframe loading="lazy" src="effects/starfield/vanilla.html" title="Starfield"></iframe>
   <div class="body">
     <h3>星空粒子 <span>Starfield</span></h3>
     <p>星星缓慢闪烁漂移的深空背景，Canvas 绘制，离屏暂停。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅（星数自适应）</p>
+    <p class="meta">难度 ●●○ · 赛博霓虹 · 移动端 流畅（星数自适应）</p>
     <div class="row">
       <button onclick="copyFile('effects/starfield/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/starfield/prompt.md', this)">复制 AI 提示词</button>
@@ -1444,12 +1445,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="数据指标卡 Stats Card 卡片 数据">
+<article class="card" data-cat="card" data-style="minimal" data-search="数据指标卡 Stats Card 卡片 数据">
   <iframe loading="lazy" src="effects/stats-card/vanilla.html" title="Stats Card"></iframe>
   <div class="body">
     <h3>数据指标卡 <span>Stats Card</span></h3>
     <p>指标大数字+涨跌徽章+迷你折线，仪表盘的基本单元。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/stats-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/stats-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1458,12 +1459,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="scroll" data-search="粘性堆叠滚动 Sticky Stack 滚动 卡片">
+<article class="card" data-cat="scroll" data-style="spatial-3d" data-search="粘性堆叠滚动 Sticky Stack 滚动 卡片">
   <iframe loading="lazy" src="effects/sticky-stack/vanilla.html" title="Sticky Stack"></iframe>
   <div class="body">
     <h3>粘性堆叠滚动 <span>Sticky Stack</span></h3>
     <p>卡片滚动时依次粘住叠压，前卡缩放退后。产品叙事页的招牌滚动。</p>
-    <p class="meta">难度 ●●○ · scroll · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 3D空间 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/sticky-stack/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/sticky-stack/prompt.md', this)">复制 AI 提示词</button>
@@ -1472,12 +1473,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="feedback" data-search="成功打勾 Success Check 反馈 成功 SVG">
+<article class="card" data-cat="feedback" data-style="minimal" data-search="成功打勾 Success Check 反馈 成功 SVG">
   <iframe loading="lazy" src="effects/success-check/vanilla.html" title="Success Check"></iframe>
   <div class="body">
     <h3>成功打勾 <span>Success Check</span></h3>
     <p>圆圈先描一圈，对勾再一笔落下，支付成功页的定心丸。</p>
-    <p class="meta">难度 ●○○ · feedback · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/success-check/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/success-check/prompt.md', this)">复制 AI 提示词</button>
@@ -1486,12 +1487,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="滑动下划线标签 Tabs Underline 导航 标签">
+<article class="card" data-cat="nav" data-style="minimal" data-search="滑动下划线标签 Tabs Underline 导航 标签">
   <iframe loading="lazy" src="effects/tabs-underline/vanilla.html" title="Tabs Underline"></iframe>
   <div class="body">
     <h3>滑动下划线标签 <span>Tabs Underline</span></h3>
     <p>下划线平滑滑到选中标签并自适应宽度。内容区同步切换淡入。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/tabs-underline/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/tabs-underline/prompt.md', this)">复制 AI 提示词</button>
@@ -1500,12 +1501,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="评价卡 Testimonial Card 卡片 评价">
+<article class="card" data-cat="card" data-style="minimal" data-search="评价卡 Testimonial Card 卡片 评价">
   <iframe loading="lazy" src="effects/testimonial-card/vanilla.html" title="Testimonial Card"></iframe>
   <div class="body">
     <h3>评价卡 <span>Testimonial Card</span></h3>
     <p>大引号+星级+渐变头像的用户评价卡，落地页信任区标配。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/testimonial-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/testimonial-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1514,12 +1515,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="文字变形 Text Morph Pro 文字 gooey滤镜 轮换">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="文字变形 Text Morph Pro 文字 gooey滤镜 轮换">
   <iframe loading="lazy" src="effects/text-morph/vanilla.html" title="Text Morph"></iframe>
   <div class="body">
     <h3>文字变形 <span>Text Morph</span></h3>
     <p>发光大字轮换，SVG gooey 阈值滤镜加 blur/scale 让文字像液体一样融化重组。</p>
-    <p class="meta">难度 ●●● · text · 移动端 流畅（移动端降模糊）</p>
+    <p class="meta">难度 ●●● · 动态排版 · 移动端 流畅（移动端降模糊）</p>
     <div class="row">
       <button onclick="copyFile('effects/text-morph/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/text-morph/prompt.md', this)">复制 AI 提示词</button>
@@ -1528,12 +1529,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="乱码解码字 Text Scramble 标题 黑客风 JS">
+<article class="card" data-cat="text" data-style="terminal" data-search="乱码解码字 Text Scramble 标题 黑客风 JS">
   <iframe loading="lazy" src="effects/text-scramble/vanilla.html" title="Text Scramble"></iframe>
   <div class="body">
     <h3>乱码解码字 <span>Text Scramble</span></h3>
     <p>随机字符逐个锁定成真字，黑客终端式的解码入场，悬停重播。</p>
-    <p class="meta">难度 ●●○ · text · 移动端 流畅，点击重播</p>
+    <p class="meta">难度 ●●○ · 终端黑客 · 移动端 流畅，点击重播</p>
     <div class="row">
       <button onclick="copyFile('effects/text-scramble/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/text-scramble/prompt.md', this)">复制 AI 提示词</button>
@@ -1542,12 +1543,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="3D 倾斜卡 3D Tilt Card 卡片 鼠标互动 3D">
+<article class="card" data-cat="card" data-style="spatial-3d" data-search="3D 倾斜卡 3D Tilt Card 卡片 鼠标互动 3D">
   <iframe loading="lazy" src="effects/tilt-card/vanilla.html" title="3D Tilt Card"></iframe>
   <div class="body">
     <h3>3D 倾斜卡 <span>3D Tilt Card</span></h3>
     <p>卡片随鼠标位置微微倾斜，带高光扫过。作品集和产品卡的经典款。</p>
-    <p class="meta">难度 ●●○ · card · 移动端 触屏自动关闭</p>
+    <p class="meta">难度 ●●○ · 3D空间 · 移动端 触屏自动关闭</p>
     <div class="row">
       <button onclick="copyFile('effects/tilt-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/tilt-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1556,12 +1557,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="layout" data-search="时间轴 Timeline 布局 入场 滚动">
+<article class="card" data-cat="layout" data-style="minimal" data-search="时间轴 Timeline 布局 入场 滚动">
   <iframe loading="lazy" src="effects/timeline/vanilla.html" title="Timeline"></iframe>
   <div class="body">
     <h3>时间轴 <span>Timeline</span></h3>
     <p>竖线贯穿的时间轴，节点发光，条目滚入视口依次浮现。</p>
-    <p class="meta">难度 ●○○ · layout · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/timeline/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/timeline/prompt.md', this)">复制 AI 提示词</button>
@@ -1570,12 +1571,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="nav" data-search="通知弹窗 Toast 导航 反馈">
+<article class="card" data-cat="nav" data-style="glass" data-search="通知弹窗 Toast 导航 反馈">
   <iframe loading="lazy" src="effects/toast/vanilla.html" title="Toast"></iframe>
   <div class="body">
     <h3>通知弹窗 <span>Toast</span></h3>
     <p>右下角滑入通知，底部进度条倒计时，自动消失，可连发堆叠。</p>
-    <p class="meta">难度 ●●○ · nav · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 玻璃拟态 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/toast/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/toast/prompt.md', this)">复制 AI 提示词</button>
@@ -1584,12 +1585,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="button" data-search="弹性开关 Toggle Switch 按钮 表单 纯CSS">
+<article class="card" data-cat="button" data-style="minimal" data-search="弹性开关 Toggle Switch 按钮 表单 纯CSS">
   <iframe loading="lazy" src="effects/toggle-switch/vanilla.html" title="Toggle Switch"></iframe>
   <div class="body">
     <h3>弹性开关 <span>Toggle Switch</span></h3>
     <p>滑块带回弹地滑过轨道，开启亮起渐变，设置页的质感担当。</p>
-    <p class="meta">难度 ●○○ · button · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/toggle-switch/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/toggle-switch/prompt.md', this)">复制 AI 提示词</button>
@@ -1598,12 +1599,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="等高线 Topo Lines 背景 SVG">
+<article class="card" data-cat="background" data-style="geometry" data-search="等高线 Topo Lines 背景 SVG">
   <iframe loading="lazy" src="effects/topo-lines/vanilla.html" title="Topo Lines"></iframe>
   <div class="body">
     <h3>等高线 <span>Topo Lines</span></h3>
     <p>地图等高线式的同心波纹背景，缓慢呼吸扩散，高级克制。</p>
-    <p class="meta">难度 ●○○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 线条几何 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/topo-lines/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/topo-lines/prompt.md', this)">复制 AI 提示词</button>
@@ -1612,12 +1613,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="cursor" data-search="拖尾光标 Trail Cursor 鼠标 Canvas 氛围">
+<article class="card" data-cat="cursor" data-style="particle" data-search="拖尾光标 Trail Cursor 鼠标 Canvas 氛围">
   <iframe loading="lazy" src="effects/trail-cursor/vanilla.html" title="Trail Cursor"></iframe>
   <div class="body">
     <h3>拖尾光标 <span>Trail Cursor</span></h3>
     <p>鼠标划过留下彩色粒子拖尾，色相流转，数量封顶不卡。</p>
-    <p class="meta">难度 ●●○ · cursor · 移动端 触屏关闭</p>
+    <p class="meta">难度 ●●○ · 粒子物理 · 移动端 触屏关闭</p>
     <div class="row">
       <button onclick="copyFile('effects/trail-cursor/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/trail-cursor/prompt.md', this)">复制 AI 提示词</button>
@@ -1626,12 +1627,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="打字机 Typewriter 标题 轮播文案">
+<article class="card" data-cat="text" data-style="terminal" data-search="打字机 Typewriter 标题 轮播文案">
   <iframe loading="lazy" src="effects/typewriter/vanilla.html" title="Typewriter"></iframe>
   <div class="body">
     <h3>打字机 <span>Typewriter</span></h3>
     <p>几句话轮流打出来又删掉，适合首页主标语。十几行 JS，无依赖。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 终端黑客 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/typewriter/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/typewriter/prompt.md', this)">复制 AI 提示词</button>
@@ -1640,12 +1641,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="loading" data-search="输入中气泡 Typing Indicator 加载 聊天 纯CSS">
+<article class="card" data-cat="loading" data-style="minimal" data-search="输入中气泡 Typing Indicator 加载 聊天 纯CSS">
   <iframe loading="lazy" src="effects/typing-indicator/vanilla.html" title="Typing Indicator"></iframe>
   <div class="body">
     <h3>输入中气泡 <span>Typing Indicator</span></h3>
     <p>聊天里对方正在输入的三点气泡，带小尾巴，阶梯跳动。</p>
-    <p class="meta">难度 ●○○ · loading · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/typing-indicator/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/typing-indicator/prompt.md', this)">复制 AI 提示词</button>
@@ -1654,12 +1655,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="下划线描绘 Underline Draw 链接 悬停">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="下划线描绘 Underline Draw 链接 悬停">
   <iframe loading="lazy" src="effects/underline-draw/vanilla.html" title="Underline Draw"></iframe>
   <div class="body">
     <h3>下划线描绘 <span>Underline Draw</span></h3>
     <p>链接下划线从左描绘、离开向右收走，方向感十足的经典微交互。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/underline-draw/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/underline-draw/prompt.md', this)">复制 AI 提示词</button>
@@ -1668,12 +1669,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="background" data-search="波浪线条背景 Wave Lines 背景 SVG 纯CSS">
+<article class="card" data-cat="background" data-style="geometry" data-search="波浪线条背景 Wave Lines 背景 SVG 纯CSS">
   <iframe loading="lazy" src="effects/wave-lines/vanilla.html" title="Wave Lines"></iframe>
   <div class="body">
     <h3>波浪线条背景 <span>Wave Lines</span></h3>
     <p>多层半透明波浪横向漂移，底部像水面一样呼吸。</p>
-    <p class="meta">难度 ●●○ · background · 移动端 流畅</p>
+    <p class="meta">难度 ●●○ · 线条几何 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/wave-lines/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/wave-lines/prompt.md', this)">复制 AI 提示词</button>
@@ -1682,12 +1683,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="text" data-search="波浪字 Wave Text 标题 入场 JS">
+<article class="card" data-cat="text" data-style="kinetic-type" data-search="波浪字 Wave Text 标题 入场 JS">
   <iframe loading="lazy" src="effects/wave-text/vanilla.html" title="Wave Text"></iframe>
   <div class="body">
     <h3>波浪字 <span>Wave Text</span></h3>
     <p>每个字按正弦节奏上下浮动，整行像波浪一样起伏。</p>
-    <p class="meta">难度 ●○○ · text · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 动态排版 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/wave-text/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/wave-text/prompt.md', this)">复制 AI 提示词</button>
@@ -1696,12 +1697,12 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
   </div>
 </article>
 
-<article class="card" data-cat="card" data-search="天气卡 Weather Card 卡片 天气">
+<article class="card" data-cat="card" data-style="minimal" data-search="天气卡 Weather Card 卡片 天气">
   <iframe loading="lazy" src="effects/weather-card/vanilla.html" title="Weather Card"></iframe>
   <div class="body">
     <h3>天气卡 <span>Weather Card</span></h3>
     <p>晴空渐变天气卡，CSS 太阳光晕+云朵漂移，温度大字报。</p>
-    <p class="meta">难度 ●○○ · card · 移动端 流畅</p>
+    <p class="meta">难度 ●○○ · 极简扁平 · 移动端 流畅</p>
     <div class="row">
       <button onclick="copyFile('effects/weather-card/vanilla.html', this)">复制单文件版</button>
       <button onclick="copyFile('effects/weather-card/prompt.md', this)">复制 AI 提示词</button>
@@ -1711,15 +1712,18 @@ Beautiful effects, zero build. Copy, paste, understand.</p></header>
 </article></main>
 <footer>MIT License · 每个效果都附 React 版与 AI 提示词版，见仓库 effects/ 目录</footer>
 <script>
-document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  curFilter = b.dataset.f; applyFilter();
+let curFilter='all', curStyle='all';
+document.querySelectorAll('#catFilters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#catFilters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); curFilter = b.dataset.f; applyFilter();
 });
-let curFilter='all';
+document.querySelectorAll('#styleFilters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#styleFilters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); curStyle = b.dataset.s; applyFilter();
+});
 function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase();
   document.querySelectorAll('.card').forEach(c=>{
-    const okCat=curFilter==='all'||c.dataset.cat===curFilter;
+    const okCat=(curFilter==='all'||c.dataset.cat===curFilter)&&(curStyle==='all'||c.dataset.style===curStyle);
     const okQ=!q||c.dataset.search.toLowerCase().includes(q);
     c.style.display=(okCat&&okQ)?'':'none';});}
 document.getElementById('q').addEventListener('input',applyFilter);
