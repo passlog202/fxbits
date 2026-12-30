@@ -1,0 +1,18 @@
+{
+  "slug": "icon-state-button",
+  "nameZh": "图标状态按钮",
+  "nameEn": "Icon State Button",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "反馈",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点击后图标依次变 spinner、变对勾，三态切换图标居中不跳动，提交按钮标配。",
+  "descriptionEn": "Idle, spinner, check: a three-state button whose icon never jumps.",
+  "style": "button-fx"
+}

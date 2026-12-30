@@ -1,0 +1,18 @@
+{
+  "slug": "spring-switch",
+  "nameZh": "弹簧开关 Pro",
+  "nameEn": "Spring Switch Pro",
+  "category": "button",
+  "difficulty": 1,
+  "tags": [
+    "按钮",
+    "表单",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "滑块拉伸回弹、太阳月亮图标在滑块里翻转切换；比基础版弹性开关多了图标状态和形变。",
+  "descriptionEn": "A switch whose thumb stretches, overshoots, and flips a sun/moon icon inside.",
+  "style": "button-fx"
+}

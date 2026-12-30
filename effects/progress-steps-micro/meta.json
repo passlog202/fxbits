@@ -1,0 +1,18 @@
+{
+  "slug": "progress-steps-micro",
+  "nameZh": "步骤进度微交互",
+  "nameEn": "Progress Steps Micro",
+  "category": "loading",
+  "difficulty": 2,
+  "tags": [
+    "进度",
+    "步骤",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "进度条填充、步骤圆点逐个点亮打勾、百分比数字联动滚动，表单向导的质感担当。",
+  "descriptionEn": "A filling bar, lighting step dots, and a synced percent counter.",
+  "style": "loader"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "drag-sort-list",
+  "nameZh": "拖拽排序列表",
+  "nameEn": "Drag Sort List",
+  "category": "layout",
+  "difficulty": 3,
+  "tags": [
+    "拖拽",
+    "列表",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅（触屏可拖）",
+  "reducedMotion": true,
+  "descriptionZh": "拖起卡片相邻项提前让位、松手自然落位，键盘上下键也能排序。",
+  "descriptionEn": "Drag to reorder with neighbours sliding aside; arrow keys work too.",
+  "style": "minimal"
+}
