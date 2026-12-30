@@ -1,0 +1,18 @@
+{
+  "slug": "liquid-glass-lens",
+  "nameZh": "液态玻璃透镜",
+  "nameEn": "Liquid Glass Lens",
+  "category": "cursor",
+  "difficulty": 2,
+  "tags": [
+    "玻璃",
+    "鼠标",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "降级：透镜居中静止，触摸拖动可移动",
+  "reducedMotion": true,
+  "descriptionZh": "跟随鼠标的液态玻璃透镜，边缘高光与折射感拉满，压在文字上立刻有苹果味。",
+  "descriptionEn": "A liquid-glass lens that follows the pointer with bright refractive edges.",
+  "style": "glass"
+}

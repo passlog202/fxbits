@@ -196,6 +196,22 @@
       ]
     },
     {
+      "name": "bezier-easing-lab",
+      "type": "registry:component",
+      "title": "贝塞尔缓动实验室 Bezier Easing Lab",
+      "description": "Drag the control points, watch the curve and a ball race against linear. 拖动两个控制点实时改曲线，小球按曲线运动并和匀速对比，调出手感直接抄数值。",
+      "categories": [
+        "layout",
+        "geometry"
+      ],
+      "files": [
+        {
+          "path": "effects/bezier-easing-lab/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blur-reveal",
       "type": "registry:component",
       "title": "模糊浮现字 Blur Reveal",
@@ -452,6 +468,22 @@
       ]
     },
     {
+      "name": "digit-roll-number",
+      "type": "registry:component",
+      "title": "数字逐位滚动 Digit Roll Number",
+      "description": "Each digit rolls vertically like a slot machine; the percent sign stays aligned. 每一位数字像老虎机一样纵向滚动切换，百分号稳稳对齐，和数字滚动是两种手感。",
+      "categories": [
+        "text",
+        "kinetic-type"
+      ],
+      "files": [
+        {
+          "path": "effects/digit-roll-number/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dock",
       "type": "registry:component",
       "title": "程序坞 Dock",
@@ -527,6 +559,22 @@
       "files": [
         {
           "path": "effects/download-button/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "drag-sort-list",
+      "type": "registry:component",
+      "title": "拖拽排序列表 Drag Sort List",
+      "description": "Drag to reorder with neighbours sliding aside; arrow keys work too. 拖起卡片相邻项提前让位、松手自然落位，键盘上下键也能排序。",
+      "categories": [
+        "layout",
+        "minimal"
+      ],
+      "files": [
+        {
+          "path": "effects/drag-sort-list/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -836,6 +884,22 @@
       ]
     },
     {
+      "name": "icon-state-button",
+      "type": "registry:component",
+      "title": "图标状态按钮 Icon State Button",
+      "description": "Idle, spinner, check: a three-state button whose icon never jumps. 点击后图标依次变 spinner、变对勾，三态切换图标居中不跳动，提交按钮标配。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
+      "files": [
+        {
+          "path": "effects/icon-state-button/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "image-trail",
       "type": "registry:component",
       "title": "图片拖尾 Image Trail",
@@ -895,6 +959,22 @@
       "files": [
         {
           "path": "effects/like-button/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-lens",
+      "type": "registry:component",
+      "title": "液态玻璃透镜 Liquid Glass Lens",
+      "description": "A liquid-glass lens that follows the pointer with bright refractive edges. 跟随鼠标的液态玻璃透镜，边缘高光与折射感拉满，压在文字上立刻有苹果味。",
+      "categories": [
+        "cursor",
+        "glass"
+      ],
+      "files": [
+        {
+          "path": "effects/liquid-glass-lens/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -1231,6 +1311,22 @@
       "files": [
         {
           "path": "effects/progress-ring/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "progress-steps-micro",
+      "type": "registry:component",
+      "title": "步骤进度微交互 Progress Steps Micro",
+      "description": "A filling bar, lighting step dots, and a synced percent counter. 进度条填充、步骤圆点逐个点亮打勾、百分比数字联动滚动，表单向导的质感担当。",
+      "categories": [
+        "loading",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "effects/progress-steps-micro/react.tsx",
           "type": "registry:component"
         }
       ]
@@ -1583,6 +1679,38 @@
       "files": [
         {
           "path": "effects/spotlight-grid/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spring-panel-layout",
+      "type": "registry:component",
+      "title": "弹簧布局面板 Spring Panel Layout",
+      "description": "Click a panel to expand it; neighbours glide aside with FLIP spring motion. 点哪块哪块变宽，相邻面板用 FLIP 弹簧平滑让位，布局变化不再生硬跳变。",
+      "categories": [
+        "layout",
+        "minimal"
+      ],
+      "files": [
+        {
+          "path": "effects/spring-panel-layout/react.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spring-switch",
+      "type": "registry:component",
+      "title": "弹簧开关 Pro Spring Switch Pro",
+      "description": "A switch whose thumb stretches, overshoots, and flips a sun/moon icon inside. 滑块拉伸回弹、太阳月亮图标在滑块里翻转切换；比基础版弹性开关多了图标状态和形变。",
+      "categories": [
+        "button",
+        "button-fx"
+      ],
+      "files": [
+        {
+          "path": "effects/spring-switch/react.tsx",
           "type": "registry:component"
         }
       ]

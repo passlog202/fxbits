@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>弹簧布局面板 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  .wrap{width:min(760px,94vw)}
+  .row{display:flex;gap:14px;height:240px}
+  .panel{flex:1;border-radius:20px;padding:20px;box-sizing:border-box;cursor:pointer;border:1px solid #26304a;
+    background:linear-gradient(160deg,#182238,#111827);transform-origin:left center;overflow:hidden;
+    transition:transform .65s cubic-bezier(.34,1.4,.64,1);text-align:left;color:#e6e9f0;font:inherit}
+  .panel.wide{flex:2.4;background:linear-gradient(160deg,#24407c,#17264a);border-color:#3d5a9e}
+  .panel h2{margin:0 0 8px;font-size:20px;white-space:nowrap}
+  .panel p{margin:0;color:#aeb8ca;font-size:14px;line-height:1.6}
+  .hint{color:#77839a;text-align:center;margin-top:16px;font-size:14px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="wrap">
+    <div class="row" id="row">
+      <button class="panel wide" type="button"><h2>概览</h2><p>点任意面板，它变宽、邻居弹簧让位。</p></button>
+      <button class="panel" type="button"><h2>数据</h2><p>FLIP 只动画 transform，不动画宽度。</p></button>
+      <button class="panel" type="button"><h2>设置</h2><p>过冲曲线收尾轻轻回弹。</p></button>
+    </div>
+    <p class="hint">点击面板切换展开</p>
+  </div></main>
+<script>
+  const panels=[...document.querySelectorAll('.panel')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  panels.forEach(p=>p.addEventListener('click',()=>{
+    if(p.classList.contains('wide'))return;
+    const before=panels.map(el=>el.getBoundingClientRect());       // First
+    panels.forEach(el=>el.classList.toggle('wide',el===p));        // Last（布局一步到位）
+    if(reduced)return;
+    panels.forEach((el,i)=>{const r=el.getBoundingClientRect();     // Invert
+      const dx=before[i].left-r.left,sx=before[i].width/r.width;
+      el.style.transition='none';
+      el.style.transform=`translateX(${dx}px) scaleX(${sx})`;});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{           // Play
+      panels.forEach(el=>{el.style.transition='';el.style.transform='';});}));
+  }));
+</script>
+</body></html>

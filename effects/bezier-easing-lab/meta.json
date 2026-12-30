@@ -1,0 +1,18 @@
+{
+  "slug": "bezier-easing-lab",
+  "nameZh": "贝塞尔缓动实验室",
+  "nameEn": "Bezier Easing Lab",
+  "category": "layout",
+  "difficulty": 3,
+  "tags": [
+    "缓动",
+    "工具",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅（触屏可拖控制点）",
+  "reducedMotion": true,
+  "descriptionZh": "拖动两个控制点实时改曲线，小球按曲线运动并和匀速对比，调出手感直接抄数值。",
+  "descriptionEn": "Drag the control points, watch the curve and a ball race against linear.",
+  "style": "geometry"
+}

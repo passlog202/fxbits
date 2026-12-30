@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贝塞尔缓动实验室 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .board{background:#111827;border:1px solid #26304a;border-radius:20px;padding:18px}
+  svg{display:block;touch-action:none}
+  .side{width:min(340px,92vw)}
+  h1{font-size:20px;margin:0 0 8px}
+  .code{background:#0d1320;border:1px solid #26304a;border-radius:12px;padding:14px 16px;
+    font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#8fb0ff;word-break:break-all}
+  .track{position:relative;height:34px;border-bottom:1px dashed #2b3854;margin-top:18px}
+  .track span{position:absolute;left:0;top:-4px;font-size:12px;color:#77839a}
+  .ball{position:absolute;bottom:4px;left:0;width:22px;height:22px;border-radius:50%;will-change:transform}
+  .ball.eased{background:radial-gradient(circle at 35% 30%,#bcd2ff,#4f7cff)}
+  .ball.linear{background:radial-gradient(circle at 35% 30%,#ffd9a8,#ff9f43)}
+  button{background:#4f7cff;color:#fff;border:0;border-radius:10px;padding:11px 24px;
+    font:inherit;cursor:pointer;margin-top:22px}
+  p{color:#77839a;font-size:13px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="wrap">
+    <div class="board">
+      <svg id="svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="贝塞尔曲线编辑器，拖动两个控制点调整缓动">
+        <g stroke="#1e2a44"><path d="M0 80H320M0 160H320M0 240H320M80 0V320M160 0V320M240 0V320"/></g>
+        <line x1="0" y1="320" x2="320" y2="0" stroke="#3a4a6e" stroke-dasharray="5 6"/>
+        <line id="h1" x1="0" y1="320" stroke="#ff5f9e" stroke-width="1.5"/>
+        <line id="h2" x2="320" y2="0" stroke="#ffb340" stroke-width="1.5"/>
+        <path id="curve" fill="none" stroke="#4f7cff" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="p1" r="13" fill="#ff5f9e" stroke="#fff" stroke-width="2.5" style="cursor:grab"/>
+        <circle id="p2" r="13" fill="#ffb340" stroke="#fff" stroke-width="2.5" style="cursor:grab"/>
+      </svg>
+    </div>
+    <div class="side">
+      <h1>贝塞尔缓动实验室</h1>
+      <div class="code" id="code"></div>
+      <div class="track"><span>你的曲线</span><div class="ball eased" id="ballE"></div></div>
+      <div class="track"><span>匀速 linear</span><div class="ball linear" id="ballL"></div></div>
+      <button type="button" id="play">▶ 播放对比</button>
+      <p>拖粉/橙两个控制点改曲线。曲线越靠左上，起步越快；越靠右下，收尾越拖。调好把上面的 cubic-bezier 数值抄进你的 transition。</p>
+    </div>
+  </div></main>
+<script>
+  const S=320,svg=document.getElementById('svg'),curve=document.getElementById('curve');
+  const P=[{x:.34,y:1.56,el:document.getElementById('p1'),h:document.getElementById('h1')},
+           {x:.64,y:1,el:document.getElementById('p2'),h:document.getElementById('h2')}];
+  const code=document.getElementById('code');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    const [a,b]=P;
+    curve.setAttribute('d',`M0 ${S} C ${a.x*S} ${S-a.y*S}, ${b.x*S} ${S-b.y*S}, ${S} 0`);
+    P.forEach(p=>{p.el.setAttribute('cx',p.x*S);p.el.setAttribute('cy',S-p.y*S);
+      p.h.setAttribute('x2',p.x*S);p.h.setAttribute('y2',S-p.y*S);});
+    P[1].h.setAttribute('x1',P[1].x*S);P[1].h.setAttribute('y1',S-P[1].y*S);
+    P[1].h.setAttribute('x2',S);P[1].h.setAttribute('y2',0);
+    code.textContent=`cubic-bezier(${a.x.toFixed(2)}, ${a.y.toFixed(2)}, ${b.x.toFixed(2)}, ${b.y.toFixed(2)})`;
+  }
+  P.forEach(p=>p.el.addEventListener('pointerdown',e=>{
+    p.el.setPointerCapture(e.pointerId);
+    const move=ev=>{const r=svg.getBoundingClientRect();
+      p.x=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));
+      p.y=Math.max(-.4,Math.min(1.8,1-(ev.clientY-r.top)/r.height));
+      draw();};
+    const up=()=>{p.el.removeEventListener('pointermove',move);p.el.removeEventListener('pointerup',up);};
+    p.el.addEventListener('pointermove',move);p.el.addEventListener('pointerup',up);
+  }));
+  // 给定时间进度 x，反解贝塞尔参数 t，再求 y（进度）
+  function easeAt(x){const [a,b]=P;let lo=0,hi=1,t=x;
+    const bx=t=>3*(1-t)**2*t*a.x+3*(1-t)*t*t*b.x+t**3;
+    const by=t=>3*(1-t)**2*t*a.y+3*(1-t)*t*t*b.y+t**3;
+    for(let i=0;i<24;i++){t=(lo+hi)/2;if(bx(t)<x)lo=t;else hi=t;}
+    return by(t);}
+  const ballE=document.getElementById('ballE'),ballL=document.getElementById('ballL');
+  document.getElementById('play').addEventListener('click',()=>{
+    const dist=ballE.parentElement.clientWidth-22,D=1100,t0=performance.now();
+    if(reduced){ballE.style.transform=ballL.style.transform=`translateX(${dist}px)`;return;}
+    (function frame(t){const p=Math.min(1,(t-t0)/D);
+      ballE.style.transform=`translateX(${easeAt(p)*dist}px)`;
+      ballL.style.transform=`translateX(${p*dist}px)`;
+      if(p<1)requestAnimationFrame(frame);})(t0);
+  });
+  draw();
+</script>
+</body></html>

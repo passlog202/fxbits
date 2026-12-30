@@ -1,0 +1,18 @@
+{
+  "slug": "digit-roll-number",
+  "nameZh": "数字逐位滚动",
+  "nameEn": "Digit Roll Number",
+  "category": "text",
+  "difficulty": 2,
+  "tags": [
+    "数据",
+    "数字",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "每一位数字像老虎机一样纵向滚动切换，百分号稳稳对齐，和数字滚动是两种手感。",
+  "descriptionEn": "Each digit rolls vertically like a slot machine; the percent sign stays aligned.",
+  "style": "kinetic-type"
+}

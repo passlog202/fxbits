@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>步骤进度微交互 · fxbits</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e14;color:#e6e9f0;
+       font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  .wrap{width:min(560px,94vw)}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+  h1{font-size:20px;margin:0}
+  .pct{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:#8fb0ff}
+  .track{position:relative;height:8px;border-radius:999px;background:#1c2538}
+  .fill{position:absolute;inset:0;border-radius:999px;transform-origin:left center;transform:scaleX(0);
+    background:linear-gradient(90deg,#4f7cff,#7a4fff,#ff5f9e);
+    transition:transform .7s cubic-bezier(.22,1.1,.36,1)}
+  .dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+  .dot{width:30px;height:30px;border-radius:50%;background:#141b2a;border:2px solid #2b3854;
+    display:grid;place-items:center;font-size:13px;color:#77839a;transform:translateY(0);
+    transition:transform .45s cubic-bezier(.34,1.7,.64,1),background .3s,border-color .3s,color .3s}
+  .dot.on{background:#4f7cff;border-color:#4f7cff;color:#fff;transform:scale(1.12)}
+  .labels{display:flex;justify-content:space-between;margin-top:26px;color:#77839a;font-size:13px}
+  .labels span{width:30px;text-align:center;white-space:nowrap}
+  .labels span.on{color:#e6e9f0}
+  .ctl{display:flex;gap:12px;justify-content:center;margin-top:34px}
+  button{background:#1b2334;color:#dbe4f5;border:1px solid #2b3854;border-radius:10px;
+    padding:10px 22px;font:inherit;cursor:pointer}
+  button.primary{background:#4f7cff;border-color:#4f7cff;color:#fff}
+  button[disabled]{opacity:.4;cursor:default}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+  <main><div class="wrap">
+    <div class="head"><h1>完成你的资料</h1><span class="pct" id="pct">0%</span></div>
+    <div class="track" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="fill" id="fill"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="labels" id="labels" aria-hidden="true"></div>
+    <div class="ctl">
+      <button type="button" id="prev">上一步</button>
+      <button type="button" id="next" class="primary">下一步</button>
+    </div>
+  </div></main>
+<script>
+  const STEPS=['账号','资料','偏好','完成'];
+  const dots=document.getElementById('dots'),labels=document.getElementById('labels');
+  const fill=document.getElementById('fill'),pct=document.getElementById('pct'),bar=document.getElementById('bar');
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  STEPS.forEach((s,i)=>{const d=document.createElement('span');d.className='dot';d.textContent=i+1;dots.appendChild(d);
+    const l=document.createElement('span');l.textContent=s;labels.appendChild(l);});
+  let step=0,shown=0,raf=0;
+  function render(){
+    const target=Math.round(step/(STEPS.length-1)*100);
+    fill.style.transform=`scaleX(${step/(STEPS.length-1)})`;
+    [...dots.children].forEach((d,i)=>{d.classList.toggle('on',i<=step);
+      d.textContent=i<step?'✓':i+1;});
+    [...labels.children].forEach((l,i)=>l.classList.toggle('on',i<=step));
+    bar.setAttribute('aria-valuenow',target);
+    prev.disabled=step===0;next.disabled=step===STEPS.length-1;
+    next.textContent=step===STEPS.length-1?'已完成':'下一步';
+    cancelAnimationFrame(raf);
+    if(reduced){shown=target;pct.textContent=target+'%';return;}
+    const from=shown,t0=performance.now();
+    (function frame(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);
+      shown=Math.round(from+(target-from)*e);pct.textContent=shown+'%';
+      if(p<1)raf=requestAnimationFrame(frame);})(t0);
+  }
+  prev.addEventListener('click',()=>{if(step>0){step--;render();}});
+  next.addEventListener('click',()=>{if(step<STEPS.length-1){step++;render();}});
+  render();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "slug": "spring-panel-layout",
+  "nameZh": "弹簧布局面板",
+  "nameEn": "Spring Panel Layout",
+  "category": "layout",
+  "difficulty": 2,
+  "tags": [
+    "布局",
+    "FLIP",
+    "Pro"
+  ],
+  "deps": [],
+  "mobile": "流畅",
+  "reducedMotion": true,
+  "descriptionZh": "点哪块哪块变宽，相邻面板用 FLIP 弹簧平滑让位，布局变化不再生硬跳变。",
+  "descriptionEn": "Click a panel to expand it; neighbours glide aside with FLIP spring motion.",
+  "style": "minimal"
+}
